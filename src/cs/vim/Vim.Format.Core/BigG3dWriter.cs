@@ -22,6 +22,15 @@ namespace Vim.Format
         public List<Shape> Shapes { get; }
         public List<Material> Materials { get; }
 
+        /// <summary>
+        /// The Vim.Category (usually a Revit subcategory) of each submesh, parallel to g3d:submesh:material. Written only when
+        /// at least one mesh carries categories (exporter option StoreSubcategoryPerPart). -1 = unknown. Readers that do not
+        /// know this attribute ignore it. Not in the generated CommonAttributes list (CommonAttributes.tt) yet.
+        /// </summary>
+        public const string SubmeshCategoryAttribute = "g3d:submesh:category:0:int32:1";
+
+        public bool WriteSubmeshCategories { get; }
+
         // Computed fields
         public int[] MeshVertexOffsets { get; }
         public int[] MeshIndexOffsets { get; }
@@ -107,6 +116,10 @@ namespace Vim.Format
                 AttributeSizeAndName(CommonAttributes.MaterialGlossiness, materials.Count),
                 AttributeSizeAndName(CommonAttributes.MaterialSmoothness, materials.Count),
             };
+
+            WriteSubmeshCategories = meshes.Any(m => m.SubmeshCategories != null);
+            if (WriteSubmeshCategories)
+                writers.Add(AttributeSizeAndName(SubmeshCategoryAttribute, submeshCount));
 
             if (useColors)
             {
@@ -199,6 +212,9 @@ namespace Vim.Format
                         break;
                     case CommonAttributes.SubmeshMaterial:
                         stream.Write(Meshes.SelectMany(s => s.SubmeshMaterials).ToArray());
+                        break;
+                    case SubmeshCategoryAttribute:
+                        stream.Write(Meshes.SelectMany(s => s.SubmeshCategories ?? Enumerable.Repeat(-1, s.SubmeshMaterials.Count)).ToArray());
                         break;
                     default:
                         throw new Exception($"Not a recognized geometry buffer: {name}");

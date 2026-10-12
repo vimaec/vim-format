@@ -39,6 +39,13 @@ namespace Vim.Format
             public List<Vector3> Vertices { get; set; }
             public List<int> Indices { get; set; }
             public List<int> FaceMaterials { get; set; }
+
+            /// <summary>
+            /// Optional: the Vim.Category (usually a subcategory) of each face, parallel to FaceMaterials. Null when not
+            /// captured. When set, faces are grouped into submeshes by (material, category) and each submesh carries its
+            /// category (g3d:submesh:category). Faces appended without a category are padded with -1.
+            /// </summary>
+            public List<int> FaceCategories { get; set; }
             public List<Vector4> Colors { get; set; }
             public List<Vector2> UVs { get; set; }
 
@@ -110,23 +117,37 @@ namespace Vim.Format
             public IReadOnlyList<int> SubmeshesIndexOffset { get; }
             public IReadOnlyList<int> SubmeshMaterials { get; }
 
+            /// <summary>
+            /// Optional: the Vim.Category of each submesh (null when the mesh carries no categories).
+            /// </summary>
+            public IReadOnlyList<int> SubmeshCategories { get; }
+
             public SubdividedMesh(Mesh mesh)
             {
                 if (mesh.Indices.Any(i => i < 0 && i >= mesh.Vertices.Count))
                     throw new Exception($"Invalid mesh. Indices out of vertex range.");
 
+                var faceCount = mesh.FaceMaterials.Count;
+                var faceCategories = mesh.FaceCategories;
+                var hasCategories = faceCategories != null && faceCategories.Count > 0;
+
+                // Group by material only (as before) when no categories were captured; otherwise by (material, category).
                 var facesByMats = mesh.FaceMaterials
                     .Select((face, index) => (face, index))
-                    .GroupBy(pair => pair.face, pair => pair.index);
+                    .GroupBy(
+                        pair => (material: pair.face, category: hasCategories && pair.index < faceCategories.Count ? faceCategories[pair.index] : -1),
+                        pair => pair.index);
 
                 var submeshIndexOffset = new List<int>();
                 var submeshMaterials = new List<int>();
+                var submeshCategories = hasCategories ? new List<int>() : null;
                 var indicesRemap = new List<int>();
 
                 foreach (var group in facesByMats)
                 {
                     submeshIndexOffset.Add(indicesRemap.Count);
-                    submeshMaterials.Add(group.Key);
+                    submeshMaterials.Add(group.Key.material);
+                    submeshCategories?.Add(group.Key.category);
                     foreach (var face in group)
                     {
                         var f = face * 3;
@@ -137,6 +158,7 @@ namespace Vim.Format
                 }
                 Indices = indicesRemap;
                 SubmeshMaterials = submeshMaterials;
+                SubmeshCategories = submeshCategories;
                 SubmeshesIndexOffset = submeshIndexOffset;
 
                 Vertices = mesh.Vertices;
@@ -146,20 +168,24 @@ namespace Vim.Format
                 IReadOnlyList<int> indices,
                 IReadOnlyList<Vector3> vertices,
                 IReadOnlyList<int> submeshesIndexOffset,
-                IReadOnlyList<int> submeshMaterials
+                IReadOnlyList<int> submeshMaterials,
+                IReadOnlyList<int> submeshCategories = null
             )
             {
                 Indices = indices;
                 Vertices = vertices;
                 SubmeshesIndexOffset = submeshesIndexOffset;
                 SubmeshMaterials = submeshMaterials;
+                SubmeshCategories = submeshCategories;
             }
 
             public bool IsEquivalentTo(SubdividedMesh other)
                 => Vertices.SequenceEqual(other.Vertices)
                    && Indices.SequenceEqual(other.Indices)
                     && SubmeshesIndexOffset.SequenceEqual(other.SubmeshesIndexOffset)
-                    && SubmeshMaterials.SequenceEqual(other.SubmeshMaterials);
+                    && SubmeshMaterials.SequenceEqual(other.SubmeshMaterials)
+                    // Categories are compared only when both sides carry them (a reader without category support sees none).
+                    && (SubmeshCategories == null || other.SubmeshCategories == null || SubmeshCategories.SequenceEqual(other.SubmeshCategories));
 
             public static SubdividedMesh CreateFromWorldSpaceBox(IReadOnlyList<Vector3> points, int materialIndex)
             {
