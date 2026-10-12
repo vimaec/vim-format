@@ -79,6 +79,8 @@ namespace Vim.Format
         public const string SyncSession = "Vim.SyncSession";
         public const string ElementChange = "Vim.ElementChange";
         public const string ActivityMarker = "Vim.ActivityMarker";
+        public const string CadFile = "Vim.CadFile";
+        public const string CadInstance = "Vim.CadInstance";
     }
 
     public static class VimConstants

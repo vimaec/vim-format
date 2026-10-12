@@ -2456,6 +2456,12 @@ export interface IBimDocument {
     version?: string
     user?: string
     fileLength?: bigint
+    fileLengthSource?: number
+    fileLengthPath?: string
+    isCloudModel?: boolean
+    cloudProjectGuid?: string
+    cloudModelGuid?: string
+    purgeableElementCount?: number
     
     activeViewIndex?: number
     activeView?: IView
@@ -2530,6 +2536,18 @@ export interface IBimDocumentTable {
     getAllUser(): Promise<string[] | undefined>
     getFileLength(bimDocumentIndex: number): Promise<bigint | undefined>
     getAllFileLength(): Promise<BigInt64Array | undefined>
+    getFileLengthSource(bimDocumentIndex: number): Promise<number | undefined>
+    getAllFileLengthSource(): Promise<number[] | undefined>
+    getFileLengthPath(bimDocumentIndex: number): Promise<string | undefined>
+    getAllFileLengthPath(): Promise<string[] | undefined>
+    getIsCloudModel(bimDocumentIndex: number): Promise<boolean | undefined>
+    getAllIsCloudModel(): Promise<boolean[] | undefined>
+    getCloudProjectGuid(bimDocumentIndex: number): Promise<string | undefined>
+    getAllCloudProjectGuid(): Promise<string[] | undefined>
+    getCloudModelGuid(bimDocumentIndex: number): Promise<string | undefined>
+    getAllCloudModelGuid(): Promise<string[] | undefined>
+    getPurgeableElementCount(bimDocumentIndex: number): Promise<number | undefined>
+    getAllPurgeableElementCount(): Promise<number[] | undefined>
     
     getActiveViewIndex(bimDocumentIndex: number): Promise<number | undefined>
     getAllActiveViewIndex(): Promise<number[] | undefined>
@@ -2576,6 +2594,12 @@ export class BimDocument implements IBimDocument {
     version?: string
     user?: string
     fileLength?: bigint
+    fileLengthSource?: number
+    fileLengthPath?: string
+    isCloudModel?: boolean
+    cloudProjectGuid?: string
+    cloudModelGuid?: string
+    purgeableElementCount?: number
     
     activeViewIndex?: number
     activeView?: IView
@@ -2620,6 +2644,12 @@ export class BimDocument implements IBimDocument {
             table.getVersion(index).then(v => result.version = v),
             table.getUser(index).then(v => result.user = v),
             table.getFileLength(index).then(v => result.fileLength = v),
+            table.getFileLengthSource(index).then(v => result.fileLengthSource = v),
+            table.getFileLengthPath(index).then(v => result.fileLengthPath = v),
+            table.getIsCloudModel(index).then(v => result.isCloudModel = v),
+            table.getCloudProjectGuid(index).then(v => result.cloudProjectGuid = v),
+            table.getCloudModelGuid(index).then(v => result.cloudModelGuid = v),
+            table.getPurgeableElementCount(index).then(v => result.purgeableElementCount = v),
             table.getActiveViewIndex(index).then(v => result.activeViewIndex = v),
             table.getOwnerFamilyIndex(index).then(v => result.ownerFamilyIndex = v),
             table.getParentIndex(index).then(v => result.parentIndex = v),
@@ -2688,6 +2718,12 @@ export class BimDocumentTable implements IBimDocumentTable {
         let version: string[] | undefined
         let user: string[] | undefined
         let fileLength: BigInt64Array | undefined
+        let fileLengthSource: number[] | undefined
+        let fileLengthPath: string[] | undefined
+        let isCloudModel: boolean[] | undefined
+        let cloudProjectGuid: string[] | undefined
+        let cloudModelGuid: string[] | undefined
+        let purgeableElementCount: number[] | undefined
         let activeViewIndex: number[] | undefined
         let ownerFamilyIndex: number[] | undefined
         let parentIndex: number[] | undefined
@@ -2723,6 +2759,12 @@ export class BimDocumentTable implements IBimDocumentTable {
             (async () => { version = (await localTable.getStringArray("string:Version")) })(),
             (async () => { user = (await localTable.getStringArray("string:User")) })(),
             (async () => { fileLength = (await localTable.getBigIntArray("long:FileLength")) })(),
+            (async () => { fileLengthSource = (await localTable.getNumberArray("int:FileLengthSource")) })(),
+            (async () => { fileLengthPath = (await localTable.getStringArray("string:FileLengthPath")) })(),
+            (async () => { isCloudModel = (await localTable.getBooleanArray("byte:IsCloudModel")) })(),
+            (async () => { cloudProjectGuid = (await localTable.getStringArray("string:CloudProjectGuid")) })(),
+            (async () => { cloudModelGuid = (await localTable.getStringArray("string:CloudModelGuid")) })(),
+            (async () => { purgeableElementCount = (await localTable.getNumberArray("int:PurgeableElementCount")) })(),
             (async () => { activeViewIndex = (await localTable.getNumberArray("index:Vim.View:ActiveView")) })(),
             (async () => { ownerFamilyIndex = (await localTable.getNumberArray("index:Vim.Family:OwnerFamily")) })(),
             (async () => { parentIndex = (await localTable.getNumberArray("index:Vim.BimDocument:Parent")) })(),
@@ -2764,6 +2806,12 @@ export class BimDocumentTable implements IBimDocumentTable {
                 version: version ? version[i] : undefined,
                 user: user ? user[i] : undefined,
                 fileLength: fileLength ? fileLength[i] : undefined,
+                fileLengthSource: fileLengthSource ? fileLengthSource[i] : undefined,
+                fileLengthPath: fileLengthPath ? fileLengthPath[i] : undefined,
+                isCloudModel: isCloudModel ? isCloudModel[i] : undefined,
+                cloudProjectGuid: cloudProjectGuid ? cloudProjectGuid[i] : undefined,
+                cloudModelGuid: cloudModelGuid ? cloudModelGuid[i] : undefined,
+                purgeableElementCount: purgeableElementCount ? purgeableElementCount[i] : undefined,
                 activeViewIndex: activeViewIndex ? activeViewIndex[i] : undefined,
                 ownerFamilyIndex: ownerFamilyIndex ? ownerFamilyIndex[i] : undefined,
                 parentIndex: parentIndex ? parentIndex[i] : undefined,
@@ -3004,6 +3052,54 @@ export class BimDocumentTable implements IBimDocumentTable {
     
     async getAllFileLength(): Promise<BigInt64Array | undefined> {
         return (await this.entityTable.getBigIntArray("long:FileLength"))
+    }
+    
+    async getFileLengthSource(bimDocumentIndex: number): Promise<number | undefined> {
+        return (await this.entityTable.getNumber(bimDocumentIndex, "int:FileLengthSource"))
+    }
+    
+    async getAllFileLengthSource(): Promise<number[] | undefined> {
+        return (await this.entityTable.getNumberArray("int:FileLengthSource"))
+    }
+    
+    async getFileLengthPath(bimDocumentIndex: number): Promise<string | undefined> {
+        return (await this.entityTable.getString(bimDocumentIndex, "string:FileLengthPath"))
+    }
+    
+    async getAllFileLengthPath(): Promise<string[] | undefined> {
+        return (await this.entityTable.getStringArray("string:FileLengthPath"))
+    }
+    
+    async getIsCloudModel(bimDocumentIndex: number): Promise<boolean | undefined> {
+        return (await this.entityTable.getBoolean(bimDocumentIndex, "byte:IsCloudModel"))
+    }
+    
+    async getAllIsCloudModel(): Promise<boolean[] | undefined> {
+        return (await this.entityTable.getBooleanArray("byte:IsCloudModel"))
+    }
+    
+    async getCloudProjectGuid(bimDocumentIndex: number): Promise<string | undefined> {
+        return (await this.entityTable.getString(bimDocumentIndex, "string:CloudProjectGuid"))
+    }
+    
+    async getAllCloudProjectGuid(): Promise<string[] | undefined> {
+        return (await this.entityTable.getStringArray("string:CloudProjectGuid"))
+    }
+    
+    async getCloudModelGuid(bimDocumentIndex: number): Promise<string | undefined> {
+        return (await this.entityTable.getString(bimDocumentIndex, "string:CloudModelGuid"))
+    }
+    
+    async getAllCloudModelGuid(): Promise<string[] | undefined> {
+        return (await this.entityTable.getStringArray("string:CloudModelGuid"))
+    }
+    
+    async getPurgeableElementCount(bimDocumentIndex: number): Promise<number | undefined> {
+        return (await this.entityTable.getNumber(bimDocumentIndex, "int:PurgeableElementCount"))
+    }
+    
+    async getAllPurgeableElementCount(): Promise<number[] | undefined> {
+        return (await this.entityTable.getNumberArray("int:PurgeableElementCount"))
     }
     
     async getActiveViewIndex(bimDocumentIndex: number): Promise<number | undefined> {
@@ -3612,6 +3708,8 @@ export interface IFamily {
     structuralSectionShape?: string
     isSystemFamily?: boolean
     isInPlace?: boolean
+    instanceCount?: number
+    purgeState?: number
     
     familyCategoryIndex?: number
     familyCategory?: ICategory
@@ -3632,6 +3730,10 @@ export interface IFamilyTable {
     getAllIsSystemFamily(): Promise<boolean[] | undefined>
     getIsInPlace(familyIndex: number): Promise<boolean | undefined>
     getAllIsInPlace(): Promise<boolean[] | undefined>
+    getInstanceCount(familyIndex: number): Promise<number | undefined>
+    getAllInstanceCount(): Promise<number[] | undefined>
+    getPurgeState(familyIndex: number): Promise<number | undefined>
+    getAllPurgeState(): Promise<number[] | undefined>
     
     getFamilyCategoryIndex(familyIndex: number): Promise<number | undefined>
     getAllFamilyCategoryIndex(): Promise<number[] | undefined>
@@ -3647,6 +3749,8 @@ export class Family implements IFamily {
     structuralSectionShape?: string
     isSystemFamily?: boolean
     isInPlace?: boolean
+    instanceCount?: number
+    purgeState?: number
     
     familyCategoryIndex?: number
     familyCategory?: ICategory
@@ -3662,6 +3766,8 @@ export class Family implements IFamily {
             table.getStructuralSectionShape(index).then(v => result.structuralSectionShape = v),
             table.getIsSystemFamily(index).then(v => result.isSystemFamily = v),
             table.getIsInPlace(index).then(v => result.isInPlace = v),
+            table.getInstanceCount(index).then(v => result.instanceCount = v),
+            table.getPurgeState(index).then(v => result.purgeState = v),
             table.getFamilyCategoryIndex(index).then(v => result.familyCategoryIndex = v),
             table.getElementIndex(index).then(v => result.elementIndex = v),
         ])
@@ -3703,6 +3809,8 @@ export class FamilyTable implements IFamilyTable {
         let structuralSectionShape: string[] | undefined
         let isSystemFamily: boolean[] | undefined
         let isInPlace: boolean[] | undefined
+        let instanceCount: number[] | undefined
+        let purgeState: number[] | undefined
         let familyCategoryIndex: number[] | undefined
         let elementIndex: number[] | undefined
         
@@ -3711,6 +3819,8 @@ export class FamilyTable implements IFamilyTable {
             (async () => { structuralSectionShape = (await localTable.getStringArray("string:StructuralSectionShape")) })(),
             (async () => { isSystemFamily = (await localTable.getBooleanArray("byte:IsSystemFamily")) })(),
             (async () => { isInPlace = (await localTable.getBooleanArray("byte:IsInPlace")) })(),
+            (async () => { instanceCount = (await localTable.getNumberArray("int:InstanceCount")) })(),
+            (async () => { purgeState = (await localTable.getNumberArray("int:PurgeState")) })(),
             (async () => { familyCategoryIndex = (await localTable.getNumberArray("index:Vim.Category:FamilyCategory")) })(),
             (async () => { elementIndex = (await localTable.getNumberArray("index:Vim.Element:Element")) })(),
         ])
@@ -3725,6 +3835,8 @@ export class FamilyTable implements IFamilyTable {
                 structuralSectionShape: structuralSectionShape ? structuralSectionShape[i] : undefined,
                 isSystemFamily: isSystemFamily ? isSystemFamily[i] : undefined,
                 isInPlace: isInPlace ? isInPlace[i] : undefined,
+                instanceCount: instanceCount ? instanceCount[i] : undefined,
+                purgeState: purgeState ? purgeState[i] : undefined,
                 familyCategoryIndex: familyCategoryIndex ? familyCategoryIndex[i] : undefined,
                 elementIndex: elementIndex ? elementIndex[i] : undefined
             })
@@ -3763,6 +3875,22 @@ export class FamilyTable implements IFamilyTable {
     
     async getAllIsInPlace(): Promise<boolean[] | undefined> {
         return (await this.entityTable.getBooleanArray("byte:IsInPlace"))
+    }
+    
+    async getInstanceCount(familyIndex: number): Promise<number | undefined> {
+        return (await this.entityTable.getNumber(familyIndex, "int:InstanceCount"))
+    }
+    
+    async getAllInstanceCount(): Promise<number[] | undefined> {
+        return (await this.entityTable.getNumberArray("int:InstanceCount"))
+    }
+    
+    async getPurgeState(familyIndex: number): Promise<number | undefined> {
+        return (await this.entityTable.getNumber(familyIndex, "int:PurgeState"))
+    }
+    
+    async getAllPurgeState(): Promise<number[] | undefined> {
+        return (await this.entityTable.getNumberArray("int:PurgeState"))
     }
     
     async getFamilyCategoryIndex(familyIndex: number): Promise<number | undefined> {
@@ -3806,6 +3934,8 @@ export class FamilyTable implements IFamilyTable {
 export interface IFamilyType {
     index: number
     isSystemFamilyType?: boolean
+    instanceCount?: number
+    purgeState?: number
     
     familyIndex?: number
     family?: IFamily
@@ -3822,6 +3952,10 @@ export interface IFamilyTypeTable {
     
     getIsSystemFamilyType(familyTypeIndex: number): Promise<boolean | undefined>
     getAllIsSystemFamilyType(): Promise<boolean[] | undefined>
+    getInstanceCount(familyTypeIndex: number): Promise<number | undefined>
+    getAllInstanceCount(): Promise<number[] | undefined>
+    getPurgeState(familyTypeIndex: number): Promise<number | undefined>
+    getAllPurgeState(): Promise<number[] | undefined>
     
     getFamilyIndex(familyTypeIndex: number): Promise<number | undefined>
     getAllFamilyIndex(): Promise<number[] | undefined>
@@ -3837,6 +3971,8 @@ export interface IFamilyTypeTable {
 export class FamilyType implements IFamilyType {
     index: number
     isSystemFamilyType?: boolean
+    instanceCount?: number
+    purgeState?: number
     
     familyIndex?: number
     family?: IFamily
@@ -3851,6 +3987,8 @@ export class FamilyType implements IFamilyType {
         
         await Promise.all([
             table.getIsSystemFamilyType(index).then(v => result.isSystemFamilyType = v),
+            table.getInstanceCount(index).then(v => result.instanceCount = v),
+            table.getPurgeState(index).then(v => result.purgeState = v),
             table.getFamilyIndex(index).then(v => result.familyIndex = v),
             table.getCompoundStructureIndex(index).then(v => result.compoundStructureIndex = v),
             table.getElementIndex(index).then(v => result.elementIndex = v),
@@ -3890,12 +4028,16 @@ export class FamilyTypeTable implements IFamilyTypeTable {
         const localTable = await this.entityTable.getLocal()
         
         let isSystemFamilyType: boolean[] | undefined
+        let instanceCount: number[] | undefined
+        let purgeState: number[] | undefined
         let familyIndex: number[] | undefined
         let compoundStructureIndex: number[] | undefined
         let elementIndex: number[] | undefined
         
         await Promise.all([
             (async () => { isSystemFamilyType = (await localTable.getBooleanArray("byte:IsSystemFamilyType")) })(),
+            (async () => { instanceCount = (await localTable.getNumberArray("int:InstanceCount")) })(),
+            (async () => { purgeState = (await localTable.getNumberArray("int:PurgeState")) })(),
             (async () => { familyIndex = (await localTable.getNumberArray("index:Vim.Family:Family")) })(),
             (async () => { compoundStructureIndex = (await localTable.getNumberArray("index:Vim.CompoundStructure:CompoundStructure")) })(),
             (async () => { elementIndex = (await localTable.getNumberArray("index:Vim.Element:Element")) })(),
@@ -3908,6 +4050,8 @@ export class FamilyTypeTable implements IFamilyTypeTable {
             familyType.push({
                 index: i,
                 isSystemFamilyType: isSystemFamilyType ? isSystemFamilyType[i] : undefined,
+                instanceCount: instanceCount ? instanceCount[i] : undefined,
+                purgeState: purgeState ? purgeState[i] : undefined,
                 familyIndex: familyIndex ? familyIndex[i] : undefined,
                 compoundStructureIndex: compoundStructureIndex ? compoundStructureIndex[i] : undefined,
                 elementIndex: elementIndex ? elementIndex[i] : undefined
@@ -3923,6 +4067,22 @@ export class FamilyTypeTable implements IFamilyTypeTable {
     
     async getAllIsSystemFamilyType(): Promise<boolean[] | undefined> {
         return (await this.entityTable.getBooleanArray("byte:IsSystemFamilyType"))
+    }
+    
+    async getInstanceCount(familyTypeIndex: number): Promise<number | undefined> {
+        return (await this.entityTable.getNumber(familyTypeIndex, "int:InstanceCount"))
+    }
+    
+    async getAllInstanceCount(): Promise<number[] | undefined> {
+        return (await this.entityTable.getNumberArray("int:InstanceCount"))
+    }
+    
+    async getPurgeState(familyTypeIndex: number): Promise<number | undefined> {
+        return (await this.entityTable.getNumber(familyTypeIndex, "int:PurgeState"))
+    }
+    
+    async getAllPurgeState(): Promise<number[] | undefined> {
+        return (await this.entityTable.getNumberArray("int:PurgeState"))
     }
     
     async getFamilyIndex(familyTypeIndex: number): Promise<number | undefined> {
@@ -13858,6 +14018,538 @@ export class ActivityMarkerTable implements IActivityMarkerTable {
     
 }
 
+export interface ICadFile {
+    index: number
+    fileName?: string
+    extension?: string
+    isLinked?: boolean
+    savedPath?: string
+    absolutePath?: string
+    pathType?: string
+    linkStatus?: string
+    instanceCount?: number
+    viewSpecificInstanceCount?: number
+    purgeState?: number
+    
+    familyTypeIndex?: number
+    familyType?: IFamilyType
+    categoryIndex?: number
+    category?: ICategory
+    elementIndex?: number
+    element?: IElement
+}
+
+export interface ICadFileTable {
+    getCount(): Promise<number>
+    get(cadFileIndex: number): Promise<ICadFile>
+    getAll(): Promise<ICadFile[]>
+    
+    getFileName(cadFileIndex: number): Promise<string | undefined>
+    getAllFileName(): Promise<string[] | undefined>
+    getExtension(cadFileIndex: number): Promise<string | undefined>
+    getAllExtension(): Promise<string[] | undefined>
+    getIsLinked(cadFileIndex: number): Promise<boolean | undefined>
+    getAllIsLinked(): Promise<boolean[] | undefined>
+    getSavedPath(cadFileIndex: number): Promise<string | undefined>
+    getAllSavedPath(): Promise<string[] | undefined>
+    getAbsolutePath(cadFileIndex: number): Promise<string | undefined>
+    getAllAbsolutePath(): Promise<string[] | undefined>
+    getPathType(cadFileIndex: number): Promise<string | undefined>
+    getAllPathType(): Promise<string[] | undefined>
+    getLinkStatus(cadFileIndex: number): Promise<string | undefined>
+    getAllLinkStatus(): Promise<string[] | undefined>
+    getInstanceCount(cadFileIndex: number): Promise<number | undefined>
+    getAllInstanceCount(): Promise<number[] | undefined>
+    getViewSpecificInstanceCount(cadFileIndex: number): Promise<number | undefined>
+    getAllViewSpecificInstanceCount(): Promise<number[] | undefined>
+    getPurgeState(cadFileIndex: number): Promise<number | undefined>
+    getAllPurgeState(): Promise<number[] | undefined>
+    
+    getFamilyTypeIndex(cadFileIndex: number): Promise<number | undefined>
+    getAllFamilyTypeIndex(): Promise<number[] | undefined>
+    getFamilyType(cadFileIndex: number): Promise<IFamilyType | undefined>
+    getCategoryIndex(cadFileIndex: number): Promise<number | undefined>
+    getAllCategoryIndex(): Promise<number[] | undefined>
+    getCategory(cadFileIndex: number): Promise<ICategory | undefined>
+    getElementIndex(cadFileIndex: number): Promise<number | undefined>
+    getAllElementIndex(): Promise<number[] | undefined>
+    getElement(cadFileIndex: number): Promise<IElement | undefined>
+}
+
+export class CadFile implements ICadFile {
+    index: number
+    fileName?: string
+    extension?: string
+    isLinked?: boolean
+    savedPath?: string
+    absolutePath?: string
+    pathType?: string
+    linkStatus?: string
+    instanceCount?: number
+    viewSpecificInstanceCount?: number
+    purgeState?: number
+    
+    familyTypeIndex?: number
+    familyType?: IFamilyType
+    categoryIndex?: number
+    category?: ICategory
+    elementIndex?: number
+    element?: IElement
+    
+    static async createFromTable(table: ICadFileTable, index: number): Promise<ICadFile> {
+        let result = new CadFile()
+        result.index = index
+        
+        await Promise.all([
+            table.getFileName(index).then(v => result.fileName = v),
+            table.getExtension(index).then(v => result.extension = v),
+            table.getIsLinked(index).then(v => result.isLinked = v),
+            table.getSavedPath(index).then(v => result.savedPath = v),
+            table.getAbsolutePath(index).then(v => result.absolutePath = v),
+            table.getPathType(index).then(v => result.pathType = v),
+            table.getLinkStatus(index).then(v => result.linkStatus = v),
+            table.getInstanceCount(index).then(v => result.instanceCount = v),
+            table.getViewSpecificInstanceCount(index).then(v => result.viewSpecificInstanceCount = v),
+            table.getPurgeState(index).then(v => result.purgeState = v),
+            table.getFamilyTypeIndex(index).then(v => result.familyTypeIndex = v),
+            table.getCategoryIndex(index).then(v => result.categoryIndex = v),
+            table.getElementIndex(index).then(v => result.elementIndex = v),
+        ])
+        
+        return result
+    }
+}
+
+export class CadFileTable implements ICadFileTable {
+    private document: VimDocument
+    private entityTable: EntityTable
+    
+    static async createFromDocument(document: VimDocument): Promise<ICadFileTable | undefined> {
+        const entity = await document.entities.getBfast("Vim.CadFile")
+        
+        if (!entity) {
+            return undefined
+        }
+        
+        let table = new CadFileTable()
+        table.document = document
+        table.entityTable = new EntityTable(entity, document.strings)
+        
+        return table
+    }
+    
+    getCount(): Promise<number> {
+        return this.entityTable.getCount()
+    }
+    
+    async get(cadFileIndex: number): Promise<ICadFile> {
+        return await CadFile.createFromTable(this, cadFileIndex)
+    }
+    
+    async getAll(): Promise<ICadFile[]> {
+        const localTable = await this.entityTable.getLocal()
+        
+        let fileName: string[] | undefined
+        let extension: string[] | undefined
+        let isLinked: boolean[] | undefined
+        let savedPath: string[] | undefined
+        let absolutePath: string[] | undefined
+        let pathType: string[] | undefined
+        let linkStatus: string[] | undefined
+        let instanceCount: number[] | undefined
+        let viewSpecificInstanceCount: number[] | undefined
+        let purgeState: number[] | undefined
+        let familyTypeIndex: number[] | undefined
+        let categoryIndex: number[] | undefined
+        let elementIndex: number[] | undefined
+        
+        await Promise.all([
+            (async () => { fileName = (await localTable.getStringArray("string:FileName")) })(),
+            (async () => { extension = (await localTable.getStringArray("string:Extension")) })(),
+            (async () => { isLinked = (await localTable.getBooleanArray("byte:IsLinked")) })(),
+            (async () => { savedPath = (await localTable.getStringArray("string:SavedPath")) })(),
+            (async () => { absolutePath = (await localTable.getStringArray("string:AbsolutePath")) })(),
+            (async () => { pathType = (await localTable.getStringArray("string:PathType")) })(),
+            (async () => { linkStatus = (await localTable.getStringArray("string:LinkStatus")) })(),
+            (async () => { instanceCount = (await localTable.getNumberArray("int:InstanceCount")) })(),
+            (async () => { viewSpecificInstanceCount = (await localTable.getNumberArray("int:ViewSpecificInstanceCount")) })(),
+            (async () => { purgeState = (await localTable.getNumberArray("int:PurgeState")) })(),
+            (async () => { familyTypeIndex = (await localTable.getNumberArray("index:Vim.FamilyType:FamilyType")) })(),
+            (async () => { categoryIndex = (await localTable.getNumberArray("index:Vim.Category:Category")) })(),
+            (async () => { elementIndex = (await localTable.getNumberArray("index:Vim.Element:Element")) })(),
+        ])
+        
+        let cadFile: ICadFile[] = []
+        
+        const rowCount = await this.getCount()
+        for (let i = 0; i < rowCount; i++) {
+            cadFile.push({
+                index: i,
+                fileName: fileName ? fileName[i] : undefined,
+                extension: extension ? extension[i] : undefined,
+                isLinked: isLinked ? isLinked[i] : undefined,
+                savedPath: savedPath ? savedPath[i] : undefined,
+                absolutePath: absolutePath ? absolutePath[i] : undefined,
+                pathType: pathType ? pathType[i] : undefined,
+                linkStatus: linkStatus ? linkStatus[i] : undefined,
+                instanceCount: instanceCount ? instanceCount[i] : undefined,
+                viewSpecificInstanceCount: viewSpecificInstanceCount ? viewSpecificInstanceCount[i] : undefined,
+                purgeState: purgeState ? purgeState[i] : undefined,
+                familyTypeIndex: familyTypeIndex ? familyTypeIndex[i] : undefined,
+                categoryIndex: categoryIndex ? categoryIndex[i] : undefined,
+                elementIndex: elementIndex ? elementIndex[i] : undefined
+            })
+        }
+        
+        return cadFile
+    }
+    
+    async getFileName(cadFileIndex: number): Promise<string | undefined> {
+        return (await this.entityTable.getString(cadFileIndex, "string:FileName"))
+    }
+    
+    async getAllFileName(): Promise<string[] | undefined> {
+        return (await this.entityTable.getStringArray("string:FileName"))
+    }
+    
+    async getExtension(cadFileIndex: number): Promise<string | undefined> {
+        return (await this.entityTable.getString(cadFileIndex, "string:Extension"))
+    }
+    
+    async getAllExtension(): Promise<string[] | undefined> {
+        return (await this.entityTable.getStringArray("string:Extension"))
+    }
+    
+    async getIsLinked(cadFileIndex: number): Promise<boolean | undefined> {
+        return (await this.entityTable.getBoolean(cadFileIndex, "byte:IsLinked"))
+    }
+    
+    async getAllIsLinked(): Promise<boolean[] | undefined> {
+        return (await this.entityTable.getBooleanArray("byte:IsLinked"))
+    }
+    
+    async getSavedPath(cadFileIndex: number): Promise<string | undefined> {
+        return (await this.entityTable.getString(cadFileIndex, "string:SavedPath"))
+    }
+    
+    async getAllSavedPath(): Promise<string[] | undefined> {
+        return (await this.entityTable.getStringArray("string:SavedPath"))
+    }
+    
+    async getAbsolutePath(cadFileIndex: number): Promise<string | undefined> {
+        return (await this.entityTable.getString(cadFileIndex, "string:AbsolutePath"))
+    }
+    
+    async getAllAbsolutePath(): Promise<string[] | undefined> {
+        return (await this.entityTable.getStringArray("string:AbsolutePath"))
+    }
+    
+    async getPathType(cadFileIndex: number): Promise<string | undefined> {
+        return (await this.entityTable.getString(cadFileIndex, "string:PathType"))
+    }
+    
+    async getAllPathType(): Promise<string[] | undefined> {
+        return (await this.entityTable.getStringArray("string:PathType"))
+    }
+    
+    async getLinkStatus(cadFileIndex: number): Promise<string | undefined> {
+        return (await this.entityTable.getString(cadFileIndex, "string:LinkStatus"))
+    }
+    
+    async getAllLinkStatus(): Promise<string[] | undefined> {
+        return (await this.entityTable.getStringArray("string:LinkStatus"))
+    }
+    
+    async getInstanceCount(cadFileIndex: number): Promise<number | undefined> {
+        return (await this.entityTable.getNumber(cadFileIndex, "int:InstanceCount"))
+    }
+    
+    async getAllInstanceCount(): Promise<number[] | undefined> {
+        return (await this.entityTable.getNumberArray("int:InstanceCount"))
+    }
+    
+    async getViewSpecificInstanceCount(cadFileIndex: number): Promise<number | undefined> {
+        return (await this.entityTable.getNumber(cadFileIndex, "int:ViewSpecificInstanceCount"))
+    }
+    
+    async getAllViewSpecificInstanceCount(): Promise<number[] | undefined> {
+        return (await this.entityTable.getNumberArray("int:ViewSpecificInstanceCount"))
+    }
+    
+    async getPurgeState(cadFileIndex: number): Promise<number | undefined> {
+        return (await this.entityTable.getNumber(cadFileIndex, "int:PurgeState"))
+    }
+    
+    async getAllPurgeState(): Promise<number[] | undefined> {
+        return (await this.entityTable.getNumberArray("int:PurgeState"))
+    }
+    
+    async getFamilyTypeIndex(cadFileIndex: number): Promise<number | undefined> {
+        return await this.entityTable.getNumber(cadFileIndex, "index:Vim.FamilyType:FamilyType")
+    }
+    
+    async getAllFamilyTypeIndex(): Promise<number[] | undefined> {
+        return await this.entityTable.getNumberArray("index:Vim.FamilyType:FamilyType")
+    }
+    
+    async getFamilyType(cadFileIndex: number): Promise<IFamilyType | undefined> {
+        const index = await this.getFamilyTypeIndex(cadFileIndex)
+        
+        if (index === undefined) {
+            return undefined
+        }
+        
+        return await this.document.familyType?.get(index)
+    }
+    
+    async getCategoryIndex(cadFileIndex: number): Promise<number | undefined> {
+        return await this.entityTable.getNumber(cadFileIndex, "index:Vim.Category:Category")
+    }
+    
+    async getAllCategoryIndex(): Promise<number[] | undefined> {
+        return await this.entityTable.getNumberArray("index:Vim.Category:Category")
+    }
+    
+    async getCategory(cadFileIndex: number): Promise<ICategory | undefined> {
+        const index = await this.getCategoryIndex(cadFileIndex)
+        
+        if (index === undefined) {
+            return undefined
+        }
+        
+        return await this.document.category?.get(index)
+    }
+    
+    async getElementIndex(cadFileIndex: number): Promise<number | undefined> {
+        return await this.entityTable.getNumber(cadFileIndex, "index:Vim.Element:Element")
+    }
+    
+    async getAllElementIndex(): Promise<number[] | undefined> {
+        return await this.entityTable.getNumberArray("index:Vim.Element:Element")
+    }
+    
+    async getElement(cadFileIndex: number): Promise<IElement | undefined> {
+        const index = await this.getElementIndex(cadFileIndex)
+        
+        if (index === undefined) {
+            return undefined
+        }
+        
+        return await this.document.element?.get(index)
+    }
+    
+}
+
+export interface ICadInstance {
+    index: number
+    fileName?: string
+    isLinked?: boolean
+    isViewSpecific?: boolean
+    
+    cadFileIndex?: number
+    cadFile?: ICadFile
+    ownerViewIndex?: number
+    ownerView?: IView
+    elementIndex?: number
+    element?: IElement
+}
+
+export interface ICadInstanceTable {
+    getCount(): Promise<number>
+    get(cadInstanceIndex: number): Promise<ICadInstance>
+    getAll(): Promise<ICadInstance[]>
+    
+    getFileName(cadInstanceIndex: number): Promise<string | undefined>
+    getAllFileName(): Promise<string[] | undefined>
+    getIsLinked(cadInstanceIndex: number): Promise<boolean | undefined>
+    getAllIsLinked(): Promise<boolean[] | undefined>
+    getIsViewSpecific(cadInstanceIndex: number): Promise<boolean | undefined>
+    getAllIsViewSpecific(): Promise<boolean[] | undefined>
+    
+    getCadFileIndex(cadInstanceIndex: number): Promise<number | undefined>
+    getAllCadFileIndex(): Promise<number[] | undefined>
+    getCadFile(cadInstanceIndex: number): Promise<ICadFile | undefined>
+    getOwnerViewIndex(cadInstanceIndex: number): Promise<number | undefined>
+    getAllOwnerViewIndex(): Promise<number[] | undefined>
+    getOwnerView(cadInstanceIndex: number): Promise<IView | undefined>
+    getElementIndex(cadInstanceIndex: number): Promise<number | undefined>
+    getAllElementIndex(): Promise<number[] | undefined>
+    getElement(cadInstanceIndex: number): Promise<IElement | undefined>
+}
+
+export class CadInstance implements ICadInstance {
+    index: number
+    fileName?: string
+    isLinked?: boolean
+    isViewSpecific?: boolean
+    
+    cadFileIndex?: number
+    cadFile?: ICadFile
+    ownerViewIndex?: number
+    ownerView?: IView
+    elementIndex?: number
+    element?: IElement
+    
+    static async createFromTable(table: ICadInstanceTable, index: number): Promise<ICadInstance> {
+        let result = new CadInstance()
+        result.index = index
+        
+        await Promise.all([
+            table.getFileName(index).then(v => result.fileName = v),
+            table.getIsLinked(index).then(v => result.isLinked = v),
+            table.getIsViewSpecific(index).then(v => result.isViewSpecific = v),
+            table.getCadFileIndex(index).then(v => result.cadFileIndex = v),
+            table.getOwnerViewIndex(index).then(v => result.ownerViewIndex = v),
+            table.getElementIndex(index).then(v => result.elementIndex = v),
+        ])
+        
+        return result
+    }
+}
+
+export class CadInstanceTable implements ICadInstanceTable {
+    private document: VimDocument
+    private entityTable: EntityTable
+    
+    static async createFromDocument(document: VimDocument): Promise<ICadInstanceTable | undefined> {
+        const entity = await document.entities.getBfast("Vim.CadInstance")
+        
+        if (!entity) {
+            return undefined
+        }
+        
+        let table = new CadInstanceTable()
+        table.document = document
+        table.entityTable = new EntityTable(entity, document.strings)
+        
+        return table
+    }
+    
+    getCount(): Promise<number> {
+        return this.entityTable.getCount()
+    }
+    
+    async get(cadInstanceIndex: number): Promise<ICadInstance> {
+        return await CadInstance.createFromTable(this, cadInstanceIndex)
+    }
+    
+    async getAll(): Promise<ICadInstance[]> {
+        const localTable = await this.entityTable.getLocal()
+        
+        let fileName: string[] | undefined
+        let isLinked: boolean[] | undefined
+        let isViewSpecific: boolean[] | undefined
+        let cadFileIndex: number[] | undefined
+        let ownerViewIndex: number[] | undefined
+        let elementIndex: number[] | undefined
+        
+        await Promise.all([
+            (async () => { fileName = (await localTable.getStringArray("string:FileName")) })(),
+            (async () => { isLinked = (await localTable.getBooleanArray("byte:IsLinked")) })(),
+            (async () => { isViewSpecific = (await localTable.getBooleanArray("byte:IsViewSpecific")) })(),
+            (async () => { cadFileIndex = (await localTable.getNumberArray("index:Vim.CadFile:CadFile")) })(),
+            (async () => { ownerViewIndex = (await localTable.getNumberArray("index:Vim.View:OwnerView")) })(),
+            (async () => { elementIndex = (await localTable.getNumberArray("index:Vim.Element:Element")) })(),
+        ])
+        
+        let cadInstance: ICadInstance[] = []
+        
+        const rowCount = await this.getCount()
+        for (let i = 0; i < rowCount; i++) {
+            cadInstance.push({
+                index: i,
+                fileName: fileName ? fileName[i] : undefined,
+                isLinked: isLinked ? isLinked[i] : undefined,
+                isViewSpecific: isViewSpecific ? isViewSpecific[i] : undefined,
+                cadFileIndex: cadFileIndex ? cadFileIndex[i] : undefined,
+                ownerViewIndex: ownerViewIndex ? ownerViewIndex[i] : undefined,
+                elementIndex: elementIndex ? elementIndex[i] : undefined
+            })
+        }
+        
+        return cadInstance
+    }
+    
+    async getFileName(cadInstanceIndex: number): Promise<string | undefined> {
+        return (await this.entityTable.getString(cadInstanceIndex, "string:FileName"))
+    }
+    
+    async getAllFileName(): Promise<string[] | undefined> {
+        return (await this.entityTable.getStringArray("string:FileName"))
+    }
+    
+    async getIsLinked(cadInstanceIndex: number): Promise<boolean | undefined> {
+        return (await this.entityTable.getBoolean(cadInstanceIndex, "byte:IsLinked"))
+    }
+    
+    async getAllIsLinked(): Promise<boolean[] | undefined> {
+        return (await this.entityTable.getBooleanArray("byte:IsLinked"))
+    }
+    
+    async getIsViewSpecific(cadInstanceIndex: number): Promise<boolean | undefined> {
+        return (await this.entityTable.getBoolean(cadInstanceIndex, "byte:IsViewSpecific"))
+    }
+    
+    async getAllIsViewSpecific(): Promise<boolean[] | undefined> {
+        return (await this.entityTable.getBooleanArray("byte:IsViewSpecific"))
+    }
+    
+    async getCadFileIndex(cadInstanceIndex: number): Promise<number | undefined> {
+        return await this.entityTable.getNumber(cadInstanceIndex, "index:Vim.CadFile:CadFile")
+    }
+    
+    async getAllCadFileIndex(): Promise<number[] | undefined> {
+        return await this.entityTable.getNumberArray("index:Vim.CadFile:CadFile")
+    }
+    
+    async getCadFile(cadInstanceIndex: number): Promise<ICadFile | undefined> {
+        const index = await this.getCadFileIndex(cadInstanceIndex)
+        
+        if (index === undefined) {
+            return undefined
+        }
+        
+        return await this.document.cadFile?.get(index)
+    }
+    
+    async getOwnerViewIndex(cadInstanceIndex: number): Promise<number | undefined> {
+        return await this.entityTable.getNumber(cadInstanceIndex, "index:Vim.View:OwnerView")
+    }
+    
+    async getAllOwnerViewIndex(): Promise<number[] | undefined> {
+        return await this.entityTable.getNumberArray("index:Vim.View:OwnerView")
+    }
+    
+    async getOwnerView(cadInstanceIndex: number): Promise<IView | undefined> {
+        const index = await this.getOwnerViewIndex(cadInstanceIndex)
+        
+        if (index === undefined) {
+            return undefined
+        }
+        
+        return await this.document.view?.get(index)
+    }
+    
+    async getElementIndex(cadInstanceIndex: number): Promise<number | undefined> {
+        return await this.entityTable.getNumber(cadInstanceIndex, "index:Vim.Element:Element")
+    }
+    
+    async getAllElementIndex(): Promise<number[] | undefined> {
+        return await this.entityTable.getNumberArray("index:Vim.Element:Element")
+    }
+    
+    async getElement(cadInstanceIndex: number): Promise<IElement | undefined> {
+        const index = await this.getElementIndex(cadInstanceIndex)
+        
+        if (index === undefined) {
+            return undefined
+        }
+        
+        return await this.document.element?.get(index)
+    }
+    
+}
+
 export class VimDocument {
     asset: IAssetTable | undefined
     displayUnit: IDisplayUnitTable | undefined
@@ -13924,6 +14616,8 @@ export class VimDocument {
     syncSession: ISyncSessionTable | undefined
     elementChange: IElementChangeTable | undefined
     activityMarker: IActivityMarkerTable | undefined
+    cadFile: ICadFileTable | undefined
+    cadInstance: ICadInstanceTable | undefined
     
     entities: BFast
     strings: string[] | undefined
@@ -14006,6 +14700,8 @@ export class VimDocument {
         doc.syncSession = await SyncSessionTable.createFromDocument(doc)
         doc.elementChange = await ElementChangeTable.createFromDocument(doc)
         doc.activityMarker = await ActivityMarkerTable.createFromDocument(doc)
+        doc.cadFile = await CadFileTable.createFromDocument(doc)
+        doc.cadInstance = await CadInstanceTable.createFromDocument(doc)
         
         return doc
     }

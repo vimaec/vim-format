@@ -142,6 +142,10 @@ namespace Vim
     class ElementChangeTable;
     class ActivityMarker;
     class ActivityMarkerTable;
+    class CadFile;
+    class CadFileTable;
+    class CadInstance;
+    class CadInstanceTable;
     
     class DocumentModel
     {
@@ -211,6 +215,8 @@ namespace Vim
         SyncSessionTable* mSyncSession;
         ElementChangeTable* mElementChange;
         ActivityMarkerTable* mActivityMarker;
+        CadFileTable* mCadFile;
+        CadInstanceTable* mCadInstance;
         
         DocumentModel(Scene& scene);
         ~DocumentModel();
@@ -3354,6 +3360,12 @@ namespace Vim
         std::string mVersion;
         std::string mUser;
         long long mFileLength;
+        int mFileLengthSource;
+        std::string mFileLengthPath;
+        bool mIsCloudModel;
+        std::string mCloudProjectGuid;
+        std::string mCloudModelGuid;
+        int mPurgeableElementCount;
         
         int mActiveViewIndex;
         View* mActiveView;
@@ -3413,6 +3425,12 @@ namespace Vim
             bimDocument->mVersion = GetVersion(bimDocumentIndex);
             bimDocument->mUser = GetUser(bimDocumentIndex);
             bimDocument->mFileLength = GetFileLength(bimDocumentIndex);
+            bimDocument->mFileLengthSource = GetFileLengthSource(bimDocumentIndex);
+            bimDocument->mFileLengthPath = GetFileLengthPath(bimDocumentIndex);
+            bimDocument->mIsCloudModel = GetIsCloudModel(bimDocumentIndex);
+            bimDocument->mCloudProjectGuid = GetCloudProjectGuid(bimDocumentIndex);
+            bimDocument->mCloudModelGuid = GetCloudModelGuid(bimDocumentIndex);
+            bimDocument->mPurgeableElementCount = GetPurgeableElementCount(bimDocumentIndex);
             bimDocument->mActiveViewIndex = GetActiveViewIndex(bimDocumentIndex);
             bimDocument->mOwnerFamilyIndex = GetOwnerFamilyIndex(bimDocumentIndex);
             bimDocument->mParentIndex = GetParentIndex(bimDocumentIndex);
@@ -3451,6 +3469,12 @@ namespace Vim
             bool existsVersion = mEntityTable.column_exists("string:Version");
             bool existsUser = mEntityTable.column_exists("string:User");
             bool existsFileLength = mEntityTable.column_exists("long:FileLength");
+            bool existsFileLengthSource = mEntityTable.column_exists("int:FileLengthSource");
+            bool existsFileLengthPath = mEntityTable.column_exists("string:FileLengthPath");
+            bool existsIsCloudModel = mEntityTable.column_exists("byte:IsCloudModel");
+            bool existsCloudProjectGuid = mEntityTable.column_exists("string:CloudProjectGuid");
+            bool existsCloudModelGuid = mEntityTable.column_exists("string:CloudModelGuid");
+            bool existsPurgeableElementCount = mEntityTable.column_exists("int:PurgeableElementCount");
             bool existsActiveView = mEntityTable.column_exists("index:Vim.View:ActiveView");
             bool existsOwnerFamily = mEntityTable.column_exists("index:Vim.Family:OwnerFamily");
             bool existsParent = mEntityTable.column_exists("index:Vim.BimDocument:Parent");
@@ -3549,6 +3573,27 @@ namespace Vim
                 memcpy(fileLengthData, mEntityTable.mDataColumns["long:FileLength"].begin(), count * sizeof(long long));
             }
             
+            int* fileLengthSourceData = new int[count];
+            if (mEntityTable.column_exists("int:FileLengthSource")) {
+                memcpy(fileLengthSourceData, mEntityTable.mDataColumns["int:FileLengthSource"].begin(), count * sizeof(int));
+            }
+            
+            const std::vector<int>& fileLengthPathData = mEntityTable.column_exists("string:FileLengthPath") ? mEntityTable.mStringColumns["string:FileLengthPath"] : std::vector<int>();
+            
+            bfast::byte* isCloudModelData = new bfast::byte[count];
+            if (mEntityTable.column_exists("byte:IsCloudModel")) {
+                memcpy(isCloudModelData, mEntityTable.mDataColumns["byte:IsCloudModel"].begin(), count * sizeof(bfast::byte));
+            }
+            
+            const std::vector<int>& cloudProjectGuidData = mEntityTable.column_exists("string:CloudProjectGuid") ? mEntityTable.mStringColumns["string:CloudProjectGuid"] : std::vector<int>();
+            
+            const std::vector<int>& cloudModelGuidData = mEntityTable.column_exists("string:CloudModelGuid") ? mEntityTable.mStringColumns["string:CloudModelGuid"] : std::vector<int>();
+            
+            int* purgeableElementCountData = new int[count];
+            if (mEntityTable.column_exists("int:PurgeableElementCount")) {
+                memcpy(purgeableElementCountData, mEntityTable.mDataColumns["int:PurgeableElementCount"].begin(), count * sizeof(int));
+            }
+            
             const std::vector<int>& activeViewData = mEntityTable.column_exists("index:Vim.View:ActiveView") ? mEntityTable.mIndexColumns["index:Vim.View:ActiveView"] : std::vector<int>();
             const std::vector<int>& ownerFamilyData = mEntityTable.column_exists("index:Vim.Family:OwnerFamily") ? mEntityTable.mIndexColumns["index:Vim.Family:OwnerFamily"] : std::vector<int>();
             const std::vector<int>& parentData = mEntityTable.column_exists("index:Vim.BimDocument:Parent") ? mEntityTable.mIndexColumns["index:Vim.BimDocument:Parent"] : std::vector<int>();
@@ -3616,6 +3661,18 @@ namespace Vim
                     entity.mUser = std::string(reinterpret_cast<const char*>(mStrings[userData[i]]));
                 if (existsFileLength)
                     entity.mFileLength = fileLengthData[i];
+                if (existsFileLengthSource)
+                    entity.mFileLengthSource = fileLengthSourceData[i];
+                if (existsFileLengthPath)
+                    entity.mFileLengthPath = std::string(reinterpret_cast<const char*>(mStrings[fileLengthPathData[i]]));
+                if (existsIsCloudModel)
+                    entity.mIsCloudModel = isCloudModelData[i];
+                if (existsCloudProjectGuid)
+                    entity.mCloudProjectGuid = std::string(reinterpret_cast<const char*>(mStrings[cloudProjectGuidData[i]]));
+                if (existsCloudModelGuid)
+                    entity.mCloudModelGuid = std::string(reinterpret_cast<const char*>(mStrings[cloudModelGuidData[i]]));
+                if (existsPurgeableElementCount)
+                    entity.mPurgeableElementCount = purgeableElementCountData[i];
                 entity.mActiveViewIndex = existsActiveView ? activeViewData[i] : -1;
                 entity.mOwnerFamilyIndex = existsOwnerFamily ? ownerFamilyData[i] : -1;
                 entity.mParentIndex = existsParent ? parentData[i] : -1;
@@ -3633,6 +3690,9 @@ namespace Vim
             delete[] timeZoneData;
             delete[] elevationData;
             delete[] fileLengthData;
+            delete[] fileLengthSourceData;
+            delete[] isCloudModelData;
+            delete[] purgeableElementCountData;
             
             return bimDocument;
         }
@@ -4468,6 +4528,177 @@ namespace Vim
             return result;
         }
         
+        int GetFileLengthSource(int bimDocumentIndex)
+        {
+            if (bimDocumentIndex < 0 || bimDocumentIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("int:FileLengthSource")) {
+                return *reinterpret_cast<int*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["int:FileLengthSource"].begin() + bimDocumentIndex * sizeof(int)));
+            }
+            
+            return {};
+        }
+        
+        std::vector<int>* GetAllFileLengthSource()
+        {
+            const auto count = GetCount();
+            
+            int* fileLengthSourceData = new int[count];
+            if (mEntityTable.column_exists("int:FileLengthSource")) {
+                memcpy(fileLengthSourceData, mEntityTable.mDataColumns["int:FileLengthSource"].begin(), count * sizeof(int));
+            }
+            
+            std::vector<int>* result = new std::vector<int>(fileLengthSourceData, fileLengthSourceData + count);
+            
+            delete[] fileLengthSourceData;
+            
+            return result;
+        }
+        
+        std::string GetFileLengthPath(int bimDocumentIndex)
+        {
+            if (bimDocumentIndex < 0 || bimDocumentIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("string:FileLengthPath")) {
+                return std::string(reinterpret_cast<const char*>(mStrings[mEntityTable.mStringColumns["string:FileLengthPath"][bimDocumentIndex]]));
+            }
+            
+            return {};
+        }
+        
+        std::vector<std::string>* GetAllFileLengthPath()
+        {
+            const auto count = GetCount();
+            
+            const std::vector<int>& fileLengthPathData = mEntityTable.column_exists("string:FileLengthPath") ? mEntityTable.mStringColumns["string:FileLengthPath"] : std::vector<int>();
+            
+            std::vector<std::string>* result = new std::vector<std::string>();
+            result->reserve(count);
+            
+            for (int i = 0; i < count; ++i)
+            {
+                result->push_back(std::string(reinterpret_cast<const char*>(mStrings[fileLengthPathData[i]])));
+            }
+            
+            return result;
+        }
+        
+        bool GetIsCloudModel(int bimDocumentIndex)
+        {
+            if (bimDocumentIndex < 0 || bimDocumentIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("byte:IsCloudModel")) {
+                return static_cast<bool>(*reinterpret_cast<bfast::byte*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["byte:IsCloudModel"].begin() + bimDocumentIndex * sizeof(bfast::byte))));
+            }
+            
+            return {};
+        }
+        
+        std::vector<bool>* GetAllIsCloudModel()
+        {
+            const auto count = GetCount();
+            
+            bfast::byte* isCloudModelData = new bfast::byte[count];
+            if (mEntityTable.column_exists("byte:IsCloudModel")) {
+                memcpy(isCloudModelData, mEntityTable.mDataColumns["byte:IsCloudModel"].begin(), count * sizeof(bfast::byte));
+            }
+            
+            std::vector<bool>* result = new std::vector<bool>(isCloudModelData, isCloudModelData + count);
+            
+            delete[] isCloudModelData;
+            
+            return result;
+        }
+        
+        std::string GetCloudProjectGuid(int bimDocumentIndex)
+        {
+            if (bimDocumentIndex < 0 || bimDocumentIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("string:CloudProjectGuid")) {
+                return std::string(reinterpret_cast<const char*>(mStrings[mEntityTable.mStringColumns["string:CloudProjectGuid"][bimDocumentIndex]]));
+            }
+            
+            return {};
+        }
+        
+        std::vector<std::string>* GetAllCloudProjectGuid()
+        {
+            const auto count = GetCount();
+            
+            const std::vector<int>& cloudProjectGuidData = mEntityTable.column_exists("string:CloudProjectGuid") ? mEntityTable.mStringColumns["string:CloudProjectGuid"] : std::vector<int>();
+            
+            std::vector<std::string>* result = new std::vector<std::string>();
+            result->reserve(count);
+            
+            for (int i = 0; i < count; ++i)
+            {
+                result->push_back(std::string(reinterpret_cast<const char*>(mStrings[cloudProjectGuidData[i]])));
+            }
+            
+            return result;
+        }
+        
+        std::string GetCloudModelGuid(int bimDocumentIndex)
+        {
+            if (bimDocumentIndex < 0 || bimDocumentIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("string:CloudModelGuid")) {
+                return std::string(reinterpret_cast<const char*>(mStrings[mEntityTable.mStringColumns["string:CloudModelGuid"][bimDocumentIndex]]));
+            }
+            
+            return {};
+        }
+        
+        std::vector<std::string>* GetAllCloudModelGuid()
+        {
+            const auto count = GetCount();
+            
+            const std::vector<int>& cloudModelGuidData = mEntityTable.column_exists("string:CloudModelGuid") ? mEntityTable.mStringColumns["string:CloudModelGuid"] : std::vector<int>();
+            
+            std::vector<std::string>* result = new std::vector<std::string>();
+            result->reserve(count);
+            
+            for (int i = 0; i < count; ++i)
+            {
+                result->push_back(std::string(reinterpret_cast<const char*>(mStrings[cloudModelGuidData[i]])));
+            }
+            
+            return result;
+        }
+        
+        int GetPurgeableElementCount(int bimDocumentIndex)
+        {
+            if (bimDocumentIndex < 0 || bimDocumentIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("int:PurgeableElementCount")) {
+                return *reinterpret_cast<int*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["int:PurgeableElementCount"].begin() + bimDocumentIndex * sizeof(int)));
+            }
+            
+            return {};
+        }
+        
+        std::vector<int>* GetAllPurgeableElementCount()
+        {
+            const auto count = GetCount();
+            
+            int* purgeableElementCountData = new int[count];
+            if (mEntityTable.column_exists("int:PurgeableElementCount")) {
+                memcpy(purgeableElementCountData, mEntityTable.mDataColumns["int:PurgeableElementCount"].begin(), count * sizeof(int));
+            }
+            
+            std::vector<int>* result = new std::vector<int>(purgeableElementCountData, purgeableElementCountData + count);
+            
+            delete[] purgeableElementCountData;
+            
+            return result;
+        }
+        
         int GetActiveViewIndex(int bimDocumentIndex)
         {
             if (!mEntityTable.column_exists("index:Vim.View:ActiveView")) {
@@ -5135,6 +5366,8 @@ namespace Vim
         std::string mStructuralSectionShape;
         bool mIsSystemFamily;
         bool mIsInPlace;
+        int mInstanceCount;
+        int mPurgeState;
         
         int mFamilyCategoryIndex;
         Category* mFamilyCategory;
@@ -5165,6 +5398,8 @@ namespace Vim
             family->mStructuralSectionShape = GetStructuralSectionShape(familyIndex);
             family->mIsSystemFamily = GetIsSystemFamily(familyIndex);
             family->mIsInPlace = GetIsInPlace(familyIndex);
+            family->mInstanceCount = GetInstanceCount(familyIndex);
+            family->mPurgeState = GetPurgeState(familyIndex);
             family->mFamilyCategoryIndex = GetFamilyCategoryIndex(familyIndex);
             family->mElementIndex = GetElementIndex(familyIndex);
             return family;
@@ -5176,6 +5411,8 @@ namespace Vim
             bool existsStructuralSectionShape = mEntityTable.column_exists("string:StructuralSectionShape");
             bool existsIsSystemFamily = mEntityTable.column_exists("byte:IsSystemFamily");
             bool existsIsInPlace = mEntityTable.column_exists("byte:IsInPlace");
+            bool existsInstanceCount = mEntityTable.column_exists("int:InstanceCount");
+            bool existsPurgeState = mEntityTable.column_exists("int:PurgeState");
             bool existsFamilyCategory = mEntityTable.column_exists("index:Vim.Category:FamilyCategory");
             bool existsElement = mEntityTable.column_exists("index:Vim.Element:Element");
             
@@ -5198,6 +5435,16 @@ namespace Vim
                 memcpy(isInPlaceData, mEntityTable.mDataColumns["byte:IsInPlace"].begin(), count * sizeof(bfast::byte));
             }
             
+            int* instanceCountData = new int[count];
+            if (mEntityTable.column_exists("int:InstanceCount")) {
+                memcpy(instanceCountData, mEntityTable.mDataColumns["int:InstanceCount"].begin(), count * sizeof(int));
+            }
+            
+            int* purgeStateData = new int[count];
+            if (mEntityTable.column_exists("int:PurgeState")) {
+                memcpy(purgeStateData, mEntityTable.mDataColumns["int:PurgeState"].begin(), count * sizeof(int));
+            }
+            
             const std::vector<int>& familyCategoryData = mEntityTable.column_exists("index:Vim.Category:FamilyCategory") ? mEntityTable.mIndexColumns["index:Vim.Category:FamilyCategory"] : std::vector<int>();
             const std::vector<int>& elementData = mEntityTable.column_exists("index:Vim.Element:Element") ? mEntityTable.mIndexColumns["index:Vim.Element:Element"] : std::vector<int>();
             
@@ -5213,6 +5460,10 @@ namespace Vim
                     entity.mIsSystemFamily = isSystemFamilyData[i];
                 if (existsIsInPlace)
                     entity.mIsInPlace = isInPlaceData[i];
+                if (existsInstanceCount)
+                    entity.mInstanceCount = instanceCountData[i];
+                if (existsPurgeState)
+                    entity.mPurgeState = purgeStateData[i];
                 entity.mFamilyCategoryIndex = existsFamilyCategory ? familyCategoryData[i] : -1;
                 entity.mElementIndex = existsElement ? elementData[i] : -1;
                 family->push_back(entity);
@@ -5220,6 +5471,8 @@ namespace Vim
             
             delete[] isSystemFamilyData;
             delete[] isInPlaceData;
+            delete[] instanceCountData;
+            delete[] purgeStateData;
             
             return family;
         }
@@ -5338,6 +5591,62 @@ namespace Vim
             return result;
         }
         
+        int GetInstanceCount(int familyIndex)
+        {
+            if (familyIndex < 0 || familyIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("int:InstanceCount")) {
+                return *reinterpret_cast<int*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["int:InstanceCount"].begin() + familyIndex * sizeof(int)));
+            }
+            
+            return {};
+        }
+        
+        std::vector<int>* GetAllInstanceCount()
+        {
+            const auto count = GetCount();
+            
+            int* instanceCountData = new int[count];
+            if (mEntityTable.column_exists("int:InstanceCount")) {
+                memcpy(instanceCountData, mEntityTable.mDataColumns["int:InstanceCount"].begin(), count * sizeof(int));
+            }
+            
+            std::vector<int>* result = new std::vector<int>(instanceCountData, instanceCountData + count);
+            
+            delete[] instanceCountData;
+            
+            return result;
+        }
+        
+        int GetPurgeState(int familyIndex)
+        {
+            if (familyIndex < 0 || familyIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("int:PurgeState")) {
+                return *reinterpret_cast<int*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["int:PurgeState"].begin() + familyIndex * sizeof(int)));
+            }
+            
+            return {};
+        }
+        
+        std::vector<int>* GetAllPurgeState()
+        {
+            const auto count = GetCount();
+            
+            int* purgeStateData = new int[count];
+            if (mEntityTable.column_exists("int:PurgeState")) {
+                memcpy(purgeStateData, mEntityTable.mDataColumns["int:PurgeState"].begin(), count * sizeof(int));
+            }
+            
+            std::vector<int>* result = new std::vector<int>(purgeStateData, purgeStateData + count);
+            
+            delete[] purgeStateData;
+            
+            return result;
+        }
+        
         int GetFamilyCategoryIndex(int familyIndex)
         {
             if (!mEntityTable.column_exists("index:Vim.Category:FamilyCategory")) {
@@ -5377,6 +5686,8 @@ namespace Vim
     public:
         int mIndex;
         bool mIsSystemFamilyType;
+        int mInstanceCount;
+        int mPurgeState;
         
         int mFamilyIndex;
         Family* mFamily;
@@ -5406,6 +5717,8 @@ namespace Vim
             FamilyType* familyType = new FamilyType();
             familyType->mIndex = familyTypeIndex;
             familyType->mIsSystemFamilyType = GetIsSystemFamilyType(familyTypeIndex);
+            familyType->mInstanceCount = GetInstanceCount(familyTypeIndex);
+            familyType->mPurgeState = GetPurgeState(familyTypeIndex);
             familyType->mFamilyIndex = GetFamilyIndex(familyTypeIndex);
             familyType->mCompoundStructureIndex = GetCompoundStructureIndex(familyTypeIndex);
             familyType->mElementIndex = GetElementIndex(familyTypeIndex);
@@ -5415,6 +5728,8 @@ namespace Vim
         std::vector<FamilyType>* GetAll()
         {
             bool existsIsSystemFamilyType = mEntityTable.column_exists("byte:IsSystemFamilyType");
+            bool existsInstanceCount = mEntityTable.column_exists("int:InstanceCount");
+            bool existsPurgeState = mEntityTable.column_exists("int:PurgeState");
             bool existsFamily = mEntityTable.column_exists("index:Vim.Family:Family");
             bool existsCompoundStructure = mEntityTable.column_exists("index:Vim.CompoundStructure:CompoundStructure");
             bool existsElement = mEntityTable.column_exists("index:Vim.Element:Element");
@@ -5429,6 +5744,16 @@ namespace Vim
                 memcpy(isSystemFamilyTypeData, mEntityTable.mDataColumns["byte:IsSystemFamilyType"].begin(), count * sizeof(bfast::byte));
             }
             
+            int* instanceCountData = new int[count];
+            if (mEntityTable.column_exists("int:InstanceCount")) {
+                memcpy(instanceCountData, mEntityTable.mDataColumns["int:InstanceCount"].begin(), count * sizeof(int));
+            }
+            
+            int* purgeStateData = new int[count];
+            if (mEntityTable.column_exists("int:PurgeState")) {
+                memcpy(purgeStateData, mEntityTable.mDataColumns["int:PurgeState"].begin(), count * sizeof(int));
+            }
+            
             const std::vector<int>& familyData = mEntityTable.column_exists("index:Vim.Family:Family") ? mEntityTable.mIndexColumns["index:Vim.Family:Family"] : std::vector<int>();
             const std::vector<int>& compoundStructureData = mEntityTable.column_exists("index:Vim.CompoundStructure:CompoundStructure") ? mEntityTable.mIndexColumns["index:Vim.CompoundStructure:CompoundStructure"] : std::vector<int>();
             const std::vector<int>& elementData = mEntityTable.column_exists("index:Vim.Element:Element") ? mEntityTable.mIndexColumns["index:Vim.Element:Element"] : std::vector<int>();
@@ -5439,6 +5764,10 @@ namespace Vim
                 entity.mIndex = i;
                 if (existsIsSystemFamilyType)
                     entity.mIsSystemFamilyType = isSystemFamilyTypeData[i];
+                if (existsInstanceCount)
+                    entity.mInstanceCount = instanceCountData[i];
+                if (existsPurgeState)
+                    entity.mPurgeState = purgeStateData[i];
                 entity.mFamilyIndex = existsFamily ? familyData[i] : -1;
                 entity.mCompoundStructureIndex = existsCompoundStructure ? compoundStructureData[i] : -1;
                 entity.mElementIndex = existsElement ? elementData[i] : -1;
@@ -5446,6 +5775,8 @@ namespace Vim
             }
             
             delete[] isSystemFamilyTypeData;
+            delete[] instanceCountData;
+            delete[] purgeStateData;
             
             return familyType;
         }
@@ -5474,6 +5805,62 @@ namespace Vim
             std::vector<bool>* result = new std::vector<bool>(isSystemFamilyTypeData, isSystemFamilyTypeData + count);
             
             delete[] isSystemFamilyTypeData;
+            
+            return result;
+        }
+        
+        int GetInstanceCount(int familyTypeIndex)
+        {
+            if (familyTypeIndex < 0 || familyTypeIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("int:InstanceCount")) {
+                return *reinterpret_cast<int*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["int:InstanceCount"].begin() + familyTypeIndex * sizeof(int)));
+            }
+            
+            return {};
+        }
+        
+        std::vector<int>* GetAllInstanceCount()
+        {
+            const auto count = GetCount();
+            
+            int* instanceCountData = new int[count];
+            if (mEntityTable.column_exists("int:InstanceCount")) {
+                memcpy(instanceCountData, mEntityTable.mDataColumns["int:InstanceCount"].begin(), count * sizeof(int));
+            }
+            
+            std::vector<int>* result = new std::vector<int>(instanceCountData, instanceCountData + count);
+            
+            delete[] instanceCountData;
+            
+            return result;
+        }
+        
+        int GetPurgeState(int familyTypeIndex)
+        {
+            if (familyTypeIndex < 0 || familyTypeIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("int:PurgeState")) {
+                return *reinterpret_cast<int*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["int:PurgeState"].begin() + familyTypeIndex * sizeof(int)));
+            }
+            
+            return {};
+        }
+        
+        std::vector<int>* GetAllPurgeState()
+        {
+            const auto count = GetCount();
+            
+            int* purgeStateData = new int[count];
+            if (mEntityTable.column_exists("int:PurgeState")) {
+                memcpy(purgeStateData, mEntityTable.mDataColumns["int:PurgeState"].begin(), count * sizeof(int));
+            }
+            
+            std::vector<int>* result = new std::vector<int>(purgeStateData, purgeStateData + count);
+            
+            delete[] purgeStateData;
             
             return result;
         }
@@ -19162,6 +19549,718 @@ namespace Vim
         return new ActivityMarkerTable(scene.mEntityTables["Vim.ActivityMarker"], scene.mStrings);
     }
     
+    class CadFile
+    {
+    public:
+        int mIndex;
+        std::string mFileName;
+        std::string mExtension;
+        bool mIsLinked;
+        std::string mSavedPath;
+        std::string mAbsolutePath;
+        std::string mPathType;
+        std::string mLinkStatus;
+        int mInstanceCount;
+        int mViewSpecificInstanceCount;
+        int mPurgeState;
+        
+        int mFamilyTypeIndex;
+        FamilyType* mFamilyType;
+        int mCategoryIndex;
+        Category* mCategory;
+        int mElementIndex;
+        Element* mElement;
+        
+        CadFile() {}
+    };
+    
+    class CadFileTable
+    {
+        EntityTable& mEntityTable;
+        std::vector<const bfast::byte*>& mStrings;
+    public:
+        CadFileTable(EntityTable& entityTable, std::vector<const bfast::byte*>& strings):
+            mEntityTable(entityTable), mStrings(strings) {}
+        
+        size_t GetCount()
+        {
+            return mEntityTable.get_count();
+        }
+        
+        CadFile* Get(int cadFileIndex)
+        {
+            CadFile* cadFile = new CadFile();
+            cadFile->mIndex = cadFileIndex;
+            cadFile->mFileName = GetFileName(cadFileIndex);
+            cadFile->mExtension = GetExtension(cadFileIndex);
+            cadFile->mIsLinked = GetIsLinked(cadFileIndex);
+            cadFile->mSavedPath = GetSavedPath(cadFileIndex);
+            cadFile->mAbsolutePath = GetAbsolutePath(cadFileIndex);
+            cadFile->mPathType = GetPathType(cadFileIndex);
+            cadFile->mLinkStatus = GetLinkStatus(cadFileIndex);
+            cadFile->mInstanceCount = GetInstanceCount(cadFileIndex);
+            cadFile->mViewSpecificInstanceCount = GetViewSpecificInstanceCount(cadFileIndex);
+            cadFile->mPurgeState = GetPurgeState(cadFileIndex);
+            cadFile->mFamilyTypeIndex = GetFamilyTypeIndex(cadFileIndex);
+            cadFile->mCategoryIndex = GetCategoryIndex(cadFileIndex);
+            cadFile->mElementIndex = GetElementIndex(cadFileIndex);
+            return cadFile;
+        }
+        
+        std::vector<CadFile>* GetAll()
+        {
+            bool existsFileName = mEntityTable.column_exists("string:FileName");
+            bool existsExtension = mEntityTable.column_exists("string:Extension");
+            bool existsIsLinked = mEntityTable.column_exists("byte:IsLinked");
+            bool existsSavedPath = mEntityTable.column_exists("string:SavedPath");
+            bool existsAbsolutePath = mEntityTable.column_exists("string:AbsolutePath");
+            bool existsPathType = mEntityTable.column_exists("string:PathType");
+            bool existsLinkStatus = mEntityTable.column_exists("string:LinkStatus");
+            bool existsInstanceCount = mEntityTable.column_exists("int:InstanceCount");
+            bool existsViewSpecificInstanceCount = mEntityTable.column_exists("int:ViewSpecificInstanceCount");
+            bool existsPurgeState = mEntityTable.column_exists("int:PurgeState");
+            bool existsFamilyType = mEntityTable.column_exists("index:Vim.FamilyType:FamilyType");
+            bool existsCategory = mEntityTable.column_exists("index:Vim.Category:Category");
+            bool existsElement = mEntityTable.column_exists("index:Vim.Element:Element");
+            
+            const auto count = GetCount();
+            
+            std::vector<CadFile>* cadFile = new std::vector<CadFile>();
+            cadFile->reserve(count);
+            
+            const std::vector<int>& fileNameData = mEntityTable.column_exists("string:FileName") ? mEntityTable.mStringColumns["string:FileName"] : std::vector<int>();
+            
+            const std::vector<int>& extensionData = mEntityTable.column_exists("string:Extension") ? mEntityTable.mStringColumns["string:Extension"] : std::vector<int>();
+            
+            bfast::byte* isLinkedData = new bfast::byte[count];
+            if (mEntityTable.column_exists("byte:IsLinked")) {
+                memcpy(isLinkedData, mEntityTable.mDataColumns["byte:IsLinked"].begin(), count * sizeof(bfast::byte));
+            }
+            
+            const std::vector<int>& savedPathData = mEntityTable.column_exists("string:SavedPath") ? mEntityTable.mStringColumns["string:SavedPath"] : std::vector<int>();
+            
+            const std::vector<int>& absolutePathData = mEntityTable.column_exists("string:AbsolutePath") ? mEntityTable.mStringColumns["string:AbsolutePath"] : std::vector<int>();
+            
+            const std::vector<int>& pathTypeData = mEntityTable.column_exists("string:PathType") ? mEntityTable.mStringColumns["string:PathType"] : std::vector<int>();
+            
+            const std::vector<int>& linkStatusData = mEntityTable.column_exists("string:LinkStatus") ? mEntityTable.mStringColumns["string:LinkStatus"] : std::vector<int>();
+            
+            int* instanceCountData = new int[count];
+            if (mEntityTable.column_exists("int:InstanceCount")) {
+                memcpy(instanceCountData, mEntityTable.mDataColumns["int:InstanceCount"].begin(), count * sizeof(int));
+            }
+            
+            int* viewSpecificInstanceCountData = new int[count];
+            if (mEntityTable.column_exists("int:ViewSpecificInstanceCount")) {
+                memcpy(viewSpecificInstanceCountData, mEntityTable.mDataColumns["int:ViewSpecificInstanceCount"].begin(), count * sizeof(int));
+            }
+            
+            int* purgeStateData = new int[count];
+            if (mEntityTable.column_exists("int:PurgeState")) {
+                memcpy(purgeStateData, mEntityTable.mDataColumns["int:PurgeState"].begin(), count * sizeof(int));
+            }
+            
+            const std::vector<int>& familyTypeData = mEntityTable.column_exists("index:Vim.FamilyType:FamilyType") ? mEntityTable.mIndexColumns["index:Vim.FamilyType:FamilyType"] : std::vector<int>();
+            const std::vector<int>& categoryData = mEntityTable.column_exists("index:Vim.Category:Category") ? mEntityTable.mIndexColumns["index:Vim.Category:Category"] : std::vector<int>();
+            const std::vector<int>& elementData = mEntityTable.column_exists("index:Vim.Element:Element") ? mEntityTable.mIndexColumns["index:Vim.Element:Element"] : std::vector<int>();
+            
+            for (int i = 0; i < count; ++i)
+            {
+                CadFile entity;
+                entity.mIndex = i;
+                if (existsFileName)
+                    entity.mFileName = std::string(reinterpret_cast<const char*>(mStrings[fileNameData[i]]));
+                if (existsExtension)
+                    entity.mExtension = std::string(reinterpret_cast<const char*>(mStrings[extensionData[i]]));
+                if (existsIsLinked)
+                    entity.mIsLinked = isLinkedData[i];
+                if (existsSavedPath)
+                    entity.mSavedPath = std::string(reinterpret_cast<const char*>(mStrings[savedPathData[i]]));
+                if (existsAbsolutePath)
+                    entity.mAbsolutePath = std::string(reinterpret_cast<const char*>(mStrings[absolutePathData[i]]));
+                if (existsPathType)
+                    entity.mPathType = std::string(reinterpret_cast<const char*>(mStrings[pathTypeData[i]]));
+                if (existsLinkStatus)
+                    entity.mLinkStatus = std::string(reinterpret_cast<const char*>(mStrings[linkStatusData[i]]));
+                if (existsInstanceCount)
+                    entity.mInstanceCount = instanceCountData[i];
+                if (existsViewSpecificInstanceCount)
+                    entity.mViewSpecificInstanceCount = viewSpecificInstanceCountData[i];
+                if (existsPurgeState)
+                    entity.mPurgeState = purgeStateData[i];
+                entity.mFamilyTypeIndex = existsFamilyType ? familyTypeData[i] : -1;
+                entity.mCategoryIndex = existsCategory ? categoryData[i] : -1;
+                entity.mElementIndex = existsElement ? elementData[i] : -1;
+                cadFile->push_back(entity);
+            }
+            
+            delete[] isLinkedData;
+            delete[] instanceCountData;
+            delete[] viewSpecificInstanceCountData;
+            delete[] purgeStateData;
+            
+            return cadFile;
+        }
+        
+        std::string GetFileName(int cadFileIndex)
+        {
+            if (cadFileIndex < 0 || cadFileIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("string:FileName")) {
+                return std::string(reinterpret_cast<const char*>(mStrings[mEntityTable.mStringColumns["string:FileName"][cadFileIndex]]));
+            }
+            
+            return {};
+        }
+        
+        std::vector<std::string>* GetAllFileName()
+        {
+            const auto count = GetCount();
+            
+            const std::vector<int>& fileNameData = mEntityTable.column_exists("string:FileName") ? mEntityTable.mStringColumns["string:FileName"] : std::vector<int>();
+            
+            std::vector<std::string>* result = new std::vector<std::string>();
+            result->reserve(count);
+            
+            for (int i = 0; i < count; ++i)
+            {
+                result->push_back(std::string(reinterpret_cast<const char*>(mStrings[fileNameData[i]])));
+            }
+            
+            return result;
+        }
+        
+        std::string GetExtension(int cadFileIndex)
+        {
+            if (cadFileIndex < 0 || cadFileIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("string:Extension")) {
+                return std::string(reinterpret_cast<const char*>(mStrings[mEntityTable.mStringColumns["string:Extension"][cadFileIndex]]));
+            }
+            
+            return {};
+        }
+        
+        std::vector<std::string>* GetAllExtension()
+        {
+            const auto count = GetCount();
+            
+            const std::vector<int>& extensionData = mEntityTable.column_exists("string:Extension") ? mEntityTable.mStringColumns["string:Extension"] : std::vector<int>();
+            
+            std::vector<std::string>* result = new std::vector<std::string>();
+            result->reserve(count);
+            
+            for (int i = 0; i < count; ++i)
+            {
+                result->push_back(std::string(reinterpret_cast<const char*>(mStrings[extensionData[i]])));
+            }
+            
+            return result;
+        }
+        
+        bool GetIsLinked(int cadFileIndex)
+        {
+            if (cadFileIndex < 0 || cadFileIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("byte:IsLinked")) {
+                return static_cast<bool>(*reinterpret_cast<bfast::byte*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["byte:IsLinked"].begin() + cadFileIndex * sizeof(bfast::byte))));
+            }
+            
+            return {};
+        }
+        
+        std::vector<bool>* GetAllIsLinked()
+        {
+            const auto count = GetCount();
+            
+            bfast::byte* isLinkedData = new bfast::byte[count];
+            if (mEntityTable.column_exists("byte:IsLinked")) {
+                memcpy(isLinkedData, mEntityTable.mDataColumns["byte:IsLinked"].begin(), count * sizeof(bfast::byte));
+            }
+            
+            std::vector<bool>* result = new std::vector<bool>(isLinkedData, isLinkedData + count);
+            
+            delete[] isLinkedData;
+            
+            return result;
+        }
+        
+        std::string GetSavedPath(int cadFileIndex)
+        {
+            if (cadFileIndex < 0 || cadFileIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("string:SavedPath")) {
+                return std::string(reinterpret_cast<const char*>(mStrings[mEntityTable.mStringColumns["string:SavedPath"][cadFileIndex]]));
+            }
+            
+            return {};
+        }
+        
+        std::vector<std::string>* GetAllSavedPath()
+        {
+            const auto count = GetCount();
+            
+            const std::vector<int>& savedPathData = mEntityTable.column_exists("string:SavedPath") ? mEntityTable.mStringColumns["string:SavedPath"] : std::vector<int>();
+            
+            std::vector<std::string>* result = new std::vector<std::string>();
+            result->reserve(count);
+            
+            for (int i = 0; i < count; ++i)
+            {
+                result->push_back(std::string(reinterpret_cast<const char*>(mStrings[savedPathData[i]])));
+            }
+            
+            return result;
+        }
+        
+        std::string GetAbsolutePath(int cadFileIndex)
+        {
+            if (cadFileIndex < 0 || cadFileIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("string:AbsolutePath")) {
+                return std::string(reinterpret_cast<const char*>(mStrings[mEntityTable.mStringColumns["string:AbsolutePath"][cadFileIndex]]));
+            }
+            
+            return {};
+        }
+        
+        std::vector<std::string>* GetAllAbsolutePath()
+        {
+            const auto count = GetCount();
+            
+            const std::vector<int>& absolutePathData = mEntityTable.column_exists("string:AbsolutePath") ? mEntityTable.mStringColumns["string:AbsolutePath"] : std::vector<int>();
+            
+            std::vector<std::string>* result = new std::vector<std::string>();
+            result->reserve(count);
+            
+            for (int i = 0; i < count; ++i)
+            {
+                result->push_back(std::string(reinterpret_cast<const char*>(mStrings[absolutePathData[i]])));
+            }
+            
+            return result;
+        }
+        
+        std::string GetPathType(int cadFileIndex)
+        {
+            if (cadFileIndex < 0 || cadFileIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("string:PathType")) {
+                return std::string(reinterpret_cast<const char*>(mStrings[mEntityTable.mStringColumns["string:PathType"][cadFileIndex]]));
+            }
+            
+            return {};
+        }
+        
+        std::vector<std::string>* GetAllPathType()
+        {
+            const auto count = GetCount();
+            
+            const std::vector<int>& pathTypeData = mEntityTable.column_exists("string:PathType") ? mEntityTable.mStringColumns["string:PathType"] : std::vector<int>();
+            
+            std::vector<std::string>* result = new std::vector<std::string>();
+            result->reserve(count);
+            
+            for (int i = 0; i < count; ++i)
+            {
+                result->push_back(std::string(reinterpret_cast<const char*>(mStrings[pathTypeData[i]])));
+            }
+            
+            return result;
+        }
+        
+        std::string GetLinkStatus(int cadFileIndex)
+        {
+            if (cadFileIndex < 0 || cadFileIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("string:LinkStatus")) {
+                return std::string(reinterpret_cast<const char*>(mStrings[mEntityTable.mStringColumns["string:LinkStatus"][cadFileIndex]]));
+            }
+            
+            return {};
+        }
+        
+        std::vector<std::string>* GetAllLinkStatus()
+        {
+            const auto count = GetCount();
+            
+            const std::vector<int>& linkStatusData = mEntityTable.column_exists("string:LinkStatus") ? mEntityTable.mStringColumns["string:LinkStatus"] : std::vector<int>();
+            
+            std::vector<std::string>* result = new std::vector<std::string>();
+            result->reserve(count);
+            
+            for (int i = 0; i < count; ++i)
+            {
+                result->push_back(std::string(reinterpret_cast<const char*>(mStrings[linkStatusData[i]])));
+            }
+            
+            return result;
+        }
+        
+        int GetInstanceCount(int cadFileIndex)
+        {
+            if (cadFileIndex < 0 || cadFileIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("int:InstanceCount")) {
+                return *reinterpret_cast<int*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["int:InstanceCount"].begin() + cadFileIndex * sizeof(int)));
+            }
+            
+            return {};
+        }
+        
+        std::vector<int>* GetAllInstanceCount()
+        {
+            const auto count = GetCount();
+            
+            int* instanceCountData = new int[count];
+            if (mEntityTable.column_exists("int:InstanceCount")) {
+                memcpy(instanceCountData, mEntityTable.mDataColumns["int:InstanceCount"].begin(), count * sizeof(int));
+            }
+            
+            std::vector<int>* result = new std::vector<int>(instanceCountData, instanceCountData + count);
+            
+            delete[] instanceCountData;
+            
+            return result;
+        }
+        
+        int GetViewSpecificInstanceCount(int cadFileIndex)
+        {
+            if (cadFileIndex < 0 || cadFileIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("int:ViewSpecificInstanceCount")) {
+                return *reinterpret_cast<int*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["int:ViewSpecificInstanceCount"].begin() + cadFileIndex * sizeof(int)));
+            }
+            
+            return {};
+        }
+        
+        std::vector<int>* GetAllViewSpecificInstanceCount()
+        {
+            const auto count = GetCount();
+            
+            int* viewSpecificInstanceCountData = new int[count];
+            if (mEntityTable.column_exists("int:ViewSpecificInstanceCount")) {
+                memcpy(viewSpecificInstanceCountData, mEntityTable.mDataColumns["int:ViewSpecificInstanceCount"].begin(), count * sizeof(int));
+            }
+            
+            std::vector<int>* result = new std::vector<int>(viewSpecificInstanceCountData, viewSpecificInstanceCountData + count);
+            
+            delete[] viewSpecificInstanceCountData;
+            
+            return result;
+        }
+        
+        int GetPurgeState(int cadFileIndex)
+        {
+            if (cadFileIndex < 0 || cadFileIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("int:PurgeState")) {
+                return *reinterpret_cast<int*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["int:PurgeState"].begin() + cadFileIndex * sizeof(int)));
+            }
+            
+            return {};
+        }
+        
+        std::vector<int>* GetAllPurgeState()
+        {
+            const auto count = GetCount();
+            
+            int* purgeStateData = new int[count];
+            if (mEntityTable.column_exists("int:PurgeState")) {
+                memcpy(purgeStateData, mEntityTable.mDataColumns["int:PurgeState"].begin(), count * sizeof(int));
+            }
+            
+            std::vector<int>* result = new std::vector<int>(purgeStateData, purgeStateData + count);
+            
+            delete[] purgeStateData;
+            
+            return result;
+        }
+        
+        int GetFamilyTypeIndex(int cadFileIndex)
+        {
+            if (!mEntityTable.column_exists("index:Vim.FamilyType:FamilyType")) {
+                return -1;
+            }
+            
+            if (cadFileIndex < 0 || cadFileIndex >= GetCount())
+                return -1;
+            
+            return mEntityTable.mIndexColumns["index:Vim.FamilyType:FamilyType"][cadFileIndex];
+        }
+        
+        int GetCategoryIndex(int cadFileIndex)
+        {
+            if (!mEntityTable.column_exists("index:Vim.Category:Category")) {
+                return -1;
+            }
+            
+            if (cadFileIndex < 0 || cadFileIndex >= GetCount())
+                return -1;
+            
+            return mEntityTable.mIndexColumns["index:Vim.Category:Category"][cadFileIndex];
+        }
+        
+        int GetElementIndex(int cadFileIndex)
+        {
+            if (!mEntityTable.column_exists("index:Vim.Element:Element")) {
+                return -1;
+            }
+            
+            if (cadFileIndex < 0 || cadFileIndex >= GetCount())
+                return -1;
+            
+            return mEntityTable.mIndexColumns["index:Vim.Element:Element"][cadFileIndex];
+        }
+        
+    };
+    
+    static CadFileTable* GetCadFileTable(Scene& scene)
+    {
+        if (scene.mEntityTables.find("Vim.CadFile") == scene.mEntityTables.end())
+            return {};
+        
+        return new CadFileTable(scene.mEntityTables["Vim.CadFile"], scene.mStrings);
+    }
+    
+    class CadInstance
+    {
+    public:
+        int mIndex;
+        std::string mFileName;
+        bool mIsLinked;
+        bool mIsViewSpecific;
+        
+        int mCadFileIndex;
+        CadFile* mCadFile;
+        int mOwnerViewIndex;
+        View* mOwnerView;
+        int mElementIndex;
+        Element* mElement;
+        
+        CadInstance() {}
+    };
+    
+    class CadInstanceTable
+    {
+        EntityTable& mEntityTable;
+        std::vector<const bfast::byte*>& mStrings;
+    public:
+        CadInstanceTable(EntityTable& entityTable, std::vector<const bfast::byte*>& strings):
+            mEntityTable(entityTable), mStrings(strings) {}
+        
+        size_t GetCount()
+        {
+            return mEntityTable.get_count();
+        }
+        
+        CadInstance* Get(int cadInstanceIndex)
+        {
+            CadInstance* cadInstance = new CadInstance();
+            cadInstance->mIndex = cadInstanceIndex;
+            cadInstance->mFileName = GetFileName(cadInstanceIndex);
+            cadInstance->mIsLinked = GetIsLinked(cadInstanceIndex);
+            cadInstance->mIsViewSpecific = GetIsViewSpecific(cadInstanceIndex);
+            cadInstance->mCadFileIndex = GetCadFileIndex(cadInstanceIndex);
+            cadInstance->mOwnerViewIndex = GetOwnerViewIndex(cadInstanceIndex);
+            cadInstance->mElementIndex = GetElementIndex(cadInstanceIndex);
+            return cadInstance;
+        }
+        
+        std::vector<CadInstance>* GetAll()
+        {
+            bool existsFileName = mEntityTable.column_exists("string:FileName");
+            bool existsIsLinked = mEntityTable.column_exists("byte:IsLinked");
+            bool existsIsViewSpecific = mEntityTable.column_exists("byte:IsViewSpecific");
+            bool existsCadFile = mEntityTable.column_exists("index:Vim.CadFile:CadFile");
+            bool existsOwnerView = mEntityTable.column_exists("index:Vim.View:OwnerView");
+            bool existsElement = mEntityTable.column_exists("index:Vim.Element:Element");
+            
+            const auto count = GetCount();
+            
+            std::vector<CadInstance>* cadInstance = new std::vector<CadInstance>();
+            cadInstance->reserve(count);
+            
+            const std::vector<int>& fileNameData = mEntityTable.column_exists("string:FileName") ? mEntityTable.mStringColumns["string:FileName"] : std::vector<int>();
+            
+            bfast::byte* isLinkedData = new bfast::byte[count];
+            if (mEntityTable.column_exists("byte:IsLinked")) {
+                memcpy(isLinkedData, mEntityTable.mDataColumns["byte:IsLinked"].begin(), count * sizeof(bfast::byte));
+            }
+            
+            bfast::byte* isViewSpecificData = new bfast::byte[count];
+            if (mEntityTable.column_exists("byte:IsViewSpecific")) {
+                memcpy(isViewSpecificData, mEntityTable.mDataColumns["byte:IsViewSpecific"].begin(), count * sizeof(bfast::byte));
+            }
+            
+            const std::vector<int>& cadFileData = mEntityTable.column_exists("index:Vim.CadFile:CadFile") ? mEntityTable.mIndexColumns["index:Vim.CadFile:CadFile"] : std::vector<int>();
+            const std::vector<int>& ownerViewData = mEntityTable.column_exists("index:Vim.View:OwnerView") ? mEntityTable.mIndexColumns["index:Vim.View:OwnerView"] : std::vector<int>();
+            const std::vector<int>& elementData = mEntityTable.column_exists("index:Vim.Element:Element") ? mEntityTable.mIndexColumns["index:Vim.Element:Element"] : std::vector<int>();
+            
+            for (int i = 0; i < count; ++i)
+            {
+                CadInstance entity;
+                entity.mIndex = i;
+                if (existsFileName)
+                    entity.mFileName = std::string(reinterpret_cast<const char*>(mStrings[fileNameData[i]]));
+                if (existsIsLinked)
+                    entity.mIsLinked = isLinkedData[i];
+                if (existsIsViewSpecific)
+                    entity.mIsViewSpecific = isViewSpecificData[i];
+                entity.mCadFileIndex = existsCadFile ? cadFileData[i] : -1;
+                entity.mOwnerViewIndex = existsOwnerView ? ownerViewData[i] : -1;
+                entity.mElementIndex = existsElement ? elementData[i] : -1;
+                cadInstance->push_back(entity);
+            }
+            
+            delete[] isLinkedData;
+            delete[] isViewSpecificData;
+            
+            return cadInstance;
+        }
+        
+        std::string GetFileName(int cadInstanceIndex)
+        {
+            if (cadInstanceIndex < 0 || cadInstanceIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("string:FileName")) {
+                return std::string(reinterpret_cast<const char*>(mStrings[mEntityTable.mStringColumns["string:FileName"][cadInstanceIndex]]));
+            }
+            
+            return {};
+        }
+        
+        std::vector<std::string>* GetAllFileName()
+        {
+            const auto count = GetCount();
+            
+            const std::vector<int>& fileNameData = mEntityTable.column_exists("string:FileName") ? mEntityTable.mStringColumns["string:FileName"] : std::vector<int>();
+            
+            std::vector<std::string>* result = new std::vector<std::string>();
+            result->reserve(count);
+            
+            for (int i = 0; i < count; ++i)
+            {
+                result->push_back(std::string(reinterpret_cast<const char*>(mStrings[fileNameData[i]])));
+            }
+            
+            return result;
+        }
+        
+        bool GetIsLinked(int cadInstanceIndex)
+        {
+            if (cadInstanceIndex < 0 || cadInstanceIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("byte:IsLinked")) {
+                return static_cast<bool>(*reinterpret_cast<bfast::byte*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["byte:IsLinked"].begin() + cadInstanceIndex * sizeof(bfast::byte))));
+            }
+            
+            return {};
+        }
+        
+        std::vector<bool>* GetAllIsLinked()
+        {
+            const auto count = GetCount();
+            
+            bfast::byte* isLinkedData = new bfast::byte[count];
+            if (mEntityTable.column_exists("byte:IsLinked")) {
+                memcpy(isLinkedData, mEntityTable.mDataColumns["byte:IsLinked"].begin(), count * sizeof(bfast::byte));
+            }
+            
+            std::vector<bool>* result = new std::vector<bool>(isLinkedData, isLinkedData + count);
+            
+            delete[] isLinkedData;
+            
+            return result;
+        }
+        
+        bool GetIsViewSpecific(int cadInstanceIndex)
+        {
+            if (cadInstanceIndex < 0 || cadInstanceIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("byte:IsViewSpecific")) {
+                return static_cast<bool>(*reinterpret_cast<bfast::byte*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["byte:IsViewSpecific"].begin() + cadInstanceIndex * sizeof(bfast::byte))));
+            }
+            
+            return {};
+        }
+        
+        std::vector<bool>* GetAllIsViewSpecific()
+        {
+            const auto count = GetCount();
+            
+            bfast::byte* isViewSpecificData = new bfast::byte[count];
+            if (mEntityTable.column_exists("byte:IsViewSpecific")) {
+                memcpy(isViewSpecificData, mEntityTable.mDataColumns["byte:IsViewSpecific"].begin(), count * sizeof(bfast::byte));
+            }
+            
+            std::vector<bool>* result = new std::vector<bool>(isViewSpecificData, isViewSpecificData + count);
+            
+            delete[] isViewSpecificData;
+            
+            return result;
+        }
+        
+        int GetCadFileIndex(int cadInstanceIndex)
+        {
+            if (!mEntityTable.column_exists("index:Vim.CadFile:CadFile")) {
+                return -1;
+            }
+            
+            if (cadInstanceIndex < 0 || cadInstanceIndex >= GetCount())
+                return -1;
+            
+            return mEntityTable.mIndexColumns["index:Vim.CadFile:CadFile"][cadInstanceIndex];
+        }
+        
+        int GetOwnerViewIndex(int cadInstanceIndex)
+        {
+            if (!mEntityTable.column_exists("index:Vim.View:OwnerView")) {
+                return -1;
+            }
+            
+            if (cadInstanceIndex < 0 || cadInstanceIndex >= GetCount())
+                return -1;
+            
+            return mEntityTable.mIndexColumns["index:Vim.View:OwnerView"][cadInstanceIndex];
+        }
+        
+        int GetElementIndex(int cadInstanceIndex)
+        {
+            if (!mEntityTable.column_exists("index:Vim.Element:Element")) {
+                return -1;
+            }
+            
+            if (cadInstanceIndex < 0 || cadInstanceIndex >= GetCount())
+                return -1;
+            
+            return mEntityTable.mIndexColumns["index:Vim.Element:Element"][cadInstanceIndex];
+        }
+        
+    };
+    
+    static CadInstanceTable* GetCadInstanceTable(Scene& scene)
+    {
+        if (scene.mEntityTables.find("Vim.CadInstance") == scene.mEntityTables.end())
+            return {};
+        
+        return new CadInstanceTable(scene.mEntityTables["Vim.CadInstance"], scene.mStrings);
+    }
+    
     DocumentModel::DocumentModel(Scene& scene)
     {
         mAsset = GetAssetTable(scene);
@@ -19229,6 +20328,8 @@ namespace Vim
         mSyncSession = GetSyncSessionTable(scene);
         mElementChange = GetElementChangeTable(scene);
         mActivityMarker = GetActivityMarkerTable(scene);
+        mCadFile = GetCadFileTable(scene);
+        mCadInstance = GetCadInstanceTable(scene);
     }
     
     DocumentModel::~DocumentModel()
@@ -19298,6 +20399,8 @@ namespace Vim
         delete mSyncSession;
         delete mElementChange;
         delete mActivityMarker;
+        delete mCadFile;
+        delete mCadInstance;
     }
 }
 

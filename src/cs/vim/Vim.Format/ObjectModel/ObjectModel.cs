@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
@@ -14,6 +14,39 @@ namespace Vim.Format.ObjectModel
         // ReSharper disable MemberHidesStaticFromOuterClass
         public static class History
         {
+            // Schema additions (model health: CAD drawings imported or linked into the model, families and types loaded but
+            // not placed and what Revit's Purge Unused would remove, and where each model's file size comes from)
+            //   Vim.BimDocument__int:FileLengthSource
+            //   Vim.BimDocument__string:FileLengthPath
+            //   Vim.BimDocument__byte:IsCloudModel
+            //   Vim.BimDocument__string:CloudProjectGuid
+            //   Vim.BimDocument__string:CloudModelGuid
+            //   Vim.BimDocument__int:PurgeableElementCount
+            //   Vim.Family__int:InstanceCount
+            //   Vim.Family__int:PurgeState
+            //   Vim.FamilyType__int:InstanceCount
+            //   Vim.FamilyType__int:PurgeState
+            //   Vim.CadFile__string:FileName
+            //   Vim.CadFile__string:Extension
+            //   Vim.CadFile__byte:IsLinked
+            //   Vim.CadFile__string:SavedPath
+            //   Vim.CadFile__string:AbsolutePath
+            //   Vim.CadFile__string:PathType
+            //   Vim.CadFile__string:LinkStatus
+            //   Vim.CadFile__int:InstanceCount
+            //   Vim.CadFile__int:ViewSpecificInstanceCount
+            //   Vim.CadFile__int:PurgeState
+            //   Vim.CadFile__index:Vim.FamilyType:FamilyType
+            //   Vim.CadFile__index:Vim.Category:Category
+            //   Vim.CadFile__index:Vim.Element:Element
+            //   Vim.CadInstance__string:FileName
+            //   Vim.CadInstance__byte:IsLinked
+            //   Vim.CadInstance__byte:IsViewSpecific
+            //   Vim.CadInstance__index:Vim.CadFile:CadFile
+            //   Vim.CadInstance__index:Vim.View:OwnerView
+            //   Vim.CadInstance__index:Vim.Element:Element
+            public const string v5_13_0 = "5.13.0";
+
             // Schema additions (the view audit: what each view does to the model - template, overrides, filters, hidden
             // elements, placement; the grid bubble ends; a stable key per warning to follow it across versions)
             //   Vim.View__index:Vim.Element:ViewTemplate
@@ -328,7 +361,8 @@ namespace Vim.Format.ObjectModel
         // ReSharper enable MemberHidesStaticFromOuterClass
 
         // [MAINTAIN] Add more object model SerializableVersions below and update the current one.
-        public static SerializableVersion Current => v5_12_0;
+        public static SerializableVersion Current => v5_13_0;
+        public static SerializableVersion v5_13_0 => SerializableVersion.Parse(History.v5_13_0);
         public static SerializableVersion v5_12_0 => SerializableVersion.Parse(History.v5_12_0);
         public static SerializableVersion v5_11_0 => SerializableVersion.Parse(History.v5_11_0);
         public static SerializableVersion v5_10_0 => SerializableVersion.Parse(History.v5_10_0);
@@ -1105,6 +1139,47 @@ namespace Vim.Format.ObjectModel
     }
 
     /// <summary>
+    /// Where BimDocument.FileLength comes from (BimDocument.FileLengthSource, 5.13.0).
+    /// </summary>
+    public enum BimDocumentFileLengthSource
+    {
+        /// <summary>Not recorded (files written before object model 5.13.0, or an exporter which does not fill it).</summary>
+        Unknown = 0,
+        /// <summary>The document's own file on disk (BimDocument.PathName).</summary>
+        LocalFile = 1,
+        /// <summary>A cloud model: Revit's cached copy of the central model ("...\CollaborationCache\[user]\[project]\CentralCache\[model].rvt").
+        /// It is the cloud model as of the last time this computer synchronized with it.</summary>
+        CloudCentralCache = 2,
+        /// <summary>A cloud model: the local copy Revit opened ("...\CollaborationCache\[user]\[project]\[model].rvt"); it includes changes not yet
+        /// synchronized to the cloud.</summary>
+        CloudLocalCopy = 3,
+        /// <summary>A cloud model opened as a link: Revit's cached link copy ("...\CollaborationCache\[user]\[project]\LinkedModels\[model].rvt").</summary>
+        CloudLinkCache = 4,
+        /// <summary>Given by the caller of the export (for example the size of the file the ACC/Forge exporter downloaded).</summary>
+        Provided = 5,
+        /// <summary>The exporter looked and found no file to measure (detached model, cloud model with no cached copy...). FileLength is 0.</summary>
+        NotFound = 6,
+    }
+
+    /// <summary>
+    /// Whether a family, a type or a CAD file is something Revit's "Purge Unused" would remove (PurgeState fields, 5.13.0).
+    /// </summary>
+    public enum ElementPurgeState
+    {
+        /// <summary>Not checked: a file written before object model 5.13.0, an incremental (partial) export, or a document the exporter did not scan.
+        /// Do not read InstanceCount then.</summary>
+        NotChecked = 0,
+        /// <summary>Revit's purge keeps it (Revit 2024+ Document.GetUnusedElements does not list it). It can still have InstanceCount 0: it is used
+        /// another way (a type parameter of another family, a nested family, the last type of a system family...).</summary>
+        InUse = 1,
+        /// <summary>Revit's Purge Unused lists it (first pass). Safe to purge as far as Revit is concerned.</summary>
+        Purgeable = 2,
+        /// <summary>Revit gave no purge list (Revit 2023 or earlier, whose API has none, or the call failed: see the export log).
+        /// InstanceCount was counted: 0 = nothing placed, which is "probably purgeable".</summary>
+        NoRevitVerdict = 3,
+    }
+
+    /// <summary>
     /// Represents a source BIM document, for example: a Revit file, or an IFC file.
     /// </summary>
     [TableName(TableNames.BimDocument)]
@@ -1144,9 +1219,50 @@ namespace Vim.Format.ObjectModel
         public string Version;
         public string User;
         /// <summary>
-        /// File length in bytes
+        /// The size of the source file (.rvt, .ifc...), in BYTES (not kilobytes): 1 MB = 1,048,576. The Revit exporter writes
+        /// System.IO.FileInfo.Length (the test TestObjectModel_v5_6_0 asserts FileLength == FileInfo.Length).<br/>
+        /// 0 means "not measured" (read FileLengthSource since 5.13.0): before 5.13.0 every cloud model (PathName
+        /// "Cloud Models://...", "BIM 360://...", "Autodesk Docs://...") was written with 0 because it has no file path.
         /// </summary>
         public long FileLength;
+
+        /// <summary>
+        /// Where FileLength comes from: the integer representation of the BimDocumentFileLengthSource enum (5.13.0).
+        /// 0 (Unknown) in files written before 5.13.0.
+        /// </summary>
+        public int FileLengthSource;
+
+        /// <summary>
+        /// The file which was measured for FileLength (5.13.0): the local .rvt, or for a cloud model the copy which Revit
+        /// keeps in its collaboration cache (%LOCALAPPDATA%\Autodesk\Revit\Autodesk Revit [year]\CollaborationCache\...).
+        /// Empty when nothing was measured.
+        /// </summary>
+        public string FileLengthPath;
+
+        /// <summary>
+        /// True when the document is a cloud model (Autodesk Docs / BIM 360 / ACC; Revit Document.IsModelInCloud), 5.13.0.
+        /// </summary>
+        public bool IsCloudModel;
+
+        /// <summary>
+        /// The cloud project and model GUIDs of a cloud model (Revit Document.GetCloudModelPath(): GetProjectGUID(),
+        /// GetModelGUID()), 5.13.0. Empty for a local file or before Revit 2020.
+        /// </summary>
+        public string CloudProjectGuid;
+        public string CloudModelGuid;
+
+        /// <summary>
+        /// How many elements Revit's "Purge Unused" lists for this document (Revit 2024+ Document.GetUnusedElements, all
+        /// categories, first pass only: purging frees more, e.g. the nested families of a purged family), 5.13.0.
+        /// This counts everything the purge dialog shows (families, types, materials, line and fill patterns...), not only
+        /// families and types. -1 when not checked (Revit 2023 and earlier, a partial or linked-only export); 0 in files
+        /// written before 5.13.0, which is NOT a measurement.
+        /// </summary>
+        public int PurgeableElementCount = -1;
+
+        public BimDocumentFileLengthSource GetFileLengthSource()
+            => (BimDocumentFileLengthSource) FileLengthSource;
+
         public Relation<View> _ActiveView;
         public Relation<Family> _OwnerFamily;
         public Relation<BimDocument> _Parent;
@@ -1222,6 +1338,24 @@ namespace Vim.Format.ObjectModel
         public string StructuralSectionShape;
         public bool IsSystemFamily;
         public bool IsInPlace;
+
+        /// <summary>
+        /// How many elements of this family's types are placed in its document (all types summed; elements in groups, design
+        /// options and nested shared families included), 5.13.0. -1 when not counted. Since 5.13.0 the Revit exporter writes
+        /// every loaded family, placed or not, so InstanceCount = 0 finds the families nobody placed. Read it only where
+        /// PurgeState is not 0 (NotChecked): files before 5.13.0 read 0 here without having counted.
+        /// </summary>
+        public int InstanceCount = -1;
+
+        /// <summary>
+        /// The integer representation of the ElementPurgeState enum (5.13.0): 2 (Purgeable) = Revit's Purge Unused would remove
+        /// this family. 0 = not checked.
+        /// </summary>
+        public int PurgeState;
+
+        public ElementPurgeState GetPurgeState()
+            => (ElementPurgeState) PurgeState;
+
         public Relation<Category> _FamilyCategory;
     }
 
@@ -1235,6 +1369,24 @@ namespace Vim.Format.ObjectModel
     public partial class FamilyType : EntityWithElement
     {
         public bool IsSystemFamilyType;
+
+        /// <summary>
+        /// How many elements of this type are placed in its document (Revit: elements whose GetTypeId() is this type; elements
+        /// in groups, design options and nested shared families included), 5.13.0. -1 when not counted. Since 5.13.0 the Revit
+        /// exporter writes every loaded family type (and every wall, floor, roof, ceiling, duct, pipe... type), placed or not,
+        /// so InstanceCount = 0 finds the types nobody placed. Read it only where PurgeState is not 0 (NotChecked).
+        /// </summary>
+        public int InstanceCount = -1;
+
+        /// <summary>
+        /// The integer representation of the ElementPurgeState enum (5.13.0): 2 (Purgeable) = Revit's Purge Unused would remove
+        /// this type. 0 = not checked.
+        /// </summary>
+        public int PurgeState;
+
+        public ElementPurgeState GetPurgeState()
+            => (ElementPurgeState) PurgeState;
+
         public Relation<Family> _Family;
         public Relation<CompoundStructure> _CompoundStructure;
     }
@@ -3079,6 +3231,90 @@ namespace Vim.Format.ObjectModel
 
         public ActivityMarkerKind GetKind()
             => (ActivityMarkerKind) Kind;
+    }
+
+    /// <summary>
+    /// A CAD file (DWG, DXF, DGN, SKP, SAT, 3DM...) brought into a model, IMPORTED or LINKED (5.13.0). One row per file per
+    /// document; its placements are the CadInstance rows.
+    /// <para>
+    /// Revit: a CADLinkType. Revit uses that one class for both kinds: a LINKED file stays connected to the file on disk
+    /// (Element.IsExternalFileReference() = true, Manage Links lists it); an IMPORTED file is copied into the model and keeps
+    /// no connection (IsLinked = false). Imported CAD is the bad practice (it bloats the model and cannot be updated); linked
+    /// CAD is fine.
+    /// </para>
+    /// <para>
+    /// Revit also creates a top-level Category named after the file ("PLAN.dwg", BuiltInCategory "INVALID") with the file's
+    /// layers as its subcategories: that category exists as long as the file is in the model, even when nothing of it is in
+    /// the exported 3D view. Count CAD files here, not by category names.
+    /// </para>
+    /// The Element relation is the CADLinkType element (which also has a FamilyType row, so it can carry parameters).
+    /// </summary>
+    [TableName(TableNames.CadFile)]
+    public partial class CadFile : EntityWithElement
+    {
+        /// <summary>The file name as Revit shows it, extension included ("OVERHEAD CARRIER TYPE 2.dwg").</summary>
+        public string FileName;
+
+        /// <summary>The file extension in lower case, without the dot ("dwg").</summary>
+        public string Extension;
+
+        /// <summary>True = linked (connected to the file on disk). False = imported (copied into the model).</summary>
+        public bool IsLinked;
+
+        /// <summary>A linked file: the path saved in the model (may be relative). Empty for an imported file.</summary>
+        public string SavedPath;
+
+        /// <summary>A linked file: the absolute path Revit resolves it to. Empty for an imported file.</summary>
+        public string AbsolutePath;
+
+        /// <summary>A linked file: "Absolute", "Relative" or "Server". Empty for an imported file.</summary>
+        public string PathType;
+
+        /// <summary>A linked file: Revit's LinkedFileStatus ("Loaded", "NotFound", "Unloaded", "LocallyUnloaded"...). Empty for an imported file.</summary>
+        public string LinkStatus;
+
+        /// <summary>How many placements (CadInstance rows) of this file the document has; -1 when not counted.</summary>
+        public int InstanceCount = -1;
+
+        /// <summary>How many of those placements are view-specific (placed in one 2D view only, "Current view only"); -1 when not counted.</summary>
+        public int ViewSpecificInstanceCount = -1;
+
+        /// <summary>The integer representation of the ElementPurgeState enum: 2 (Purgeable) = Revit's Purge Unused would remove this file.</summary>
+        public int PurgeState;
+
+        public ElementPurgeState GetPurgeState()
+            => (ElementPurgeState) PurgeState;
+
+        /// <summary>The FamilyType row of the same CADLinkType element.</summary>
+        public Relation<FamilyType> _FamilyType;
+
+        /// <summary>The top-level category Revit created for the file (named after it).</summary>
+        public Relation<Category> _Category;
+    }
+
+    /// <summary>
+    /// One placement of a CadFile in a model (5.13.0). Revit: an ImportInstance. Every placement is written, including the
+    /// view-specific ones placed in a single plan or section, which have no 3D geometry (IsViewSpecific, OwnerView).
+    /// The Element relation is the ImportInstance element: its Workset, IsPinned, Level and Category are on the Element row.
+    /// A placement which shows in the exported 3D view also has geometry like any other element.
+    /// </summary>
+    [TableName(TableNames.CadInstance)]
+    [CascadeElementRemap]
+    public partial class CadInstance : EntityWithElement
+    {
+        /// <summary>The file name, extension included (the same as the CadFile's FileName).</summary>
+        public string FileName;
+
+        /// <summary>True = a placement of a linked file. False = of an imported file (Revit ImportInstance.IsLinked).</summary>
+        public bool IsLinked;
+
+        /// <summary>True when the placement belongs to one view only ("Current view only"; Revit Element.ViewSpecific). OwnerView is that view.</summary>
+        public bool IsViewSpecific;
+
+        public Relation<CadFile> _CadFile;
+
+        /// <summary>The view which owns a view-specific placement (Revit Element.OwnerViewId); none otherwise.</summary>
+        public Relation<View> _OwnerView;
     }
 
     /// <summary>

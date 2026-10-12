@@ -511,6 +511,12 @@ namespace Vim.Format.ObjectModel {
                     (Version == other.Version) &&
                     (User == other.User) &&
                     (FileLength == other.FileLength) &&
+                    (FileLengthSource == other.FileLengthSource) &&
+                    (FileLengthPath == other.FileLengthPath) &&
+                    (IsCloudModel == other.IsCloudModel) &&
+                    (CloudProjectGuid == other.CloudProjectGuid) &&
+                    (CloudModelGuid == other.CloudModelGuid) &&
+                    (PurgeableElementCount == other.PurgeableElementCount) &&
                     (_ActiveView?.Index == other._ActiveView?.Index) &&
                     (_OwnerFamily?.Index == other._OwnerFamily?.Index) &&
                     (_Parent?.Index == other._Parent?.Index) &&
@@ -657,6 +663,8 @@ namespace Vim.Format.ObjectModel {
                     (StructuralSectionShape == other.StructuralSectionShape) &&
                     (IsSystemFamily == other.IsSystemFamily) &&
                     (IsInPlace == other.IsInPlace) &&
+                    (InstanceCount == other.InstanceCount) &&
+                    (PurgeState == other.PurgeState) &&
                     (_FamilyCategory?.Index == other._FamilyCategory?.Index) &&
                     (_Element?.Index == other._Element?.Index);
                 if (!fieldsAreEqual)
@@ -694,6 +702,8 @@ namespace Vim.Format.ObjectModel {
                 var fieldsAreEqual =
                     (Index == other.Index) &&
                     (IsSystemFamilyType == other.IsSystemFamilyType) &&
+                    (InstanceCount == other.InstanceCount) &&
+                    (PurgeState == other.PurgeState) &&
                     (_Family?.Index == other._Family?.Index) &&
                     (_CompoundStructure?.Index == other._CompoundStructure?.Index) &&
                     (_Element?.Index == other._Element?.Index);
@@ -2471,6 +2481,93 @@ namespace Vim.Format.ObjectModel {
         
     } // end of class
     
+    // AUTO-GENERATED
+    public partial class CadFile
+    {
+        public Vim.Format.ObjectModel.FamilyType FamilyType => _FamilyType?.Value;
+        public int FamilyTypeIndex => _FamilyType?.Index ?? EntityRelation.None;
+        public Vim.Format.ObjectModel.Category Category => _Category?.Value;
+        public int CategoryIndex => _Category?.Index ?? EntityRelation.None;
+        public Vim.Format.ObjectModel.Element Element => _Element?.Value;
+        public int ElementIndex => _Element?.Index ?? EntityRelation.None;
+        public CadFile()
+        {
+            _FamilyType = new Relation<Vim.Format.ObjectModel.FamilyType>();
+            _Category = new Relation<Vim.Format.ObjectModel.Category>();
+            _Element = new Relation<Vim.Format.ObjectModel.Element>();
+        }
+        
+        public override bool FieldsAreEqual(object obj)
+        {
+            if ((obj is CadFile other))
+            {
+                var fieldsAreEqual =
+                    (Index == other.Index) &&
+                    (FileName == other.FileName) &&
+                    (Extension == other.Extension) &&
+                    (IsLinked == other.IsLinked) &&
+                    (SavedPath == other.SavedPath) &&
+                    (AbsolutePath == other.AbsolutePath) &&
+                    (PathType == other.PathType) &&
+                    (LinkStatus == other.LinkStatus) &&
+                    (InstanceCount == other.InstanceCount) &&
+                    (ViewSpecificInstanceCount == other.ViewSpecificInstanceCount) &&
+                    (PurgeState == other.PurgeState) &&
+                    (_FamilyType?.Index == other._FamilyType?.Index) &&
+                    (_Category?.Index == other._Category?.Index) &&
+                    (_Element?.Index == other._Element?.Index);
+                if (!fieldsAreEqual)
+                {
+                    return false;
+                }
+                
+                return true;
+            }
+            return false;
+        }
+        
+    } // end of class
+    
+    // AUTO-GENERATED
+    public partial class CadInstance
+    {
+        public Vim.Format.ObjectModel.CadFile CadFile => _CadFile?.Value;
+        public int CadFileIndex => _CadFile?.Index ?? EntityRelation.None;
+        public Vim.Format.ObjectModel.View OwnerView => _OwnerView?.Value;
+        public int OwnerViewIndex => _OwnerView?.Index ?? EntityRelation.None;
+        public Vim.Format.ObjectModel.Element Element => _Element?.Value;
+        public int ElementIndex => _Element?.Index ?? EntityRelation.None;
+        public CadInstance()
+        {
+            _CadFile = new Relation<Vim.Format.ObjectModel.CadFile>();
+            _OwnerView = new Relation<Vim.Format.ObjectModel.View>();
+            _Element = new Relation<Vim.Format.ObjectModel.Element>();
+        }
+        
+        public override bool FieldsAreEqual(object obj)
+        {
+            if ((obj is CadInstance other))
+            {
+                var fieldsAreEqual =
+                    (Index == other.Index) &&
+                    (FileName == other.FileName) &&
+                    (IsLinked == other.IsLinked) &&
+                    (IsViewSpecific == other.IsViewSpecific) &&
+                    (_CadFile?.Index == other._CadFile?.Index) &&
+                    (_OwnerView?.Index == other._OwnerView?.Index) &&
+                    (_Element?.Index == other._Element?.Index);
+                if (!fieldsAreEqual)
+                {
+                    return false;
+                }
+                
+                return true;
+            }
+            return false;
+        }
+        
+    } // end of class
+    
     public partial class DocumentModel
     {
         public ElementIndexMaps ElementIndexMaps { get; }
@@ -2957,6 +3054,18 @@ namespace Vim.Format.ObjectModel {
         public String GetBimDocumentUser(int index, String defaultValue = "") => BimDocumentUser?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
         public IArray<Int64> BimDocumentFileLength { get; }
         public Int64 GetBimDocumentFileLength(int index, Int64 defaultValue = default) => BimDocumentFileLength?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Int32> BimDocumentFileLengthSource { get; }
+        public Int32 GetBimDocumentFileLengthSource(int index, Int32 defaultValue = default) => BimDocumentFileLengthSource?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<String> BimDocumentFileLengthPath { get; }
+        public String GetBimDocumentFileLengthPath(int index, String defaultValue = "") => BimDocumentFileLengthPath?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Boolean> BimDocumentIsCloudModel { get; }
+        public Boolean GetBimDocumentIsCloudModel(int index, Boolean defaultValue = default) => BimDocumentIsCloudModel?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<String> BimDocumentCloudProjectGuid { get; }
+        public String GetBimDocumentCloudProjectGuid(int index, String defaultValue = "") => BimDocumentCloudProjectGuid?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<String> BimDocumentCloudModelGuid { get; }
+        public String GetBimDocumentCloudModelGuid(int index, String defaultValue = "") => BimDocumentCloudModelGuid?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Int32> BimDocumentPurgeableElementCount { get; }
+        public Int32 GetBimDocumentPurgeableElementCount(int index, Int32 defaultValue = default) => BimDocumentPurgeableElementCount?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
         public IArray<int> BimDocumentActiveViewIndex { get; }
         public int GetBimDocumentActiveViewIndex(int index) => BimDocumentActiveViewIndex?.ElementAtOrDefault(index, EntityRelation.None) ?? EntityRelation.None;
         public IArray<int> BimDocumentOwnerFamilyIndex { get; }
@@ -3002,6 +3111,12 @@ namespace Vim.Format.ObjectModel {
             r.Version = BimDocumentVersion.ElementAtOrDefault(n);
             r.User = BimDocumentUser.ElementAtOrDefault(n);
             r.FileLength = BimDocumentFileLength.ElementAtOrDefault(n);
+            r.FileLengthSource = BimDocumentFileLengthSource.ElementAtOrDefault(n);
+            r.FileLengthPath = BimDocumentFileLengthPath.ElementAtOrDefault(n);
+            r.IsCloudModel = BimDocumentIsCloudModel.ElementAtOrDefault(n);
+            r.CloudProjectGuid = BimDocumentCloudProjectGuid.ElementAtOrDefault(n);
+            r.CloudModelGuid = BimDocumentCloudModelGuid.ElementAtOrDefault(n);
+            r.PurgeableElementCount = BimDocumentPurgeableElementCount.ElementAtOrDefault(n);
             r._ActiveView = new Relation<Vim.Format.ObjectModel.View>(GetBimDocumentActiveViewIndex(n), GetView);
             r._OwnerFamily = new Relation<Vim.Format.ObjectModel.Family>(GetBimDocumentOwnerFamilyIndex(n), GetFamily);
             r._Parent = new Relation<Vim.Format.ObjectModel.BimDocument>(GetBimDocumentParentIndex(n), GetBimDocument);
@@ -3112,6 +3227,10 @@ namespace Vim.Format.ObjectModel {
         public Boolean GetFamilyIsSystemFamily(int index, Boolean defaultValue = default) => FamilyIsSystemFamily?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
         public IArray<Boolean> FamilyIsInPlace { get; }
         public Boolean GetFamilyIsInPlace(int index, Boolean defaultValue = default) => FamilyIsInPlace?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Int32> FamilyInstanceCount { get; }
+        public Int32 GetFamilyInstanceCount(int index, Int32 defaultValue = default) => FamilyInstanceCount?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Int32> FamilyPurgeState { get; }
+        public Int32 GetFamilyPurgeState(int index, Int32 defaultValue = default) => FamilyPurgeState?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
         public IArray<int> FamilyFamilyCategoryIndex { get; }
         public int GetFamilyFamilyCategoryIndex(int index) => FamilyFamilyCategoryIndex?.ElementAtOrDefault(index, EntityRelation.None) ?? EntityRelation.None;
         public IArray<int> FamilyElementIndex { get; }
@@ -3128,6 +3247,8 @@ namespace Vim.Format.ObjectModel {
             r.StructuralSectionShape = FamilyStructuralSectionShape.ElementAtOrDefault(n);
             r.IsSystemFamily = FamilyIsSystemFamily.ElementAtOrDefault(n);
             r.IsInPlace = FamilyIsInPlace.ElementAtOrDefault(n);
+            r.InstanceCount = FamilyInstanceCount.ElementAtOrDefault(n);
+            r.PurgeState = FamilyPurgeState.ElementAtOrDefault(n);
             r._FamilyCategory = new Relation<Vim.Format.ObjectModel.Category>(GetFamilyFamilyCategoryIndex(n), GetCategory);
             r._Element = new Relation<Vim.Format.ObjectModel.Element>(GetFamilyElementIndex(n), GetElement);
             return r;
@@ -3140,6 +3261,10 @@ namespace Vim.Format.ObjectModel {
         
         public IArray<Boolean> FamilyTypeIsSystemFamilyType { get; }
         public Boolean GetFamilyTypeIsSystemFamilyType(int index, Boolean defaultValue = default) => FamilyTypeIsSystemFamilyType?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Int32> FamilyTypeInstanceCount { get; }
+        public Int32 GetFamilyTypeInstanceCount(int index, Int32 defaultValue = default) => FamilyTypeInstanceCount?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Int32> FamilyTypePurgeState { get; }
+        public Int32 GetFamilyTypePurgeState(int index, Int32 defaultValue = default) => FamilyTypePurgeState?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
         public IArray<int> FamilyTypeFamilyIndex { get; }
         public int GetFamilyTypeFamilyIndex(int index) => FamilyTypeFamilyIndex?.ElementAtOrDefault(index, EntityRelation.None) ?? EntityRelation.None;
         public IArray<int> FamilyTypeCompoundStructureIndex { get; }
@@ -3155,6 +3280,8 @@ namespace Vim.Format.ObjectModel {
             r.Document = Document;
             r.Index = n;
             r.IsSystemFamilyType = FamilyTypeIsSystemFamilyType.ElementAtOrDefault(n);
+            r.InstanceCount = FamilyTypeInstanceCount.ElementAtOrDefault(n);
+            r.PurgeState = FamilyTypePurgeState.ElementAtOrDefault(n);
             r._Family = new Relation<Vim.Format.ObjectModel.Family>(GetFamilyTypeFamilyIndex(n), GetFamily);
             r._CompoundStructure = new Relation<Vim.Format.ObjectModel.CompoundStructure>(GetFamilyTypeCompoundStructureIndex(n), GetCompoundStructure);
             r._Element = new Relation<Vim.Format.ObjectModel.Element>(GetFamilyTypeElementIndex(n), GetElement);
@@ -4900,6 +5027,95 @@ namespace Vim.Format.ObjectModel {
             return r;
         }
         
+        
+        // CadFile
+        
+        public EntityTable CadFileEntityTable { get; }
+        
+        public IArray<String> CadFileFileName { get; }
+        public String GetCadFileFileName(int index, String defaultValue = "") => CadFileFileName?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<String> CadFileExtension { get; }
+        public String GetCadFileExtension(int index, String defaultValue = "") => CadFileExtension?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Boolean> CadFileIsLinked { get; }
+        public Boolean GetCadFileIsLinked(int index, Boolean defaultValue = default) => CadFileIsLinked?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<String> CadFileSavedPath { get; }
+        public String GetCadFileSavedPath(int index, String defaultValue = "") => CadFileSavedPath?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<String> CadFileAbsolutePath { get; }
+        public String GetCadFileAbsolutePath(int index, String defaultValue = "") => CadFileAbsolutePath?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<String> CadFilePathType { get; }
+        public String GetCadFilePathType(int index, String defaultValue = "") => CadFilePathType?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<String> CadFileLinkStatus { get; }
+        public String GetCadFileLinkStatus(int index, String defaultValue = "") => CadFileLinkStatus?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Int32> CadFileInstanceCount { get; }
+        public Int32 GetCadFileInstanceCount(int index, Int32 defaultValue = default) => CadFileInstanceCount?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Int32> CadFileViewSpecificInstanceCount { get; }
+        public Int32 GetCadFileViewSpecificInstanceCount(int index, Int32 defaultValue = default) => CadFileViewSpecificInstanceCount?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Int32> CadFilePurgeState { get; }
+        public Int32 GetCadFilePurgeState(int index, Int32 defaultValue = default) => CadFilePurgeState?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<int> CadFileFamilyTypeIndex { get; }
+        public int GetCadFileFamilyTypeIndex(int index) => CadFileFamilyTypeIndex?.ElementAtOrDefault(index, EntityRelation.None) ?? EntityRelation.None;
+        public IArray<int> CadFileCategoryIndex { get; }
+        public int GetCadFileCategoryIndex(int index) => CadFileCategoryIndex?.ElementAtOrDefault(index, EntityRelation.None) ?? EntityRelation.None;
+        public IArray<int> CadFileElementIndex { get; }
+        public int GetCadFileElementIndex(int index) => CadFileElementIndex?.ElementAtOrDefault(index, EntityRelation.None) ?? EntityRelation.None;
+        public int NumCadFile => CadFileEntityTable?.NumRows ?? 0;
+        public IArray<CadFile> CadFileList { get; }
+        public CadFile GetCadFile(int n)
+        {
+            if (n < 0) return null;
+            var r = new CadFile();
+            r.Document = Document;
+            r.Index = n;
+            r.FileName = CadFileFileName.ElementAtOrDefault(n);
+            r.Extension = CadFileExtension.ElementAtOrDefault(n);
+            r.IsLinked = CadFileIsLinked.ElementAtOrDefault(n);
+            r.SavedPath = CadFileSavedPath.ElementAtOrDefault(n);
+            r.AbsolutePath = CadFileAbsolutePath.ElementAtOrDefault(n);
+            r.PathType = CadFilePathType.ElementAtOrDefault(n);
+            r.LinkStatus = CadFileLinkStatus.ElementAtOrDefault(n);
+            r.InstanceCount = CadFileInstanceCount.ElementAtOrDefault(n);
+            r.ViewSpecificInstanceCount = CadFileViewSpecificInstanceCount.ElementAtOrDefault(n);
+            r.PurgeState = CadFilePurgeState.ElementAtOrDefault(n);
+            r._FamilyType = new Relation<Vim.Format.ObjectModel.FamilyType>(GetCadFileFamilyTypeIndex(n), GetFamilyType);
+            r._Category = new Relation<Vim.Format.ObjectModel.Category>(GetCadFileCategoryIndex(n), GetCategory);
+            r._Element = new Relation<Vim.Format.ObjectModel.Element>(GetCadFileElementIndex(n), GetElement);
+            return r;
+        }
+        
+        
+        // CadInstance
+        
+        public EntityTable CadInstanceEntityTable { get; }
+        
+        public IArray<String> CadInstanceFileName { get; }
+        public String GetCadInstanceFileName(int index, String defaultValue = "") => CadInstanceFileName?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Boolean> CadInstanceIsLinked { get; }
+        public Boolean GetCadInstanceIsLinked(int index, Boolean defaultValue = default) => CadInstanceIsLinked?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Boolean> CadInstanceIsViewSpecific { get; }
+        public Boolean GetCadInstanceIsViewSpecific(int index, Boolean defaultValue = default) => CadInstanceIsViewSpecific?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<int> CadInstanceCadFileIndex { get; }
+        public int GetCadInstanceCadFileIndex(int index) => CadInstanceCadFileIndex?.ElementAtOrDefault(index, EntityRelation.None) ?? EntityRelation.None;
+        public IArray<int> CadInstanceOwnerViewIndex { get; }
+        public int GetCadInstanceOwnerViewIndex(int index) => CadInstanceOwnerViewIndex?.ElementAtOrDefault(index, EntityRelation.None) ?? EntityRelation.None;
+        public IArray<int> CadInstanceElementIndex { get; }
+        public int GetCadInstanceElementIndex(int index) => CadInstanceElementIndex?.ElementAtOrDefault(index, EntityRelation.None) ?? EntityRelation.None;
+        public int NumCadInstance => CadInstanceEntityTable?.NumRows ?? 0;
+        public IArray<CadInstance> CadInstanceList { get; }
+        public CadInstance GetCadInstance(int n)
+        {
+            if (n < 0) return null;
+            var r = new CadInstance();
+            r.Document = Document;
+            r.Index = n;
+            r.FileName = CadInstanceFileName.ElementAtOrDefault(n);
+            r.IsLinked = CadInstanceIsLinked.ElementAtOrDefault(n);
+            r.IsViewSpecific = CadInstanceIsViewSpecific.ElementAtOrDefault(n);
+            r._CadFile = new Relation<Vim.Format.ObjectModel.CadFile>(GetCadInstanceCadFileIndex(n), GetCadFile);
+            r._OwnerView = new Relation<Vim.Format.ObjectModel.View>(GetCadInstanceOwnerViewIndex(n), GetView);
+            r._Element = new Relation<Vim.Format.ObjectModel.Element>(GetCadInstanceElementIndex(n), GetElement);
+            return r;
+        }
+        
         // All entity collections
         public Dictionary<string, IEnumerable<Entity>> AllEntities => new Dictionary<string, IEnumerable<Entity>>() {
             {"Vim.Asset", AssetList.ToEnumerable()},
@@ -4967,6 +5183,8 @@ namespace Vim.Format.ObjectModel {
             {"Vim.SyncSession", SyncSessionList.ToEnumerable()},
             {"Vim.ElementChange", ElementChangeList.ToEnumerable()},
             {"Vim.ActivityMarker", ActivityMarkerList.ToEnumerable()},
+            {"Vim.CadFile", CadFileList.ToEnumerable()},
+            {"Vim.CadInstance", CadInstanceList.ToEnumerable()},
         };
         
         // Entity types from table names
@@ -5036,6 +5254,8 @@ namespace Vim.Format.ObjectModel {
             {"Vim.SyncSession", typeof(SyncSession)},
             {"Vim.ElementChange", typeof(ElementChange)},
             {"Vim.ActivityMarker", typeof(ActivityMarker)},
+            {"Vim.CadFile", typeof(CadFile)},
+            {"Vim.CadInstance", typeof(CadInstance)},
         };
         public DocumentModel(Document d, bool inParallel = true)
         {
@@ -5107,6 +5327,8 @@ namespace Vim.Format.ObjectModel {
             SyncSessionEntityTable = Document.GetTable("Vim.SyncSession");
             ElementChangeEntityTable = Document.GetTable("Vim.ElementChange");
             ActivityMarkerEntityTable = Document.GetTable("Vim.ActivityMarker");
+            CadFileEntityTable = Document.GetTable("Vim.CadFile");
+            CadInstanceEntityTable = Document.GetTable("Vim.CadInstance");
             
             // Initialize entity arrays
             AssetBufferName = AssetEntityTable?.GetStringColumnValues("string:BufferName") ?? Array.Empty<String>().ToIArray();
@@ -5190,6 +5412,12 @@ namespace Vim.Format.ObjectModel {
             BimDocumentVersion = BimDocumentEntityTable?.GetStringColumnValues("string:Version") ?? Array.Empty<String>().ToIArray();
             BimDocumentUser = BimDocumentEntityTable?.GetStringColumnValues("string:User") ?? Array.Empty<String>().ToIArray();
             BimDocumentFileLength = BimDocumentEntityTable?.GetDataColumnValues<Int64>("long:FileLength") ?? Array.Empty<Int64>().ToIArray();
+            BimDocumentFileLengthSource = BimDocumentEntityTable?.GetDataColumnValues<Int32>("int:FileLengthSource") ?? Array.Empty<Int32>().ToIArray();
+            BimDocumentFileLengthPath = BimDocumentEntityTable?.GetStringColumnValues("string:FileLengthPath") ?? Array.Empty<String>().ToIArray();
+            BimDocumentIsCloudModel = BimDocumentEntityTable?.GetDataColumnValues<Boolean>("byte:IsCloudModel") ?? Array.Empty<Boolean>().ToIArray();
+            BimDocumentCloudProjectGuid = BimDocumentEntityTable?.GetStringColumnValues("string:CloudProjectGuid") ?? Array.Empty<String>().ToIArray();
+            BimDocumentCloudModelGuid = BimDocumentEntityTable?.GetStringColumnValues("string:CloudModelGuid") ?? Array.Empty<String>().ToIArray();
+            BimDocumentPurgeableElementCount = BimDocumentEntityTable?.GetDataColumnValues<Int32>("int:PurgeableElementCount") ?? Array.Empty<Int32>().ToIArray();
             PhaseOrderInBimDocumentOrderIndex = PhaseOrderInBimDocumentEntityTable?.GetDataColumnValues<Int32>("int:OrderIndex") ?? Array.Empty<Int32>().ToIArray();
             CategoryName = CategoryEntityTable?.GetStringColumnValues("string:Name") ?? Array.Empty<String>().ToIArray();
             CategoryId = (CategoryEntityTable?.GetDataColumnValues<Int64>("long:Id") ?? CategoryEntityTable?.GetDataColumnValues<Int32>("int:Id")?.Select(v => (Int64) v)) ?? Array.Empty<Int64>().ToIArray();
@@ -5202,7 +5430,11 @@ namespace Vim.Format.ObjectModel {
             FamilyStructuralSectionShape = FamilyEntityTable?.GetStringColumnValues("string:StructuralSectionShape") ?? Array.Empty<String>().ToIArray();
             FamilyIsSystemFamily = FamilyEntityTable?.GetDataColumnValues<Boolean>("byte:IsSystemFamily") ?? Array.Empty<Boolean>().ToIArray();
             FamilyIsInPlace = FamilyEntityTable?.GetDataColumnValues<Boolean>("byte:IsInPlace") ?? Array.Empty<Boolean>().ToIArray();
+            FamilyInstanceCount = FamilyEntityTable?.GetDataColumnValues<Int32>("int:InstanceCount") ?? Array.Empty<Int32>().ToIArray();
+            FamilyPurgeState = FamilyEntityTable?.GetDataColumnValues<Int32>("int:PurgeState") ?? Array.Empty<Int32>().ToIArray();
             FamilyTypeIsSystemFamilyType = FamilyTypeEntityTable?.GetDataColumnValues<Boolean>("byte:IsSystemFamilyType") ?? Array.Empty<Boolean>().ToIArray();
+            FamilyTypeInstanceCount = FamilyTypeEntityTable?.GetDataColumnValues<Int32>("int:InstanceCount") ?? Array.Empty<Int32>().ToIArray();
+            FamilyTypePurgeState = FamilyTypeEntityTable?.GetDataColumnValues<Int32>("int:PurgeState") ?? Array.Empty<Int32>().ToIArray();
             FamilyInstanceFacingFlipped = FamilyInstanceEntityTable?.GetDataColumnValues<Boolean>("byte:FacingFlipped") ?? Array.Empty<Boolean>().ToIArray();
             FamilyInstanceFacingOrientation_X = FamilyInstanceEntityTable?.GetDataColumnValues<Single>("float:FacingOrientation.X") ?? Array.Empty<Single>().ToIArray();
             FamilyInstanceFacingOrientation_Y = FamilyInstanceEntityTable?.GetDataColumnValues<Single>("float:FacingOrientation.Y") ?? Array.Empty<Single>().ToIArray();
@@ -5446,6 +5678,19 @@ namespace Vim.Format.ObjectModel {
             ActivityMarkerKind = ActivityMarkerEntityTable?.GetDataColumnValues<Int32>("int:Kind") ?? Array.Empty<Int32>().ToIArray();
             ActivityMarkerOccurredUtc = ActivityMarkerEntityTable?.GetStringColumnValues("string:OccurredUtc") ?? Array.Empty<String>().ToIArray();
             ActivityMarkerDescription = ActivityMarkerEntityTable?.GetStringColumnValues("string:Description") ?? Array.Empty<String>().ToIArray();
+            CadFileFileName = CadFileEntityTable?.GetStringColumnValues("string:FileName") ?? Array.Empty<String>().ToIArray();
+            CadFileExtension = CadFileEntityTable?.GetStringColumnValues("string:Extension") ?? Array.Empty<String>().ToIArray();
+            CadFileIsLinked = CadFileEntityTable?.GetDataColumnValues<Boolean>("byte:IsLinked") ?? Array.Empty<Boolean>().ToIArray();
+            CadFileSavedPath = CadFileEntityTable?.GetStringColumnValues("string:SavedPath") ?? Array.Empty<String>().ToIArray();
+            CadFileAbsolutePath = CadFileEntityTable?.GetStringColumnValues("string:AbsolutePath") ?? Array.Empty<String>().ToIArray();
+            CadFilePathType = CadFileEntityTable?.GetStringColumnValues("string:PathType") ?? Array.Empty<String>().ToIArray();
+            CadFileLinkStatus = CadFileEntityTable?.GetStringColumnValues("string:LinkStatus") ?? Array.Empty<String>().ToIArray();
+            CadFileInstanceCount = CadFileEntityTable?.GetDataColumnValues<Int32>("int:InstanceCount") ?? Array.Empty<Int32>().ToIArray();
+            CadFileViewSpecificInstanceCount = CadFileEntityTable?.GetDataColumnValues<Int32>("int:ViewSpecificInstanceCount") ?? Array.Empty<Int32>().ToIArray();
+            CadFilePurgeState = CadFileEntityTable?.GetDataColumnValues<Int32>("int:PurgeState") ?? Array.Empty<Int32>().ToIArray();
+            CadInstanceFileName = CadInstanceEntityTable?.GetStringColumnValues("string:FileName") ?? Array.Empty<String>().ToIArray();
+            CadInstanceIsLinked = CadInstanceEntityTable?.GetDataColumnValues<Boolean>("byte:IsLinked") ?? Array.Empty<Boolean>().ToIArray();
+            CadInstanceIsViewSpecific = CadInstanceEntityTable?.GetDataColumnValues<Boolean>("byte:IsViewSpecific") ?? Array.Empty<Boolean>().ToIArray();
             
             // Initialize entity relational columns
             ParameterDescriptorDisplayUnitIndex = ParameterDescriptorEntityTable?.GetIndexColumnValues("index:Vim.DisplayUnit:DisplayUnit") ?? Array.Empty<int>().ToIArray();
@@ -5573,6 +5818,12 @@ namespace Vim.Format.ObjectModel {
             ActivityMarkerExportRevisionIndex = ActivityMarkerEntityTable?.GetIndexColumnValues("index:Vim.ExportRevision:ExportRevision") ?? Array.Empty<int>().ToIArray();
             ActivityMarkerSyncSessionIndex = ActivityMarkerEntityTable?.GetIndexColumnValues("index:Vim.SyncSession:SyncSession") ?? Array.Empty<int>().ToIArray();
             ActivityMarkerContributorIndex = ActivityMarkerEntityTable?.GetIndexColumnValues("index:Vim.Contributor:Contributor") ?? Array.Empty<int>().ToIArray();
+            CadFileFamilyTypeIndex = CadFileEntityTable?.GetIndexColumnValues("index:Vim.FamilyType:FamilyType") ?? Array.Empty<int>().ToIArray();
+            CadFileCategoryIndex = CadFileEntityTable?.GetIndexColumnValues("index:Vim.Category:Category") ?? Array.Empty<int>().ToIArray();
+            CadFileElementIndex = CadFileEntityTable?.GetIndexColumnValues("index:Vim.Element:Element") ?? Array.Empty<int>().ToIArray();
+            CadInstanceCadFileIndex = CadInstanceEntityTable?.GetIndexColumnValues("index:Vim.CadFile:CadFile") ?? Array.Empty<int>().ToIArray();
+            CadInstanceOwnerViewIndex = CadInstanceEntityTable?.GetIndexColumnValues("index:Vim.View:OwnerView") ?? Array.Empty<int>().ToIArray();
+            CadInstanceElementIndex = CadInstanceEntityTable?.GetIndexColumnValues("index:Vim.Element:Element") ?? Array.Empty<int>().ToIArray();
             
             // Initialize entity collections
             AssetList = NumAsset.Select(i => GetAsset(i));
@@ -5640,6 +5891,8 @@ namespace Vim.Format.ObjectModel {
             SyncSessionList = NumSyncSession.Select(i => GetSyncSession(i));
             ElementChangeList = NumElementChange.Select(i => GetElementChange(i));
             ActivityMarkerList = NumActivityMarker.Select(i => GetActivityMarker(i));
+            CadFileList = NumCadFile.Select(i => GetCadFile(i));
+            CadInstanceList = NumCadInstance.Select(i => GetCadInstance(i));
             
             // Initialize element index maps
             ElementIndexMaps = new ElementIndexMaps(this, inParallel);
@@ -5732,6 +5985,8 @@ namespace Vim.Format.ObjectModel {
             Tables[TableNames.SyncSession] = SyncSessionTable = new SyncSessionTable(GetSerializableTableOrEmpty(TableNames.SyncSession), stringTable, this);
             Tables[TableNames.ElementChange] = ElementChangeTable = new ElementChangeTable(GetSerializableTableOrEmpty(TableNames.ElementChange), stringTable, this);
             Tables[TableNames.ActivityMarker] = ActivityMarkerTable = new ActivityMarkerTable(GetSerializableTableOrEmpty(TableNames.ActivityMarker), stringTable, this);
+            Tables[TableNames.CadFile] = CadFileTable = new CadFileTable(GetSerializableTableOrEmpty(TableNames.CadFile), stringTable, this);
+            Tables[TableNames.CadInstance] = CadInstanceTable = new CadInstanceTable(GetSerializableTableOrEmpty(TableNames.CadInstance), stringTable, this);
             
             // Initialize element index maps
             ElementIndexMaps = new ElementIndexMaps(this, inParallel);
@@ -5868,6 +6123,10 @@ namespace Vim.Format.ObjectModel {
         public ElementChange GetElementChange(int index) => ElementChangeTable?.Get(index);
         public ActivityMarkerTable ActivityMarkerTable { get; } // can be null
         public ActivityMarker GetActivityMarker(int index) => ActivityMarkerTable?.Get(index);
+        public CadFileTable CadFileTable { get; } // can be null
+        public CadFile GetCadFile(int index) => CadFileTable?.Get(index);
+        public CadInstanceTable CadInstanceTable { get; } // can be null
+        public CadInstance GetCadInstance(int index) => CadInstanceTable?.Get(index);
         
         public static HashSet<string> GetElementKindTableNames()
             => new HashSet<string>()
@@ -6973,6 +7232,12 @@ namespace Vim.Format.ObjectModel {
             Column_Version = GetStringColumnValues("string:Version") ?? Array.Empty<String>();
             Column_User = GetStringColumnValues("string:User") ?? Array.Empty<String>();
             Column_FileLength = GetDataColumnValues<Int64>("long:FileLength") ?? Array.Empty<Int64>();
+            Column_FileLengthSource = GetDataColumnValues<Int32>("int:FileLengthSource") ?? Array.Empty<Int32>();
+            Column_FileLengthPath = GetStringColumnValues("string:FileLengthPath") ?? Array.Empty<String>();
+            Column_IsCloudModel = GetDataColumnValues<Boolean>("byte:IsCloudModel") ?? Array.Empty<Boolean>();
+            Column_CloudProjectGuid = GetStringColumnValues("string:CloudProjectGuid") ?? Array.Empty<String>();
+            Column_CloudModelGuid = GetStringColumnValues("string:CloudModelGuid") ?? Array.Empty<String>();
+            Column_PurgeableElementCount = GetDataColumnValues<Int32>("int:PurgeableElementCount") ?? Array.Empty<Int32>();
             Column_ActiveViewIndex = GetIndexColumnValues("index:Vim.View:ActiveView") ?? Array.Empty<int>();
             Column_OwnerFamilyIndex = GetIndexColumnValues("index:Vim.Family:OwnerFamily") ?? Array.Empty<int>();
             Column_ParentIndex = GetIndexColumnValues("index:Vim.BimDocument:Parent") ?? Array.Empty<int>();
@@ -7037,6 +7302,18 @@ namespace Vim.Format.ObjectModel {
         public String GetUser(int index, String @default = "") => Column_User.ElementAtOrDefault(index, @default);
         public Int64[] Column_FileLength { get; }
         public Int64 GetFileLength(int index, Int64 @default = default) => Column_FileLength.ElementAtOrDefault(index, @default);
+        public Int32[] Column_FileLengthSource { get; }
+        public Int32 GetFileLengthSource(int index, Int32 @default = default) => Column_FileLengthSource.ElementAtOrDefault(index, @default);
+        public String[] Column_FileLengthPath { get; }
+        public String GetFileLengthPath(int index, String @default = "") => Column_FileLengthPath.ElementAtOrDefault(index, @default);
+        public Boolean[] Column_IsCloudModel { get; }
+        public Boolean GetIsCloudModel(int index, Boolean @default = default) => Column_IsCloudModel.ElementAtOrDefault(index, @default);
+        public String[] Column_CloudProjectGuid { get; }
+        public String GetCloudProjectGuid(int index, String @default = "") => Column_CloudProjectGuid.ElementAtOrDefault(index, @default);
+        public String[] Column_CloudModelGuid { get; }
+        public String GetCloudModelGuid(int index, String @default = "") => Column_CloudModelGuid.ElementAtOrDefault(index, @default);
+        public Int32[] Column_PurgeableElementCount { get; }
+        public Int32 GetPurgeableElementCount(int index, Int32 @default = default) => Column_PurgeableElementCount.ElementAtOrDefault(index, @default);
         public int[] Column_ActiveViewIndex { get; }
         public int GetActiveViewIndex(int index) => Column_ActiveViewIndex.ElementAtOrDefault(index, EntityRelation.None);
         public View GetActiveView(int index) => _GetReferencedActiveView(GetActiveViewIndex(index));
@@ -7088,6 +7365,12 @@ namespace Vim.Format.ObjectModel {
             r.Version = GetVersion(index);
             r.User = GetUser(index);
             r.FileLength = GetFileLength(index);
+            r.FileLengthSource = GetFileLengthSource(index);
+            r.FileLengthPath = GetFileLengthPath(index);
+            r.IsCloudModel = GetIsCloudModel(index);
+            r.CloudProjectGuid = GetCloudProjectGuid(index);
+            r.CloudModelGuid = GetCloudModelGuid(index);
+            r.PurgeableElementCount = GetPurgeableElementCount(index);
             r._ActiveView = new Relation<Vim.Format.ObjectModel.View>(GetActiveViewIndex(index), _GetReferencedActiveView);
             r._OwnerFamily = new Relation<Vim.Format.ObjectModel.Family>(GetOwnerFamilyIndex(index), _GetReferencedOwnerFamily);
             r._Parent = new Relation<Vim.Format.ObjectModel.BimDocument>(GetParentIndex(index), _GetReferencedParent);
@@ -7272,6 +7555,8 @@ namespace Vim.Format.ObjectModel {
             Column_StructuralSectionShape = GetStringColumnValues("string:StructuralSectionShape") ?? Array.Empty<String>();
             Column_IsSystemFamily = GetDataColumnValues<Boolean>("byte:IsSystemFamily") ?? Array.Empty<Boolean>();
             Column_IsInPlace = GetDataColumnValues<Boolean>("byte:IsInPlace") ?? Array.Empty<Boolean>();
+            Column_InstanceCount = GetDataColumnValues<Int32>("int:InstanceCount") ?? Array.Empty<Int32>();
+            Column_PurgeState = GetDataColumnValues<Int32>("int:PurgeState") ?? Array.Empty<Int32>();
             Column_FamilyCategoryIndex = GetIndexColumnValues("index:Vim.Category:FamilyCategory") ?? Array.Empty<int>();
             Column_ElementIndex = GetIndexColumnValues("index:Vim.Element:Element") ?? Array.Empty<int>();
         }
@@ -7284,6 +7569,10 @@ namespace Vim.Format.ObjectModel {
         public Boolean GetIsSystemFamily(int index, Boolean @default = default) => Column_IsSystemFamily.ElementAtOrDefault(index, @default);
         public Boolean[] Column_IsInPlace { get; }
         public Boolean GetIsInPlace(int index, Boolean @default = default) => Column_IsInPlace.ElementAtOrDefault(index, @default);
+        public Int32[] Column_InstanceCount { get; }
+        public Int32 GetInstanceCount(int index, Int32 @default = default) => Column_InstanceCount.ElementAtOrDefault(index, @default);
+        public Int32[] Column_PurgeState { get; }
+        public Int32 GetPurgeState(int index, Int32 @default = default) => Column_PurgeState.ElementAtOrDefault(index, @default);
         public int[] Column_FamilyCategoryIndex { get; }
         public int GetFamilyCategoryIndex(int index) => Column_FamilyCategoryIndex.ElementAtOrDefault(index, EntityRelation.None);
         public Category GetFamilyCategory(int index) => _GetReferencedFamilyCategory(GetFamilyCategoryIndex(index));
@@ -7302,6 +7591,8 @@ namespace Vim.Format.ObjectModel {
             r.StructuralSectionShape = GetStructuralSectionShape(index);
             r.IsSystemFamily = GetIsSystemFamily(index);
             r.IsInPlace = GetIsInPlace(index);
+            r.InstanceCount = GetInstanceCount(index);
+            r.PurgeState = GetPurgeState(index);
             r._FamilyCategory = new Relation<Vim.Format.ObjectModel.Category>(GetFamilyCategoryIndex(index), _GetReferencedFamilyCategory);
             r._Element = new Relation<Vim.Format.ObjectModel.Element>(GetElementIndex(index), _GetReferencedElement);
             return r;
@@ -7326,6 +7617,8 @@ namespace Vim.Format.ObjectModel {
         {
             ParentTableSet = parentTableSet;
             Column_IsSystemFamilyType = GetDataColumnValues<Boolean>("byte:IsSystemFamilyType") ?? Array.Empty<Boolean>();
+            Column_InstanceCount = GetDataColumnValues<Int32>("int:InstanceCount") ?? Array.Empty<Int32>();
+            Column_PurgeState = GetDataColumnValues<Int32>("int:PurgeState") ?? Array.Empty<Int32>();
             Column_FamilyIndex = GetIndexColumnValues("index:Vim.Family:Family") ?? Array.Empty<int>();
             Column_CompoundStructureIndex = GetIndexColumnValues("index:Vim.CompoundStructure:CompoundStructure") ?? Array.Empty<int>();
             Column_ElementIndex = GetIndexColumnValues("index:Vim.Element:Element") ?? Array.Empty<int>();
@@ -7333,6 +7626,10 @@ namespace Vim.Format.ObjectModel {
         
         public Boolean[] Column_IsSystemFamilyType { get; }
         public Boolean GetIsSystemFamilyType(int index, Boolean @default = default) => Column_IsSystemFamilyType.ElementAtOrDefault(index, @default);
+        public Int32[] Column_InstanceCount { get; }
+        public Int32 GetInstanceCount(int index, Int32 @default = default) => Column_InstanceCount.ElementAtOrDefault(index, @default);
+        public Int32[] Column_PurgeState { get; }
+        public Int32 GetPurgeState(int index, Int32 @default = default) => Column_PurgeState.ElementAtOrDefault(index, @default);
         public int[] Column_FamilyIndex { get; }
         public int GetFamilyIndex(int index) => Column_FamilyIndex.ElementAtOrDefault(index, EntityRelation.None);
         public Family GetFamily(int index) => _GetReferencedFamily(GetFamilyIndex(index));
@@ -7352,6 +7649,8 @@ namespace Vim.Format.ObjectModel {
             var r = new FamilyType();
             r.Index = index;
             r.IsSystemFamilyType = GetIsSystemFamilyType(index);
+            r.InstanceCount = GetInstanceCount(index);
+            r.PurgeState = GetPurgeState(index);
             r._Family = new Relation<Vim.Format.ObjectModel.Family>(GetFamilyIndex(index), _GetReferencedFamily);
             r._CompoundStructure = new Relation<Vim.Format.ObjectModel.CompoundStructure>(GetCompoundStructureIndex(index), _GetReferencedCompoundStructure);
             r._Element = new Relation<Vim.Format.ObjectModel.Element>(GetElementIndex(index), _GetReferencedElement);
@@ -10217,6 +10516,152 @@ namespace Vim.Format.ObjectModel {
         }
     } // class ActivityMarkerTable 
     
+    public partial class CadFileTable : EntityTable_v2, IEnumerable<CadFile>
+    {
+        
+        public const string TableName = TableNames.CadFile;
+        
+        public EntityTableSet ParentTableSet { get; } // can be null
+        
+        public CadFileTable(SerializableEntityTable rawTable, string[] stringTable, EntityTableSet parentTableSet = null) : base(rawTable, stringTable)
+        {
+            ParentTableSet = parentTableSet;
+            Column_FileName = GetStringColumnValues("string:FileName") ?? Array.Empty<String>();
+            Column_Extension = GetStringColumnValues("string:Extension") ?? Array.Empty<String>();
+            Column_IsLinked = GetDataColumnValues<Boolean>("byte:IsLinked") ?? Array.Empty<Boolean>();
+            Column_SavedPath = GetStringColumnValues("string:SavedPath") ?? Array.Empty<String>();
+            Column_AbsolutePath = GetStringColumnValues("string:AbsolutePath") ?? Array.Empty<String>();
+            Column_PathType = GetStringColumnValues("string:PathType") ?? Array.Empty<String>();
+            Column_LinkStatus = GetStringColumnValues("string:LinkStatus") ?? Array.Empty<String>();
+            Column_InstanceCount = GetDataColumnValues<Int32>("int:InstanceCount") ?? Array.Empty<Int32>();
+            Column_ViewSpecificInstanceCount = GetDataColumnValues<Int32>("int:ViewSpecificInstanceCount") ?? Array.Empty<Int32>();
+            Column_PurgeState = GetDataColumnValues<Int32>("int:PurgeState") ?? Array.Empty<Int32>();
+            Column_FamilyTypeIndex = GetIndexColumnValues("index:Vim.FamilyType:FamilyType") ?? Array.Empty<int>();
+            Column_CategoryIndex = GetIndexColumnValues("index:Vim.Category:Category") ?? Array.Empty<int>();
+            Column_ElementIndex = GetIndexColumnValues("index:Vim.Element:Element") ?? Array.Empty<int>();
+        }
+        
+        public String[] Column_FileName { get; }
+        public String GetFileName(int index, String @default = "") => Column_FileName.ElementAtOrDefault(index, @default);
+        public String[] Column_Extension { get; }
+        public String GetExtension(int index, String @default = "") => Column_Extension.ElementAtOrDefault(index, @default);
+        public Boolean[] Column_IsLinked { get; }
+        public Boolean GetIsLinked(int index, Boolean @default = default) => Column_IsLinked.ElementAtOrDefault(index, @default);
+        public String[] Column_SavedPath { get; }
+        public String GetSavedPath(int index, String @default = "") => Column_SavedPath.ElementAtOrDefault(index, @default);
+        public String[] Column_AbsolutePath { get; }
+        public String GetAbsolutePath(int index, String @default = "") => Column_AbsolutePath.ElementAtOrDefault(index, @default);
+        public String[] Column_PathType { get; }
+        public String GetPathType(int index, String @default = "") => Column_PathType.ElementAtOrDefault(index, @default);
+        public String[] Column_LinkStatus { get; }
+        public String GetLinkStatus(int index, String @default = "") => Column_LinkStatus.ElementAtOrDefault(index, @default);
+        public Int32[] Column_InstanceCount { get; }
+        public Int32 GetInstanceCount(int index, Int32 @default = default) => Column_InstanceCount.ElementAtOrDefault(index, @default);
+        public Int32[] Column_ViewSpecificInstanceCount { get; }
+        public Int32 GetViewSpecificInstanceCount(int index, Int32 @default = default) => Column_ViewSpecificInstanceCount.ElementAtOrDefault(index, @default);
+        public Int32[] Column_PurgeState { get; }
+        public Int32 GetPurgeState(int index, Int32 @default = default) => Column_PurgeState.ElementAtOrDefault(index, @default);
+        public int[] Column_FamilyTypeIndex { get; }
+        public int GetFamilyTypeIndex(int index) => Column_FamilyTypeIndex.ElementAtOrDefault(index, EntityRelation.None);
+        public FamilyType GetFamilyType(int index) => _GetReferencedFamilyType(GetFamilyTypeIndex(index));
+        private FamilyType _GetReferencedFamilyType(int referencedIndex) => ParentTableSet.GetFamilyType(referencedIndex);
+        public int[] Column_CategoryIndex { get; }
+        public int GetCategoryIndex(int index) => Column_CategoryIndex.ElementAtOrDefault(index, EntityRelation.None);
+        public Category GetCategory(int index) => _GetReferencedCategory(GetCategoryIndex(index));
+        private Category _GetReferencedCategory(int referencedIndex) => ParentTableSet.GetCategory(referencedIndex);
+        public int[] Column_ElementIndex { get; }
+        public int GetElementIndex(int index) => Column_ElementIndex.ElementAtOrDefault(index, EntityRelation.None);
+        public Element GetElement(int index) => _GetReferencedElement(GetElementIndex(index));
+        private Element _GetReferencedElement(int referencedIndex) => ParentTableSet.GetElement(referencedIndex);
+        // Object Getter
+        public CadFile Get(int index)
+        {
+            if (index < 0) return null;
+            var r = new CadFile();
+            r.Index = index;
+            r.FileName = GetFileName(index);
+            r.Extension = GetExtension(index);
+            r.IsLinked = GetIsLinked(index);
+            r.SavedPath = GetSavedPath(index);
+            r.AbsolutePath = GetAbsolutePath(index);
+            r.PathType = GetPathType(index);
+            r.LinkStatus = GetLinkStatus(index);
+            r.InstanceCount = GetInstanceCount(index);
+            r.ViewSpecificInstanceCount = GetViewSpecificInstanceCount(index);
+            r.PurgeState = GetPurgeState(index);
+            r._FamilyType = new Relation<Vim.Format.ObjectModel.FamilyType>(GetFamilyTypeIndex(index), _GetReferencedFamilyType);
+            r._Category = new Relation<Vim.Format.ObjectModel.Category>(GetCategoryIndex(index), _GetReferencedCategory);
+            r._Element = new Relation<Vim.Format.ObjectModel.Element>(GetElementIndex(index), _GetReferencedElement);
+            return r;
+        }
+        // Enumerator
+        IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
+        public IEnumerator<CadFile> GetEnumerator()
+        {
+            for (var i = 0; i < RowCount; ++i)
+                yield return Get(i);
+        }
+    } // class CadFileTable 
+    
+    public partial class CadInstanceTable : EntityTable_v2, IEnumerable<CadInstance>
+    {
+        
+        public const string TableName = TableNames.CadInstance;
+        
+        public EntityTableSet ParentTableSet { get; } // can be null
+        
+        public CadInstanceTable(SerializableEntityTable rawTable, string[] stringTable, EntityTableSet parentTableSet = null) : base(rawTable, stringTable)
+        {
+            ParentTableSet = parentTableSet;
+            Column_FileName = GetStringColumnValues("string:FileName") ?? Array.Empty<String>();
+            Column_IsLinked = GetDataColumnValues<Boolean>("byte:IsLinked") ?? Array.Empty<Boolean>();
+            Column_IsViewSpecific = GetDataColumnValues<Boolean>("byte:IsViewSpecific") ?? Array.Empty<Boolean>();
+            Column_CadFileIndex = GetIndexColumnValues("index:Vim.CadFile:CadFile") ?? Array.Empty<int>();
+            Column_OwnerViewIndex = GetIndexColumnValues("index:Vim.View:OwnerView") ?? Array.Empty<int>();
+            Column_ElementIndex = GetIndexColumnValues("index:Vim.Element:Element") ?? Array.Empty<int>();
+        }
+        
+        public String[] Column_FileName { get; }
+        public String GetFileName(int index, String @default = "") => Column_FileName.ElementAtOrDefault(index, @default);
+        public Boolean[] Column_IsLinked { get; }
+        public Boolean GetIsLinked(int index, Boolean @default = default) => Column_IsLinked.ElementAtOrDefault(index, @default);
+        public Boolean[] Column_IsViewSpecific { get; }
+        public Boolean GetIsViewSpecific(int index, Boolean @default = default) => Column_IsViewSpecific.ElementAtOrDefault(index, @default);
+        public int[] Column_CadFileIndex { get; }
+        public int GetCadFileIndex(int index) => Column_CadFileIndex.ElementAtOrDefault(index, EntityRelation.None);
+        public CadFile GetCadFile(int index) => _GetReferencedCadFile(GetCadFileIndex(index));
+        private CadFile _GetReferencedCadFile(int referencedIndex) => ParentTableSet.GetCadFile(referencedIndex);
+        public int[] Column_OwnerViewIndex { get; }
+        public int GetOwnerViewIndex(int index) => Column_OwnerViewIndex.ElementAtOrDefault(index, EntityRelation.None);
+        public View GetOwnerView(int index) => _GetReferencedOwnerView(GetOwnerViewIndex(index));
+        private View _GetReferencedOwnerView(int referencedIndex) => ParentTableSet.GetView(referencedIndex);
+        public int[] Column_ElementIndex { get; }
+        public int GetElementIndex(int index) => Column_ElementIndex.ElementAtOrDefault(index, EntityRelation.None);
+        public Element GetElement(int index) => _GetReferencedElement(GetElementIndex(index));
+        private Element _GetReferencedElement(int referencedIndex) => ParentTableSet.GetElement(referencedIndex);
+        // Object Getter
+        public CadInstance Get(int index)
+        {
+            if (index < 0) return null;
+            var r = new CadInstance();
+            r.Index = index;
+            r.FileName = GetFileName(index);
+            r.IsLinked = GetIsLinked(index);
+            r.IsViewSpecific = GetIsViewSpecific(index);
+            r._CadFile = new Relation<Vim.Format.ObjectModel.CadFile>(GetCadFileIndex(index), _GetReferencedCadFile);
+            r._OwnerView = new Relation<Vim.Format.ObjectModel.View>(GetOwnerViewIndex(index), _GetReferencedOwnerView);
+            r._Element = new Relation<Vim.Format.ObjectModel.Element>(GetElementIndex(index), _GetReferencedElement);
+            return r;
+        }
+        // Enumerator
+        IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
+        public IEnumerator<CadInstance> GetEnumerator()
+        {
+            for (var i = 0; i < RowCount; ++i)
+                yield return Get(i);
+        }
+    } // class CadInstanceTable 
+    
     public static class DocumentBuilderExtensions
     {
         public static EntityTableBuilder ToAssetTableBuilder(this EntitySetBuilder<Asset> entitySet)
@@ -10834,6 +11279,36 @@ namespace Vim.Format.ObjectModel {
                 tb.AddDataColumn("long:FileLength", columnData);
             }
             {
+                var columnData = new Int32[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].FileLengthSource; }
+                tb.AddDataColumn("int:FileLengthSource", columnData);
+            }
+            {
+                var columnData = new String[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].FileLengthPath; }
+                tb.AddStringColumn("string:FileLengthPath", columnData);
+            }
+            {
+                var columnData = new Boolean[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].IsCloudModel; }
+                tb.AddDataColumn("byte:IsCloudModel", columnData);
+            }
+            {
+                var columnData = new String[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].CloudProjectGuid; }
+                tb.AddStringColumn("string:CloudProjectGuid", columnData);
+            }
+            {
+                var columnData = new String[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].CloudModelGuid; }
+                tb.AddStringColumn("string:CloudModelGuid", columnData);
+            }
+            {
+                var columnData = new Int32[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].PurgeableElementCount; }
+                tb.AddDataColumn("int:PurgeableElementCount", columnData);
+            }
+            {
                 var columnData = new int[entityCount];
                 for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i]._ActiveView?.Index ?? EntityRelation.None; }
                 tb.AddIndexColumn("index:Vim.View:ActiveView", columnData);
@@ -10972,6 +11447,16 @@ namespace Vim.Format.ObjectModel {
                 tb.AddDataColumn("byte:IsInPlace", columnData);
             }
             {
+                var columnData = new Int32[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].InstanceCount; }
+                tb.AddDataColumn("int:InstanceCount", columnData);
+            }
+            {
+                var columnData = new Int32[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].PurgeState; }
+                tb.AddDataColumn("int:PurgeState", columnData);
+            }
+            {
                 var columnData = new int[entityCount];
                 for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i]._FamilyCategory?.Index ?? EntityRelation.None; }
                 tb.AddIndexColumn("index:Vim.Category:FamilyCategory", columnData);
@@ -10992,6 +11477,16 @@ namespace Vim.Format.ObjectModel {
                 var columnData = new Boolean[entityCount];
                 for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].IsSystemFamilyType; }
                 tb.AddDataColumn("byte:IsSystemFamilyType", columnData);
+            }
+            {
+                var columnData = new Int32[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].InstanceCount; }
+                tb.AddDataColumn("int:InstanceCount", columnData);
+            }
+            {
+                var columnData = new Int32[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].PurgeState; }
+                tb.AddDataColumn("int:PurgeState", columnData);
             }
             {
                 var columnData = new int[entityCount];
@@ -12984,6 +13479,115 @@ namespace Vim.Format.ObjectModel {
             }
             return tb;
         }
+        public static EntityTableBuilder ToCadFileTableBuilder(this EntitySetBuilder<CadFile> entitySet)
+        {
+            var tb = new EntityTableBuilder(TableNames.CadFile);
+            var entities = entitySet.Entities;
+            var entityCount = entities.Count;
+            {
+                var columnData = new String[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].FileName; }
+                tb.AddStringColumn("string:FileName", columnData);
+            }
+            {
+                var columnData = new String[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].Extension; }
+                tb.AddStringColumn("string:Extension", columnData);
+            }
+            {
+                var columnData = new Boolean[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].IsLinked; }
+                tb.AddDataColumn("byte:IsLinked", columnData);
+            }
+            {
+                var columnData = new String[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].SavedPath; }
+                tb.AddStringColumn("string:SavedPath", columnData);
+            }
+            {
+                var columnData = new String[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].AbsolutePath; }
+                tb.AddStringColumn("string:AbsolutePath", columnData);
+            }
+            {
+                var columnData = new String[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].PathType; }
+                tb.AddStringColumn("string:PathType", columnData);
+            }
+            {
+                var columnData = new String[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].LinkStatus; }
+                tb.AddStringColumn("string:LinkStatus", columnData);
+            }
+            {
+                var columnData = new Int32[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].InstanceCount; }
+                tb.AddDataColumn("int:InstanceCount", columnData);
+            }
+            {
+                var columnData = new Int32[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].ViewSpecificInstanceCount; }
+                tb.AddDataColumn("int:ViewSpecificInstanceCount", columnData);
+            }
+            {
+                var columnData = new Int32[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].PurgeState; }
+                tb.AddDataColumn("int:PurgeState", columnData);
+            }
+            {
+                var columnData = new int[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i]._FamilyType?.Index ?? EntityRelation.None; }
+                tb.AddIndexColumn("index:Vim.FamilyType:FamilyType", columnData);
+            }
+            {
+                var columnData = new int[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i]._Category?.Index ?? EntityRelation.None; }
+                tb.AddIndexColumn("index:Vim.Category:Category", columnData);
+            }
+            {
+                var columnData = new int[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i]._Element?.Index ?? EntityRelation.None; }
+                tb.AddIndexColumn("index:Vim.Element:Element", columnData);
+            }
+            return tb;
+        }
+        public static EntityTableBuilder ToCadInstanceTableBuilder(this EntitySetBuilder<CadInstance> entitySet)
+        {
+            var tb = new EntityTableBuilder(TableNames.CadInstance);
+            var entities = entitySet.Entities;
+            var entityCount = entities.Count;
+            {
+                var columnData = new String[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].FileName; }
+                tb.AddStringColumn("string:FileName", columnData);
+            }
+            {
+                var columnData = new Boolean[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].IsLinked; }
+                tb.AddDataColumn("byte:IsLinked", columnData);
+            }
+            {
+                var columnData = new Boolean[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].IsViewSpecific; }
+                tb.AddDataColumn("byte:IsViewSpecific", columnData);
+            }
+            {
+                var columnData = new int[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i]._CadFile?.Index ?? EntityRelation.None; }
+                tb.AddIndexColumn("index:Vim.CadFile:CadFile", columnData);
+            }
+            {
+                var columnData = new int[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i]._OwnerView?.Index ?? EntityRelation.None; }
+                tb.AddIndexColumn("index:Vim.View:OwnerView", columnData);
+            }
+            {
+                var columnData = new int[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i]._Element?.Index ?? EntityRelation.None; }
+                tb.AddIndexColumn("index:Vim.Element:Element", columnData);
+            }
+            return tb;
+        }
     } // DocumentBuilderExtensions
     
     public partial class ObjectModelBuilder
@@ -13053,6 +13657,8 @@ namespace Vim.Format.ObjectModel {
         public readonly EntitySetBuilder<SyncSession> SyncSessionBuilder = new EntitySetBuilder<SyncSession>(TableNames.SyncSession);
         public readonly EntitySetBuilder<ElementChange> ElementChangeBuilder = new EntitySetBuilder<ElementChange>(TableNames.ElementChange);
         public readonly EntitySetBuilder<ActivityMarker> ActivityMarkerBuilder = new EntitySetBuilder<ActivityMarker>(TableNames.ActivityMarker);
+        public readonly EntitySetBuilder<CadFile> CadFileBuilder = new EntitySetBuilder<CadFile>(TableNames.CadFile);
+        public readonly EntitySetBuilder<CadInstance> CadInstanceBuilder = new EntitySetBuilder<CadInstance>(TableNames.CadInstance);
         
         public DocumentBuilder AddEntityTableSets(DocumentBuilder db)
         {
@@ -13121,6 +13727,8 @@ namespace Vim.Format.ObjectModel {
             db.Tables.Add(SyncSessionBuilder.EntityTableName, SyncSessionBuilder.ToSyncSessionTableBuilder());
             db.Tables.Add(ElementChangeBuilder.EntityTableName, ElementChangeBuilder.ToElementChangeTableBuilder());
             db.Tables.Add(ActivityMarkerBuilder.EntityTableName, ActivityMarkerBuilder.ToActivityMarkerTableBuilder());
+            db.Tables.Add(CadFileBuilder.EntityTableName, CadFileBuilder.ToCadFileTableBuilder());
+            db.Tables.Add(CadInstanceBuilder.EntityTableName, CadInstanceBuilder.ToCadInstanceTableBuilder());
             
             return db;
         } // AddEntityTableSets
@@ -13192,6 +13800,8 @@ namespace Vim.Format.ObjectModel {
             SyncSessionBuilder.Clear();
             ElementChangeBuilder.Clear();
             ActivityMarkerBuilder.Clear();
+            CadFileBuilder.Clear();
+            CadInstanceBuilder.Clear();
         } // Clear
     } // ObjectModelBuilder
 } // namespace
