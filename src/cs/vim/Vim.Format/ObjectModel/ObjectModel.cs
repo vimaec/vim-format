@@ -1489,8 +1489,17 @@ namespace Vim.Format.ObjectModel
     /// A solid ("3D") procedural texture in a material's colour or bump slot (realistic materials with textures, schema
     /// 5.8.0): Revit's Marble, Noise, Speckle, Waves and Wood maps, and the Advanced Wood appearance. These are not images;
     /// a renderer draws them from these settings at each point of the surface, in model coordinates (feet). Values are
-    /// Revit's own (colours as stored, sRGB in [0..1]); only distances are converted to feet. A setting the kind does not
-    /// use is 0.
+    /// Revit's own, in the order Revit's API gives them (colours as stored, sRGB in [0..1]; Color1 / Color2 are never
+    /// swapped - Marble and Speckle draw colour 2 as the background, which is the renderer's business). A setting the
+    /// kind does not use is 0.
+    ///
+    /// Unit conversions (the only values that differ from Revit's API), measured on Revit 2027's Realistic view of one
+    /// 9.84 ft wall per map (materials torture model, walls MR03-MR08 and MR20, 2026-10-26):
+    /// - Marble Size: Revit's value READS AS METRES (Size 1 = veins 3.33 ft apart, MR03); stored in feet (x 3.2808).
+    /// - Speckle Size: Revit's value x 5.7 is the speck lattice in feet (Size 0.04 = 0.23 ft, MR05); stored in feet.
+    /// - Noise Size, Wood Thickness, Wave lengths, Advanced Wood ring thickness: read as feet (MR04, MR08, MR07, MR20); as is.
+    /// - Wave radius: Revit's value as stored (not used to draw).
+    /// - Offsets: feet (Revit's distance properties converted from their own unit). Angles: degrees, as stored.
     /// </summary>
     [TableName(TableNames.ProceduralTexture)]
     public partial class ProceduralTexture : Entity
