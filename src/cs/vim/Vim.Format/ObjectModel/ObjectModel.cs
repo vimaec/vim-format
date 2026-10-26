@@ -14,6 +14,13 @@ namespace Vim.Format.ObjectModel
         // ReSharper disable MemberHidesStaticFromOuterClass
         public static class History
         {
+            // Schema 5.19.0 = 5.18.0 + the "Prepare for Quest" floors step (experimental exporter option; filled only when
+            // Prepare for Quest is on): which levels of the main model a VR walk offers as floors (5.11.0 on sam/quest-levels).
+            // Schema additions
+            //   Vim.QuestLevel__byte:IsNavigable
+            //   Vim.QuestLevel__index:Vim.Level:Level
+            public const string v5_19_0 = "5.19.0";
+
             // Schema 5.18.0 = the combined test build's additions (on that branch they were numbered 5.8.0 / 5.9.0 / 5.10.0),
             // each filled only by its experimental exporter option, otherwise empty or at its default.
             // Schema additions (view cameras: crop box, section box and visual style of every 3D view; the crop box flag is
@@ -474,7 +481,8 @@ namespace Vim.Format.ObjectModel
         // ReSharper enable MemberHidesStaticFromOuterClass
 
         // [MAINTAIN] Add more object model SerializableVersions below and update the current one.
-        public static SerializableVersion Current => v5_18_0;
+        public static SerializableVersion Current => v5_19_0;
+        public static SerializableVersion v5_19_0 => SerializableVersion.Parse(History.v5_19_0);
         public static SerializableVersion v5_18_0 => SerializableVersion.Parse(History.v5_18_0);
         public static SerializableVersion v5_17_0 => SerializableVersion.Parse(History.v5_17_0);
         public static SerializableVersion v5_16_0 => SerializableVersion.Parse(History.v5_16_0);
@@ -4769,6 +4777,24 @@ namespace Vim.Format.ObjectModel
 
         public object GetStorageKey()
             => _Element?.Index ?? EntityRelation.None;
+    }
+
+    /// <summary>
+    /// One row per level of the main (host) model of an export with the "Prepare for Quest" option: whether a VR walk offers
+    /// the level as a floor to jump to. It changes nothing else: the elements on a level that is not offered are exported,
+    /// shown and streamed as usual. Levels of linked models have no row (the main model's levels win).
+    /// </summary>
+    [TableName(TableNames.QuestLevel)]
+    public partial class QuestLevel : Entity, IStorageKey
+    {
+        /// <summary>True when the level is a Revit building story and was left ticked in the exporter's Quest floors step.</summary>
+        public bool IsNavigable;
+
+        /// <summary>The level.</summary>
+        public Relation<Level> _Level;
+
+        public object GetStorageKey()
+            => _Level?.Index ?? EntityRelation.None;
     }
 
     /// <summary>

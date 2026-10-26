@@ -106,6 +106,7 @@ namespace Vim.Format
         public const string HiddenElementInView = "Vim.HiddenElementInView";
         public const string LinkInView = "Vim.LinkInView";
         public const string QuestElement = "Vim.QuestElement";
+        public const string QuestLevel = "Vim.QuestLevel";
     }
 
     public static class VimConstants
