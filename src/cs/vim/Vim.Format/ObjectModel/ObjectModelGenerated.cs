@@ -1105,6 +1105,88 @@ namespace Vim.Format.ObjectModel {
     } // end of class
     
     // AUTO-GENERATED
+    public partial class ProceduralTexture
+    {
+        public Vim.Format.ObjectModel.Material Material => _Material?.Value;
+        public int MaterialIndex => _Material?.Index ?? EntityRelation.None;
+        public Vim.Format.ObjectModel.Asset Color1Texture => _Color1Texture?.Value;
+        public int Color1TextureIndex => _Color1Texture?.Index ?? EntityRelation.None;
+        public Vim.Format.ObjectModel.Asset Color2Texture => _Color2Texture?.Value;
+        public int Color2TextureIndex => _Color2Texture?.Index ?? EntityRelation.None;
+        public Vim.Format.ObjectModel.ProceduralTexture Color1Map => _Color1Map?.Value;
+        public int Color1MapIndex => _Color1Map?.Index ?? EntityRelation.None;
+        public Vim.Format.ObjectModel.ProceduralTexture Color2Map => _Color2Map?.Value;
+        public int Color2MapIndex => _Color2Map?.Index ?? EntityRelation.None;
+        public ProceduralTexture()
+        {
+            _Material = new Relation<Vim.Format.ObjectModel.Material>();
+            _Color1Texture = new Relation<Vim.Format.ObjectModel.Asset>();
+            _Color2Texture = new Relation<Vim.Format.ObjectModel.Asset>();
+            _Color1Map = new Relation<Vim.Format.ObjectModel.ProceduralTexture>();
+            _Color2Map = new Relation<Vim.Format.ObjectModel.ProceduralTexture>();
+        }
+        
+        public override bool FieldsAreEqual(object obj)
+        {
+            if ((obj is ProceduralTexture other))
+            {
+                var fieldsAreEqual =
+                    (Index == other.Index) &&
+                    (Slot == other.Slot) &&
+                    (Kind == other.Kind) &&
+                    (Color1_X == other.Color1_X) &&
+                    (Color1_Y == other.Color1_Y) &&
+                    (Color1_Z == other.Color1_Z) &&
+                    (Color2_X == other.Color2_X) &&
+                    (Color2_Y == other.Color2_Y) &&
+                    (Color2_Z == other.Color2_Z) &&
+                    (Size == other.Size) &&
+                    (Width == other.Width) &&
+                    (NoiseType == other.NoiseType) &&
+                    (Levels == other.Levels) &&
+                    (Phase == other.Phase) &&
+                    (ThresholdLow == other.ThresholdLow) &&
+                    (ThresholdHigh == other.ThresholdHigh) &&
+                    (WaveSets == other.WaveSets) &&
+                    (WaveLengthMin == other.WaveLengthMin) &&
+                    (WaveLengthMax == other.WaveLengthMax) &&
+                    (Amplitude == other.Amplitude) &&
+                    (Distribution == other.Distribution) &&
+                    (Seed == other.Seed) &&
+                    (RadialNoise == other.RadialNoise) &&
+                    (AxialNoise == other.AxialNoise) &&
+                    (LatewoodRatio == other.LatewoodRatio) &&
+                    (EarlywoodSharpness == other.EarlywoodSharpness) &&
+                    (LatewoodSharpness == other.LatewoodSharpness) &&
+                    (LateColorPower == other.LateColorPower) &&
+                    (UseManualLateColor == other.UseManualLateColor) &&
+                    (Offset_X == other.Offset_X) &&
+                    (Offset_Y == other.Offset_Y) &&
+                    (Offset_Z == other.Offset_Z) &&
+                    (Angle_X == other.Angle_X) &&
+                    (Angle_Y == other.Angle_Y) &&
+                    (Angle_Z == other.Angle_Z) &&
+                    (Tiling_X == other.Tiling_X) &&
+                    (Tiling_Y == other.Tiling_Y) &&
+                    (Tiling_Z == other.Tiling_Z) &&
+                    (_Material?.Index == other._Material?.Index) &&
+                    (_Color1Texture?.Index == other._Color1Texture?.Index) &&
+                    (_Color2Texture?.Index == other._Color2Texture?.Index) &&
+                    (_Color1Map?.Index == other._Color1Map?.Index) &&
+                    (_Color2Map?.Index == other._Color2Map?.Index);
+                if (!fieldsAreEqual)
+                {
+                    return false;
+                }
+                
+                return true;
+            }
+            return false;
+        }
+        
+    } // end of class
+    
+    // AUTO-GENERATED
     public partial class MaterialInElement
     {
         public Vim.Format.ObjectModel.Material Material => _Material?.Value;
@@ -3148,6 +3230,148 @@ namespace Vim.Format.ObjectModel {
         }
         
         
+        // ProceduralTexture
+        
+        public EntityTable ProceduralTextureEntityTable { get; }
+        
+        public IArray<String> ProceduralTextureSlot { get; }
+        public String GetProceduralTextureSlot(int index, String defaultValue = "") => ProceduralTextureSlot?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<String> ProceduralTextureKind { get; }
+        public String GetProceduralTextureKind(int index, String defaultValue = "") => ProceduralTextureKind?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Double> ProceduralTextureColor1_X { get; }
+        public Double GetProceduralTextureColor1_X(int index, Double defaultValue = default) => ProceduralTextureColor1_X?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Double> ProceduralTextureColor1_Y { get; }
+        public Double GetProceduralTextureColor1_Y(int index, Double defaultValue = default) => ProceduralTextureColor1_Y?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Double> ProceduralTextureColor1_Z { get; }
+        public Double GetProceduralTextureColor1_Z(int index, Double defaultValue = default) => ProceduralTextureColor1_Z?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Double> ProceduralTextureColor2_X { get; }
+        public Double GetProceduralTextureColor2_X(int index, Double defaultValue = default) => ProceduralTextureColor2_X?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Double> ProceduralTextureColor2_Y { get; }
+        public Double GetProceduralTextureColor2_Y(int index, Double defaultValue = default) => ProceduralTextureColor2_Y?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Double> ProceduralTextureColor2_Z { get; }
+        public Double GetProceduralTextureColor2_Z(int index, Double defaultValue = default) => ProceduralTextureColor2_Z?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Double> ProceduralTextureSize { get; }
+        public Double GetProceduralTextureSize(int index, Double defaultValue = default) => ProceduralTextureSize?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Double> ProceduralTextureWidth { get; }
+        public Double GetProceduralTextureWidth(int index, Double defaultValue = default) => ProceduralTextureWidth?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Int32> ProceduralTextureNoiseType { get; }
+        public Int32 GetProceduralTextureNoiseType(int index, Int32 defaultValue = default) => ProceduralTextureNoiseType?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Double> ProceduralTextureLevels { get; }
+        public Double GetProceduralTextureLevels(int index, Double defaultValue = default) => ProceduralTextureLevels?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Double> ProceduralTexturePhase { get; }
+        public Double GetProceduralTexturePhase(int index, Double defaultValue = default) => ProceduralTexturePhase?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Double> ProceduralTextureThresholdLow { get; }
+        public Double GetProceduralTextureThresholdLow(int index, Double defaultValue = default) => ProceduralTextureThresholdLow?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Double> ProceduralTextureThresholdHigh { get; }
+        public Double GetProceduralTextureThresholdHigh(int index, Double defaultValue = default) => ProceduralTextureThresholdHigh?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Int32> ProceduralTextureWaveSets { get; }
+        public Int32 GetProceduralTextureWaveSets(int index, Int32 defaultValue = default) => ProceduralTextureWaveSets?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Double> ProceduralTextureWaveLengthMin { get; }
+        public Double GetProceduralTextureWaveLengthMin(int index, Double defaultValue = default) => ProceduralTextureWaveLengthMin?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Double> ProceduralTextureWaveLengthMax { get; }
+        public Double GetProceduralTextureWaveLengthMax(int index, Double defaultValue = default) => ProceduralTextureWaveLengthMax?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Double> ProceduralTextureAmplitude { get; }
+        public Double GetProceduralTextureAmplitude(int index, Double defaultValue = default) => ProceduralTextureAmplitude?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Int32> ProceduralTextureDistribution { get; }
+        public Int32 GetProceduralTextureDistribution(int index, Int32 defaultValue = default) => ProceduralTextureDistribution?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Int32> ProceduralTextureSeed { get; }
+        public Int32 GetProceduralTextureSeed(int index, Int32 defaultValue = default) => ProceduralTextureSeed?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Double> ProceduralTextureRadialNoise { get; }
+        public Double GetProceduralTextureRadialNoise(int index, Double defaultValue = default) => ProceduralTextureRadialNoise?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Double> ProceduralTextureAxialNoise { get; }
+        public Double GetProceduralTextureAxialNoise(int index, Double defaultValue = default) => ProceduralTextureAxialNoise?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Double> ProceduralTextureLatewoodRatio { get; }
+        public Double GetProceduralTextureLatewoodRatio(int index, Double defaultValue = default) => ProceduralTextureLatewoodRatio?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Double> ProceduralTextureEarlywoodSharpness { get; }
+        public Double GetProceduralTextureEarlywoodSharpness(int index, Double defaultValue = default) => ProceduralTextureEarlywoodSharpness?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Double> ProceduralTextureLatewoodSharpness { get; }
+        public Double GetProceduralTextureLatewoodSharpness(int index, Double defaultValue = default) => ProceduralTextureLatewoodSharpness?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Double> ProceduralTextureLateColorPower { get; }
+        public Double GetProceduralTextureLateColorPower(int index, Double defaultValue = default) => ProceduralTextureLateColorPower?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Int32> ProceduralTextureUseManualLateColor { get; }
+        public Int32 GetProceduralTextureUseManualLateColor(int index, Int32 defaultValue = default) => ProceduralTextureUseManualLateColor?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Double> ProceduralTextureOffset_X { get; }
+        public Double GetProceduralTextureOffset_X(int index, Double defaultValue = default) => ProceduralTextureOffset_X?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Double> ProceduralTextureOffset_Y { get; }
+        public Double GetProceduralTextureOffset_Y(int index, Double defaultValue = default) => ProceduralTextureOffset_Y?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Double> ProceduralTextureOffset_Z { get; }
+        public Double GetProceduralTextureOffset_Z(int index, Double defaultValue = default) => ProceduralTextureOffset_Z?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Double> ProceduralTextureAngle_X { get; }
+        public Double GetProceduralTextureAngle_X(int index, Double defaultValue = default) => ProceduralTextureAngle_X?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Double> ProceduralTextureAngle_Y { get; }
+        public Double GetProceduralTextureAngle_Y(int index, Double defaultValue = default) => ProceduralTextureAngle_Y?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Double> ProceduralTextureAngle_Z { get; }
+        public Double GetProceduralTextureAngle_Z(int index, Double defaultValue = default) => ProceduralTextureAngle_Z?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Double> ProceduralTextureTiling_X { get; }
+        public Double GetProceduralTextureTiling_X(int index, Double defaultValue = default) => ProceduralTextureTiling_X?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Double> ProceduralTextureTiling_Y { get; }
+        public Double GetProceduralTextureTiling_Y(int index, Double defaultValue = default) => ProceduralTextureTiling_Y?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Double> ProceduralTextureTiling_Z { get; }
+        public Double GetProceduralTextureTiling_Z(int index, Double defaultValue = default) => ProceduralTextureTiling_Z?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<int> ProceduralTextureMaterialIndex { get; }
+        public int GetProceduralTextureMaterialIndex(int index) => ProceduralTextureMaterialIndex?.ElementAtOrDefault(index, EntityRelation.None) ?? EntityRelation.None;
+        public IArray<int> ProceduralTextureColor1TextureIndex { get; }
+        public int GetProceduralTextureColor1TextureIndex(int index) => ProceduralTextureColor1TextureIndex?.ElementAtOrDefault(index, EntityRelation.None) ?? EntityRelation.None;
+        public IArray<int> ProceduralTextureColor2TextureIndex { get; }
+        public int GetProceduralTextureColor2TextureIndex(int index) => ProceduralTextureColor2TextureIndex?.ElementAtOrDefault(index, EntityRelation.None) ?? EntityRelation.None;
+        public IArray<int> ProceduralTextureColor1MapIndex { get; }
+        public int GetProceduralTextureColor1MapIndex(int index) => ProceduralTextureColor1MapIndex?.ElementAtOrDefault(index, EntityRelation.None) ?? EntityRelation.None;
+        public IArray<int> ProceduralTextureColor2MapIndex { get; }
+        public int GetProceduralTextureColor2MapIndex(int index) => ProceduralTextureColor2MapIndex?.ElementAtOrDefault(index, EntityRelation.None) ?? EntityRelation.None;
+        public int NumProceduralTexture => ProceduralTextureEntityTable?.NumRows ?? 0;
+        public IArray<ProceduralTexture> ProceduralTextureList { get; }
+        public ProceduralTexture GetProceduralTexture(int n)
+        {
+            if (n < 0) return null;
+            var r = new ProceduralTexture();
+            r.Document = Document;
+            r.Index = n;
+            r.Slot = ProceduralTextureSlot.ElementAtOrDefault(n);
+            r.Kind = ProceduralTextureKind.ElementAtOrDefault(n);
+            r.Color1_X = ProceduralTextureColor1_X.ElementAtOrDefault(n);
+            r.Color1_Y = ProceduralTextureColor1_Y.ElementAtOrDefault(n);
+            r.Color1_Z = ProceduralTextureColor1_Z.ElementAtOrDefault(n);
+            r.Color2_X = ProceduralTextureColor2_X.ElementAtOrDefault(n);
+            r.Color2_Y = ProceduralTextureColor2_Y.ElementAtOrDefault(n);
+            r.Color2_Z = ProceduralTextureColor2_Z.ElementAtOrDefault(n);
+            r.Size = ProceduralTextureSize.ElementAtOrDefault(n);
+            r.Width = ProceduralTextureWidth.ElementAtOrDefault(n);
+            r.NoiseType = ProceduralTextureNoiseType.ElementAtOrDefault(n);
+            r.Levels = ProceduralTextureLevels.ElementAtOrDefault(n);
+            r.Phase = ProceduralTexturePhase.ElementAtOrDefault(n);
+            r.ThresholdLow = ProceduralTextureThresholdLow.ElementAtOrDefault(n);
+            r.ThresholdHigh = ProceduralTextureThresholdHigh.ElementAtOrDefault(n);
+            r.WaveSets = ProceduralTextureWaveSets.ElementAtOrDefault(n);
+            r.WaveLengthMin = ProceduralTextureWaveLengthMin.ElementAtOrDefault(n);
+            r.WaveLengthMax = ProceduralTextureWaveLengthMax.ElementAtOrDefault(n);
+            r.Amplitude = ProceduralTextureAmplitude.ElementAtOrDefault(n);
+            r.Distribution = ProceduralTextureDistribution.ElementAtOrDefault(n);
+            r.Seed = ProceduralTextureSeed.ElementAtOrDefault(n);
+            r.RadialNoise = ProceduralTextureRadialNoise.ElementAtOrDefault(n);
+            r.AxialNoise = ProceduralTextureAxialNoise.ElementAtOrDefault(n);
+            r.LatewoodRatio = ProceduralTextureLatewoodRatio.ElementAtOrDefault(n);
+            r.EarlywoodSharpness = ProceduralTextureEarlywoodSharpness.ElementAtOrDefault(n);
+            r.LatewoodSharpness = ProceduralTextureLatewoodSharpness.ElementAtOrDefault(n);
+            r.LateColorPower = ProceduralTextureLateColorPower.ElementAtOrDefault(n);
+            r.UseManualLateColor = ProceduralTextureUseManualLateColor.ElementAtOrDefault(n);
+            r.Offset_X = ProceduralTextureOffset_X.ElementAtOrDefault(n);
+            r.Offset_Y = ProceduralTextureOffset_Y.ElementAtOrDefault(n);
+            r.Offset_Z = ProceduralTextureOffset_Z.ElementAtOrDefault(n);
+            r.Angle_X = ProceduralTextureAngle_X.ElementAtOrDefault(n);
+            r.Angle_Y = ProceduralTextureAngle_Y.ElementAtOrDefault(n);
+            r.Angle_Z = ProceduralTextureAngle_Z.ElementAtOrDefault(n);
+            r.Tiling_X = ProceduralTextureTiling_X.ElementAtOrDefault(n);
+            r.Tiling_Y = ProceduralTextureTiling_Y.ElementAtOrDefault(n);
+            r.Tiling_Z = ProceduralTextureTiling_Z.ElementAtOrDefault(n);
+            r._Material = new Relation<Vim.Format.ObjectModel.Material>(GetProceduralTextureMaterialIndex(n), GetMaterial);
+            r._Color1Texture = new Relation<Vim.Format.ObjectModel.Asset>(GetProceduralTextureColor1TextureIndex(n), GetAsset);
+            r._Color2Texture = new Relation<Vim.Format.ObjectModel.Asset>(GetProceduralTextureColor2TextureIndex(n), GetAsset);
+            r._Color1Map = new Relation<Vim.Format.ObjectModel.ProceduralTexture>(GetProceduralTextureColor1MapIndex(n), GetProceduralTexture);
+            r._Color2Map = new Relation<Vim.Format.ObjectModel.ProceduralTexture>(GetProceduralTextureColor2MapIndex(n), GetProceduralTexture);
+            return r;
+        }
+        
+        
         // MaterialInElement
         
         public EntityTable MaterialInElementEntityTable { get; }
@@ -3923,6 +4147,7 @@ namespace Vim.Format.ObjectModel {
             {"Vim.LevelInView", LevelInViewList.ToEnumerable()},
             {"Vim.Camera", CameraList.ToEnumerable()},
             {"Vim.Material", MaterialList.ToEnumerable()},
+            {"Vim.ProceduralTexture", ProceduralTextureList.ToEnumerable()},
             {"Vim.MaterialInElement", MaterialInElementList.ToEnumerable()},
             {"Vim.CompoundStructureLayer", CompoundStructureLayerList.ToEnumerable()},
             {"Vim.CompoundStructure", CompoundStructureList.ToEnumerable()},
@@ -3981,6 +4206,7 @@ namespace Vim.Format.ObjectModel {
             {"Vim.LevelInView", typeof(LevelInView)},
             {"Vim.Camera", typeof(Camera)},
             {"Vim.Material", typeof(Material)},
+            {"Vim.ProceduralTexture", typeof(ProceduralTexture)},
             {"Vim.MaterialInElement", typeof(MaterialInElement)},
             {"Vim.CompoundStructureLayer", typeof(CompoundStructureLayer)},
             {"Vim.CompoundStructure", typeof(CompoundStructure)},
@@ -4041,6 +4267,7 @@ namespace Vim.Format.ObjectModel {
             LevelInViewEntityTable = Document.GetTable("Vim.LevelInView");
             CameraEntityTable = Document.GetTable("Vim.Camera");
             MaterialEntityTable = Document.GetTable("Vim.Material");
+            ProceduralTextureEntityTable = Document.GetTable("Vim.ProceduralTexture");
             MaterialInElementEntityTable = Document.GetTable("Vim.MaterialInElement");
             CompoundStructureLayerEntityTable = Document.GetTable("Vim.CompoundStructureLayer");
             CompoundStructureEntityTable = Document.GetTable("Vim.CompoundStructure");
@@ -4246,6 +4473,43 @@ namespace Vim.Format.ObjectModel {
             MaterialAppearanceColor_Z = MaterialEntityTable?.GetDataColumnValues<Double>("double:AppearanceColor.Z") ?? Array.Empty<Double>().ToIArray();
             MaterialMetalness = MaterialEntityTable?.GetDataColumnValues<Double>("double:Metalness") ?? Array.Empty<Double>().ToIArray();
             MaterialReflectivity = MaterialEntityTable?.GetDataColumnValues<Double>("double:Reflectivity") ?? Array.Empty<Double>().ToIArray();
+            ProceduralTextureSlot = ProceduralTextureEntityTable?.GetStringColumnValues("string:Slot") ?? Array.Empty<String>().ToIArray();
+            ProceduralTextureKind = ProceduralTextureEntityTable?.GetStringColumnValues("string:Kind") ?? Array.Empty<String>().ToIArray();
+            ProceduralTextureColor1_X = ProceduralTextureEntityTable?.GetDataColumnValues<Double>("double:Color1.X") ?? Array.Empty<Double>().ToIArray();
+            ProceduralTextureColor1_Y = ProceduralTextureEntityTable?.GetDataColumnValues<Double>("double:Color1.Y") ?? Array.Empty<Double>().ToIArray();
+            ProceduralTextureColor1_Z = ProceduralTextureEntityTable?.GetDataColumnValues<Double>("double:Color1.Z") ?? Array.Empty<Double>().ToIArray();
+            ProceduralTextureColor2_X = ProceduralTextureEntityTable?.GetDataColumnValues<Double>("double:Color2.X") ?? Array.Empty<Double>().ToIArray();
+            ProceduralTextureColor2_Y = ProceduralTextureEntityTable?.GetDataColumnValues<Double>("double:Color2.Y") ?? Array.Empty<Double>().ToIArray();
+            ProceduralTextureColor2_Z = ProceduralTextureEntityTable?.GetDataColumnValues<Double>("double:Color2.Z") ?? Array.Empty<Double>().ToIArray();
+            ProceduralTextureSize = ProceduralTextureEntityTable?.GetDataColumnValues<Double>("double:Size") ?? Array.Empty<Double>().ToIArray();
+            ProceduralTextureWidth = ProceduralTextureEntityTable?.GetDataColumnValues<Double>("double:Width") ?? Array.Empty<Double>().ToIArray();
+            ProceduralTextureNoiseType = ProceduralTextureEntityTable?.GetDataColumnValues<Int32>("int:NoiseType") ?? Array.Empty<Int32>().ToIArray();
+            ProceduralTextureLevels = ProceduralTextureEntityTable?.GetDataColumnValues<Double>("double:Levels") ?? Array.Empty<Double>().ToIArray();
+            ProceduralTexturePhase = ProceduralTextureEntityTable?.GetDataColumnValues<Double>("double:Phase") ?? Array.Empty<Double>().ToIArray();
+            ProceduralTextureThresholdLow = ProceduralTextureEntityTable?.GetDataColumnValues<Double>("double:ThresholdLow") ?? Array.Empty<Double>().ToIArray();
+            ProceduralTextureThresholdHigh = ProceduralTextureEntityTable?.GetDataColumnValues<Double>("double:ThresholdHigh") ?? Array.Empty<Double>().ToIArray();
+            ProceduralTextureWaveSets = ProceduralTextureEntityTable?.GetDataColumnValues<Int32>("int:WaveSets") ?? Array.Empty<Int32>().ToIArray();
+            ProceduralTextureWaveLengthMin = ProceduralTextureEntityTable?.GetDataColumnValues<Double>("double:WaveLengthMin") ?? Array.Empty<Double>().ToIArray();
+            ProceduralTextureWaveLengthMax = ProceduralTextureEntityTable?.GetDataColumnValues<Double>("double:WaveLengthMax") ?? Array.Empty<Double>().ToIArray();
+            ProceduralTextureAmplitude = ProceduralTextureEntityTable?.GetDataColumnValues<Double>("double:Amplitude") ?? Array.Empty<Double>().ToIArray();
+            ProceduralTextureDistribution = ProceduralTextureEntityTable?.GetDataColumnValues<Int32>("int:Distribution") ?? Array.Empty<Int32>().ToIArray();
+            ProceduralTextureSeed = ProceduralTextureEntityTable?.GetDataColumnValues<Int32>("int:Seed") ?? Array.Empty<Int32>().ToIArray();
+            ProceduralTextureRadialNoise = ProceduralTextureEntityTable?.GetDataColumnValues<Double>("double:RadialNoise") ?? Array.Empty<Double>().ToIArray();
+            ProceduralTextureAxialNoise = ProceduralTextureEntityTable?.GetDataColumnValues<Double>("double:AxialNoise") ?? Array.Empty<Double>().ToIArray();
+            ProceduralTextureLatewoodRatio = ProceduralTextureEntityTable?.GetDataColumnValues<Double>("double:LatewoodRatio") ?? Array.Empty<Double>().ToIArray();
+            ProceduralTextureEarlywoodSharpness = ProceduralTextureEntityTable?.GetDataColumnValues<Double>("double:EarlywoodSharpness") ?? Array.Empty<Double>().ToIArray();
+            ProceduralTextureLatewoodSharpness = ProceduralTextureEntityTable?.GetDataColumnValues<Double>("double:LatewoodSharpness") ?? Array.Empty<Double>().ToIArray();
+            ProceduralTextureLateColorPower = ProceduralTextureEntityTable?.GetDataColumnValues<Double>("double:LateColorPower") ?? Array.Empty<Double>().ToIArray();
+            ProceduralTextureUseManualLateColor = ProceduralTextureEntityTable?.GetDataColumnValues<Int32>("int:UseManualLateColor") ?? Array.Empty<Int32>().ToIArray();
+            ProceduralTextureOffset_X = ProceduralTextureEntityTable?.GetDataColumnValues<Double>("double:Offset.X") ?? Array.Empty<Double>().ToIArray();
+            ProceduralTextureOffset_Y = ProceduralTextureEntityTable?.GetDataColumnValues<Double>("double:Offset.Y") ?? Array.Empty<Double>().ToIArray();
+            ProceduralTextureOffset_Z = ProceduralTextureEntityTable?.GetDataColumnValues<Double>("double:Offset.Z") ?? Array.Empty<Double>().ToIArray();
+            ProceduralTextureAngle_X = ProceduralTextureEntityTable?.GetDataColumnValues<Double>("double:Angle.X") ?? Array.Empty<Double>().ToIArray();
+            ProceduralTextureAngle_Y = ProceduralTextureEntityTable?.GetDataColumnValues<Double>("double:Angle.Y") ?? Array.Empty<Double>().ToIArray();
+            ProceduralTextureAngle_Z = ProceduralTextureEntityTable?.GetDataColumnValues<Double>("double:Angle.Z") ?? Array.Empty<Double>().ToIArray();
+            ProceduralTextureTiling_X = ProceduralTextureEntityTable?.GetDataColumnValues<Double>("double:Tiling.X") ?? Array.Empty<Double>().ToIArray();
+            ProceduralTextureTiling_Y = ProceduralTextureEntityTable?.GetDataColumnValues<Double>("double:Tiling.Y") ?? Array.Empty<Double>().ToIArray();
+            ProceduralTextureTiling_Z = ProceduralTextureEntityTable?.GetDataColumnValues<Double>("double:Tiling.Z") ?? Array.Empty<Double>().ToIArray();
             MaterialInElementArea = MaterialInElementEntityTable?.GetDataColumnValues<Double>("double:Area") ?? Array.Empty<Double>().ToIArray();
             MaterialInElementVolume = MaterialInElementEntityTable?.GetDataColumnValues<Double>("double:Volume") ?? Array.Empty<Double>().ToIArray();
             MaterialInElementIsPaint = MaterialInElementEntityTable?.GetDataColumnValues<Boolean>("byte:IsPaint") ?? Array.Empty<Boolean>().ToIArray();
@@ -4375,6 +4639,11 @@ namespace Vim.Format.ObjectModel {
             MaterialColorTextureFileIndex = MaterialEntityTable?.GetIndexColumnValues("index:Vim.Asset:ColorTextureFile") ?? Array.Empty<int>().ToIArray();
             MaterialNormalTextureFileIndex = MaterialEntityTable?.GetIndexColumnValues("index:Vim.Asset:NormalTextureFile") ?? Array.Empty<int>().ToIArray();
             MaterialElementIndex = MaterialEntityTable?.GetIndexColumnValues("index:Vim.Element:Element") ?? Array.Empty<int>().ToIArray();
+            ProceduralTextureMaterialIndex = ProceduralTextureEntityTable?.GetIndexColumnValues("index:Vim.Material:Material") ?? Array.Empty<int>().ToIArray();
+            ProceduralTextureColor1TextureIndex = ProceduralTextureEntityTable?.GetIndexColumnValues("index:Vim.Asset:Color1Texture") ?? Array.Empty<int>().ToIArray();
+            ProceduralTextureColor2TextureIndex = ProceduralTextureEntityTable?.GetIndexColumnValues("index:Vim.Asset:Color2Texture") ?? Array.Empty<int>().ToIArray();
+            ProceduralTextureColor1MapIndex = ProceduralTextureEntityTable?.GetIndexColumnValues("index:Vim.ProceduralTexture:Color1Map") ?? Array.Empty<int>().ToIArray();
+            ProceduralTextureColor2MapIndex = ProceduralTextureEntityTable?.GetIndexColumnValues("index:Vim.ProceduralTexture:Color2Map") ?? Array.Empty<int>().ToIArray();
             MaterialInElementMaterialIndex = MaterialInElementEntityTable?.GetIndexColumnValues("index:Vim.Material:Material") ?? Array.Empty<int>().ToIArray();
             MaterialInElementElementIndex = MaterialInElementEntityTable?.GetIndexColumnValues("index:Vim.Element:Element") ?? Array.Empty<int>().ToIArray();
             CompoundStructureLayerMaterialIndex = CompoundStructureLayerEntityTable?.GetIndexColumnValues("index:Vim.Material:Material") ?? Array.Empty<int>().ToIArray();
@@ -4443,6 +4712,7 @@ namespace Vim.Format.ObjectModel {
             LevelInViewList = NumLevelInView.Select(i => GetLevelInView(i));
             CameraList = NumCamera.Select(i => GetCamera(i));
             MaterialList = NumMaterial.Select(i => GetMaterial(i));
+            ProceduralTextureList = NumProceduralTexture.Select(i => GetProceduralTexture(i));
             MaterialInElementList = NumMaterialInElement.Select(i => GetMaterialInElement(i));
             CompoundStructureLayerList = NumCompoundStructureLayer.Select(i => GetCompoundStructureLayer(i));
             CompoundStructureList = NumCompoundStructure.Select(i => GetCompoundStructure(i));
@@ -4524,6 +4794,7 @@ namespace Vim.Format.ObjectModel {
             Tables[TableNames.LevelInView] = LevelInViewTable = new LevelInViewTable(GetSerializableTableOrEmpty(TableNames.LevelInView), stringTable, this);
             Tables[TableNames.Camera] = CameraTable = new CameraTable(GetSerializableTableOrEmpty(TableNames.Camera), stringTable, this);
             Tables[TableNames.Material] = MaterialTable = new MaterialTable(GetSerializableTableOrEmpty(TableNames.Material), stringTable, this);
+            Tables[TableNames.ProceduralTexture] = ProceduralTextureTable = new ProceduralTextureTable(GetSerializableTableOrEmpty(TableNames.ProceduralTexture), stringTable, this);
             Tables[TableNames.MaterialInElement] = MaterialInElementTable = new MaterialInElementTable(GetSerializableTableOrEmpty(TableNames.MaterialInElement), stringTable, this);
             Tables[TableNames.CompoundStructureLayer] = CompoundStructureLayerTable = new CompoundStructureLayerTable(GetSerializableTableOrEmpty(TableNames.CompoundStructureLayer), stringTable, this);
             Tables[TableNames.CompoundStructure] = CompoundStructureTable = new CompoundStructureTable(GetSerializableTableOrEmpty(TableNames.CompoundStructure), stringTable, this);
@@ -4611,6 +4882,8 @@ namespace Vim.Format.ObjectModel {
         public Camera GetCamera(int index) => CameraTable?.Get(index);
         public MaterialTable MaterialTable { get; } // can be null
         public Material GetMaterial(int index) => MaterialTable?.Get(index);
+        public ProceduralTextureTable ProceduralTextureTable { get; } // can be null
+        public ProceduralTexture GetProceduralTexture(int index) => ProceduralTextureTable?.Get(index);
         public MaterialInElementTable MaterialInElementTable { get; } // can be null
         public MaterialInElement GetMaterialInElement(int index) => MaterialInElementTable?.Get(index);
         public CompoundStructureLayerTable CompoundStructureLayerTable { get; } // can be null
@@ -6883,6 +7156,213 @@ namespace Vim.Format.ObjectModel {
                 yield return Get(i);
         }
     } // class MaterialTable 
+    
+    public partial class ProceduralTextureTable : EntityTable_v2, IEnumerable<ProceduralTexture>
+    {
+        
+        public const string TableName = TableNames.ProceduralTexture;
+        
+        public EntityTableSet ParentTableSet { get; } // can be null
+        
+        public ProceduralTextureTable(SerializableEntityTable rawTable, string[] stringTable, EntityTableSet parentTableSet = null) : base(rawTable, stringTable)
+        {
+            ParentTableSet = parentTableSet;
+            Column_Slot = GetStringColumnValues("string:Slot") ?? Array.Empty<String>();
+            Column_Kind = GetStringColumnValues("string:Kind") ?? Array.Empty<String>();
+            Column_Color1_X = GetDataColumnValues<Double>("double:Color1.X") ?? Array.Empty<Double>();
+            Column_Color1_Y = GetDataColumnValues<Double>("double:Color1.Y") ?? Array.Empty<Double>();
+            Column_Color1_Z = GetDataColumnValues<Double>("double:Color1.Z") ?? Array.Empty<Double>();
+            Column_Color2_X = GetDataColumnValues<Double>("double:Color2.X") ?? Array.Empty<Double>();
+            Column_Color2_Y = GetDataColumnValues<Double>("double:Color2.Y") ?? Array.Empty<Double>();
+            Column_Color2_Z = GetDataColumnValues<Double>("double:Color2.Z") ?? Array.Empty<Double>();
+            Column_Size = GetDataColumnValues<Double>("double:Size") ?? Array.Empty<Double>();
+            Column_Width = GetDataColumnValues<Double>("double:Width") ?? Array.Empty<Double>();
+            Column_NoiseType = GetDataColumnValues<Int32>("int:NoiseType") ?? Array.Empty<Int32>();
+            Column_Levels = GetDataColumnValues<Double>("double:Levels") ?? Array.Empty<Double>();
+            Column_Phase = GetDataColumnValues<Double>("double:Phase") ?? Array.Empty<Double>();
+            Column_ThresholdLow = GetDataColumnValues<Double>("double:ThresholdLow") ?? Array.Empty<Double>();
+            Column_ThresholdHigh = GetDataColumnValues<Double>("double:ThresholdHigh") ?? Array.Empty<Double>();
+            Column_WaveSets = GetDataColumnValues<Int32>("int:WaveSets") ?? Array.Empty<Int32>();
+            Column_WaveLengthMin = GetDataColumnValues<Double>("double:WaveLengthMin") ?? Array.Empty<Double>();
+            Column_WaveLengthMax = GetDataColumnValues<Double>("double:WaveLengthMax") ?? Array.Empty<Double>();
+            Column_Amplitude = GetDataColumnValues<Double>("double:Amplitude") ?? Array.Empty<Double>();
+            Column_Distribution = GetDataColumnValues<Int32>("int:Distribution") ?? Array.Empty<Int32>();
+            Column_Seed = GetDataColumnValues<Int32>("int:Seed") ?? Array.Empty<Int32>();
+            Column_RadialNoise = GetDataColumnValues<Double>("double:RadialNoise") ?? Array.Empty<Double>();
+            Column_AxialNoise = GetDataColumnValues<Double>("double:AxialNoise") ?? Array.Empty<Double>();
+            Column_LatewoodRatio = GetDataColumnValues<Double>("double:LatewoodRatio") ?? Array.Empty<Double>();
+            Column_EarlywoodSharpness = GetDataColumnValues<Double>("double:EarlywoodSharpness") ?? Array.Empty<Double>();
+            Column_LatewoodSharpness = GetDataColumnValues<Double>("double:LatewoodSharpness") ?? Array.Empty<Double>();
+            Column_LateColorPower = GetDataColumnValues<Double>("double:LateColorPower") ?? Array.Empty<Double>();
+            Column_UseManualLateColor = GetDataColumnValues<Int32>("int:UseManualLateColor") ?? Array.Empty<Int32>();
+            Column_Offset_X = GetDataColumnValues<Double>("double:Offset.X") ?? Array.Empty<Double>();
+            Column_Offset_Y = GetDataColumnValues<Double>("double:Offset.Y") ?? Array.Empty<Double>();
+            Column_Offset_Z = GetDataColumnValues<Double>("double:Offset.Z") ?? Array.Empty<Double>();
+            Column_Angle_X = GetDataColumnValues<Double>("double:Angle.X") ?? Array.Empty<Double>();
+            Column_Angle_Y = GetDataColumnValues<Double>("double:Angle.Y") ?? Array.Empty<Double>();
+            Column_Angle_Z = GetDataColumnValues<Double>("double:Angle.Z") ?? Array.Empty<Double>();
+            Column_Tiling_X = GetDataColumnValues<Double>("double:Tiling.X") ?? Array.Empty<Double>();
+            Column_Tiling_Y = GetDataColumnValues<Double>("double:Tiling.Y") ?? Array.Empty<Double>();
+            Column_Tiling_Z = GetDataColumnValues<Double>("double:Tiling.Z") ?? Array.Empty<Double>();
+            Column_MaterialIndex = GetIndexColumnValues("index:Vim.Material:Material") ?? Array.Empty<int>();
+            Column_Color1TextureIndex = GetIndexColumnValues("index:Vim.Asset:Color1Texture") ?? Array.Empty<int>();
+            Column_Color2TextureIndex = GetIndexColumnValues("index:Vim.Asset:Color2Texture") ?? Array.Empty<int>();
+            Column_Color1MapIndex = GetIndexColumnValues("index:Vim.ProceduralTexture:Color1Map") ?? Array.Empty<int>();
+            Column_Color2MapIndex = GetIndexColumnValues("index:Vim.ProceduralTexture:Color2Map") ?? Array.Empty<int>();
+        }
+        
+        public String[] Column_Slot { get; }
+        public String GetSlot(int index, String @default = "") => Column_Slot.ElementAtOrDefault(index, @default);
+        public String[] Column_Kind { get; }
+        public String GetKind(int index, String @default = "") => Column_Kind.ElementAtOrDefault(index, @default);
+        public Double[] Column_Color1_X { get; }
+        public Double GetColor1_X(int index, Double @default = default) => Column_Color1_X.ElementAtOrDefault(index, @default);
+        public Double[] Column_Color1_Y { get; }
+        public Double GetColor1_Y(int index, Double @default = default) => Column_Color1_Y.ElementAtOrDefault(index, @default);
+        public Double[] Column_Color1_Z { get; }
+        public Double GetColor1_Z(int index, Double @default = default) => Column_Color1_Z.ElementAtOrDefault(index, @default);
+        public Double[] Column_Color2_X { get; }
+        public Double GetColor2_X(int index, Double @default = default) => Column_Color2_X.ElementAtOrDefault(index, @default);
+        public Double[] Column_Color2_Y { get; }
+        public Double GetColor2_Y(int index, Double @default = default) => Column_Color2_Y.ElementAtOrDefault(index, @default);
+        public Double[] Column_Color2_Z { get; }
+        public Double GetColor2_Z(int index, Double @default = default) => Column_Color2_Z.ElementAtOrDefault(index, @default);
+        public Double[] Column_Size { get; }
+        public Double GetSize(int index, Double @default = default) => Column_Size.ElementAtOrDefault(index, @default);
+        public Double[] Column_Width { get; }
+        public Double GetWidth(int index, Double @default = default) => Column_Width.ElementAtOrDefault(index, @default);
+        public Int32[] Column_NoiseType { get; }
+        public Int32 GetNoiseType(int index, Int32 @default = default) => Column_NoiseType.ElementAtOrDefault(index, @default);
+        public Double[] Column_Levels { get; }
+        public Double GetLevels(int index, Double @default = default) => Column_Levels.ElementAtOrDefault(index, @default);
+        public Double[] Column_Phase { get; }
+        public Double GetPhase(int index, Double @default = default) => Column_Phase.ElementAtOrDefault(index, @default);
+        public Double[] Column_ThresholdLow { get; }
+        public Double GetThresholdLow(int index, Double @default = default) => Column_ThresholdLow.ElementAtOrDefault(index, @default);
+        public Double[] Column_ThresholdHigh { get; }
+        public Double GetThresholdHigh(int index, Double @default = default) => Column_ThresholdHigh.ElementAtOrDefault(index, @default);
+        public Int32[] Column_WaveSets { get; }
+        public Int32 GetWaveSets(int index, Int32 @default = default) => Column_WaveSets.ElementAtOrDefault(index, @default);
+        public Double[] Column_WaveLengthMin { get; }
+        public Double GetWaveLengthMin(int index, Double @default = default) => Column_WaveLengthMin.ElementAtOrDefault(index, @default);
+        public Double[] Column_WaveLengthMax { get; }
+        public Double GetWaveLengthMax(int index, Double @default = default) => Column_WaveLengthMax.ElementAtOrDefault(index, @default);
+        public Double[] Column_Amplitude { get; }
+        public Double GetAmplitude(int index, Double @default = default) => Column_Amplitude.ElementAtOrDefault(index, @default);
+        public Int32[] Column_Distribution { get; }
+        public Int32 GetDistribution(int index, Int32 @default = default) => Column_Distribution.ElementAtOrDefault(index, @default);
+        public Int32[] Column_Seed { get; }
+        public Int32 GetSeed(int index, Int32 @default = default) => Column_Seed.ElementAtOrDefault(index, @default);
+        public Double[] Column_RadialNoise { get; }
+        public Double GetRadialNoise(int index, Double @default = default) => Column_RadialNoise.ElementAtOrDefault(index, @default);
+        public Double[] Column_AxialNoise { get; }
+        public Double GetAxialNoise(int index, Double @default = default) => Column_AxialNoise.ElementAtOrDefault(index, @default);
+        public Double[] Column_LatewoodRatio { get; }
+        public Double GetLatewoodRatio(int index, Double @default = default) => Column_LatewoodRatio.ElementAtOrDefault(index, @default);
+        public Double[] Column_EarlywoodSharpness { get; }
+        public Double GetEarlywoodSharpness(int index, Double @default = default) => Column_EarlywoodSharpness.ElementAtOrDefault(index, @default);
+        public Double[] Column_LatewoodSharpness { get; }
+        public Double GetLatewoodSharpness(int index, Double @default = default) => Column_LatewoodSharpness.ElementAtOrDefault(index, @default);
+        public Double[] Column_LateColorPower { get; }
+        public Double GetLateColorPower(int index, Double @default = default) => Column_LateColorPower.ElementAtOrDefault(index, @default);
+        public Int32[] Column_UseManualLateColor { get; }
+        public Int32 GetUseManualLateColor(int index, Int32 @default = default) => Column_UseManualLateColor.ElementAtOrDefault(index, @default);
+        public Double[] Column_Offset_X { get; }
+        public Double GetOffset_X(int index, Double @default = default) => Column_Offset_X.ElementAtOrDefault(index, @default);
+        public Double[] Column_Offset_Y { get; }
+        public Double GetOffset_Y(int index, Double @default = default) => Column_Offset_Y.ElementAtOrDefault(index, @default);
+        public Double[] Column_Offset_Z { get; }
+        public Double GetOffset_Z(int index, Double @default = default) => Column_Offset_Z.ElementAtOrDefault(index, @default);
+        public Double[] Column_Angle_X { get; }
+        public Double GetAngle_X(int index, Double @default = default) => Column_Angle_X.ElementAtOrDefault(index, @default);
+        public Double[] Column_Angle_Y { get; }
+        public Double GetAngle_Y(int index, Double @default = default) => Column_Angle_Y.ElementAtOrDefault(index, @default);
+        public Double[] Column_Angle_Z { get; }
+        public Double GetAngle_Z(int index, Double @default = default) => Column_Angle_Z.ElementAtOrDefault(index, @default);
+        public Double[] Column_Tiling_X { get; }
+        public Double GetTiling_X(int index, Double @default = default) => Column_Tiling_X.ElementAtOrDefault(index, @default);
+        public Double[] Column_Tiling_Y { get; }
+        public Double GetTiling_Y(int index, Double @default = default) => Column_Tiling_Y.ElementAtOrDefault(index, @default);
+        public Double[] Column_Tiling_Z { get; }
+        public Double GetTiling_Z(int index, Double @default = default) => Column_Tiling_Z.ElementAtOrDefault(index, @default);
+        public int[] Column_MaterialIndex { get; }
+        public int GetMaterialIndex(int index) => Column_MaterialIndex.ElementAtOrDefault(index, EntityRelation.None);
+        public Material GetMaterial(int index) => _GetReferencedMaterial(GetMaterialIndex(index));
+        private Material _GetReferencedMaterial(int referencedIndex) => ParentTableSet.GetMaterial(referencedIndex);
+        public int[] Column_Color1TextureIndex { get; }
+        public int GetColor1TextureIndex(int index) => Column_Color1TextureIndex.ElementAtOrDefault(index, EntityRelation.None);
+        public Asset GetColor1Texture(int index) => _GetReferencedColor1Texture(GetColor1TextureIndex(index));
+        private Asset _GetReferencedColor1Texture(int referencedIndex) => ParentTableSet.GetAsset(referencedIndex);
+        public int[] Column_Color2TextureIndex { get; }
+        public int GetColor2TextureIndex(int index) => Column_Color2TextureIndex.ElementAtOrDefault(index, EntityRelation.None);
+        public Asset GetColor2Texture(int index) => _GetReferencedColor2Texture(GetColor2TextureIndex(index));
+        private Asset _GetReferencedColor2Texture(int referencedIndex) => ParentTableSet.GetAsset(referencedIndex);
+        public int[] Column_Color1MapIndex { get; }
+        public int GetColor1MapIndex(int index) => Column_Color1MapIndex.ElementAtOrDefault(index, EntityRelation.None);
+        public ProceduralTexture GetColor1Map(int index) => _GetReferencedColor1Map(GetColor1MapIndex(index));
+        private ProceduralTexture _GetReferencedColor1Map(int referencedIndex) => ParentTableSet.GetProceduralTexture(referencedIndex);
+        public int[] Column_Color2MapIndex { get; }
+        public int GetColor2MapIndex(int index) => Column_Color2MapIndex.ElementAtOrDefault(index, EntityRelation.None);
+        public ProceduralTexture GetColor2Map(int index) => _GetReferencedColor2Map(GetColor2MapIndex(index));
+        private ProceduralTexture _GetReferencedColor2Map(int referencedIndex) => ParentTableSet.GetProceduralTexture(referencedIndex);
+        // Object Getter
+        public ProceduralTexture Get(int index)
+        {
+            if (index < 0) return null;
+            var r = new ProceduralTexture();
+            r.Index = index;
+            r.Slot = GetSlot(index);
+            r.Kind = GetKind(index);
+            r.Color1_X = GetColor1_X(index);
+            r.Color1_Y = GetColor1_Y(index);
+            r.Color1_Z = GetColor1_Z(index);
+            r.Color2_X = GetColor2_X(index);
+            r.Color2_Y = GetColor2_Y(index);
+            r.Color2_Z = GetColor2_Z(index);
+            r.Size = GetSize(index);
+            r.Width = GetWidth(index);
+            r.NoiseType = GetNoiseType(index);
+            r.Levels = GetLevels(index);
+            r.Phase = GetPhase(index);
+            r.ThresholdLow = GetThresholdLow(index);
+            r.ThresholdHigh = GetThresholdHigh(index);
+            r.WaveSets = GetWaveSets(index);
+            r.WaveLengthMin = GetWaveLengthMin(index);
+            r.WaveLengthMax = GetWaveLengthMax(index);
+            r.Amplitude = GetAmplitude(index);
+            r.Distribution = GetDistribution(index);
+            r.Seed = GetSeed(index);
+            r.RadialNoise = GetRadialNoise(index);
+            r.AxialNoise = GetAxialNoise(index);
+            r.LatewoodRatio = GetLatewoodRatio(index);
+            r.EarlywoodSharpness = GetEarlywoodSharpness(index);
+            r.LatewoodSharpness = GetLatewoodSharpness(index);
+            r.LateColorPower = GetLateColorPower(index);
+            r.UseManualLateColor = GetUseManualLateColor(index);
+            r.Offset_X = GetOffset_X(index);
+            r.Offset_Y = GetOffset_Y(index);
+            r.Offset_Z = GetOffset_Z(index);
+            r.Angle_X = GetAngle_X(index);
+            r.Angle_Y = GetAngle_Y(index);
+            r.Angle_Z = GetAngle_Z(index);
+            r.Tiling_X = GetTiling_X(index);
+            r.Tiling_Y = GetTiling_Y(index);
+            r.Tiling_Z = GetTiling_Z(index);
+            r._Material = new Relation<Vim.Format.ObjectModel.Material>(GetMaterialIndex(index), _GetReferencedMaterial);
+            r._Color1Texture = new Relation<Vim.Format.ObjectModel.Asset>(GetColor1TextureIndex(index), _GetReferencedColor1Texture);
+            r._Color2Texture = new Relation<Vim.Format.ObjectModel.Asset>(GetColor2TextureIndex(index), _GetReferencedColor2Texture);
+            r._Color1Map = new Relation<Vim.Format.ObjectModel.ProceduralTexture>(GetColor1MapIndex(index), _GetReferencedColor1Map);
+            r._Color2Map = new Relation<Vim.Format.ObjectModel.ProceduralTexture>(GetColor2MapIndex(index), _GetReferencedColor2Map);
+            return r;
+        }
+        // Enumerator
+        IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
+        public IEnumerator<ProceduralTexture> GetEnumerator()
+        {
+            for (var i = 0; i < RowCount; ++i)
+                yield return Get(i);
+        }
+    } // class ProceduralTextureTable 
     
     public partial class MaterialInElementTable : EntityTable_v2, IEnumerable<MaterialInElement>
     {
@@ -9541,6 +10021,223 @@ namespace Vim.Format.ObjectModel {
             }
             return tb;
         }
+        public static EntityTableBuilder ToProceduralTextureTableBuilder(this EntitySetBuilder<ProceduralTexture> entitySet)
+        {
+            var tb = new EntityTableBuilder(TableNames.ProceduralTexture);
+            var entities = entitySet.Entities;
+            var entityCount = entities.Count;
+            {
+                var columnData = new String[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].Slot; }
+                tb.AddStringColumn("string:Slot", columnData);
+            }
+            {
+                var columnData = new String[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].Kind; }
+                tb.AddStringColumn("string:Kind", columnData);
+            }
+            {
+                var columnData = new Double[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].Color1_X; }
+                tb.AddDataColumn("double:Color1.X", columnData);
+            }
+            {
+                var columnData = new Double[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].Color1_Y; }
+                tb.AddDataColumn("double:Color1.Y", columnData);
+            }
+            {
+                var columnData = new Double[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].Color1_Z; }
+                tb.AddDataColumn("double:Color1.Z", columnData);
+            }
+            {
+                var columnData = new Double[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].Color2_X; }
+                tb.AddDataColumn("double:Color2.X", columnData);
+            }
+            {
+                var columnData = new Double[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].Color2_Y; }
+                tb.AddDataColumn("double:Color2.Y", columnData);
+            }
+            {
+                var columnData = new Double[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].Color2_Z; }
+                tb.AddDataColumn("double:Color2.Z", columnData);
+            }
+            {
+                var columnData = new Double[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].Size; }
+                tb.AddDataColumn("double:Size", columnData);
+            }
+            {
+                var columnData = new Double[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].Width; }
+                tb.AddDataColumn("double:Width", columnData);
+            }
+            {
+                var columnData = new Int32[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].NoiseType; }
+                tb.AddDataColumn("int:NoiseType", columnData);
+            }
+            {
+                var columnData = new Double[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].Levels; }
+                tb.AddDataColumn("double:Levels", columnData);
+            }
+            {
+                var columnData = new Double[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].Phase; }
+                tb.AddDataColumn("double:Phase", columnData);
+            }
+            {
+                var columnData = new Double[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].ThresholdLow; }
+                tb.AddDataColumn("double:ThresholdLow", columnData);
+            }
+            {
+                var columnData = new Double[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].ThresholdHigh; }
+                tb.AddDataColumn("double:ThresholdHigh", columnData);
+            }
+            {
+                var columnData = new Int32[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].WaveSets; }
+                tb.AddDataColumn("int:WaveSets", columnData);
+            }
+            {
+                var columnData = new Double[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].WaveLengthMin; }
+                tb.AddDataColumn("double:WaveLengthMin", columnData);
+            }
+            {
+                var columnData = new Double[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].WaveLengthMax; }
+                tb.AddDataColumn("double:WaveLengthMax", columnData);
+            }
+            {
+                var columnData = new Double[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].Amplitude; }
+                tb.AddDataColumn("double:Amplitude", columnData);
+            }
+            {
+                var columnData = new Int32[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].Distribution; }
+                tb.AddDataColumn("int:Distribution", columnData);
+            }
+            {
+                var columnData = new Int32[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].Seed; }
+                tb.AddDataColumn("int:Seed", columnData);
+            }
+            {
+                var columnData = new Double[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].RadialNoise; }
+                tb.AddDataColumn("double:RadialNoise", columnData);
+            }
+            {
+                var columnData = new Double[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].AxialNoise; }
+                tb.AddDataColumn("double:AxialNoise", columnData);
+            }
+            {
+                var columnData = new Double[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].LatewoodRatio; }
+                tb.AddDataColumn("double:LatewoodRatio", columnData);
+            }
+            {
+                var columnData = new Double[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].EarlywoodSharpness; }
+                tb.AddDataColumn("double:EarlywoodSharpness", columnData);
+            }
+            {
+                var columnData = new Double[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].LatewoodSharpness; }
+                tb.AddDataColumn("double:LatewoodSharpness", columnData);
+            }
+            {
+                var columnData = new Double[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].LateColorPower; }
+                tb.AddDataColumn("double:LateColorPower", columnData);
+            }
+            {
+                var columnData = new Int32[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].UseManualLateColor; }
+                tb.AddDataColumn("int:UseManualLateColor", columnData);
+            }
+            {
+                var columnData = new Double[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].Offset_X; }
+                tb.AddDataColumn("double:Offset.X", columnData);
+            }
+            {
+                var columnData = new Double[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].Offset_Y; }
+                tb.AddDataColumn("double:Offset.Y", columnData);
+            }
+            {
+                var columnData = new Double[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].Offset_Z; }
+                tb.AddDataColumn("double:Offset.Z", columnData);
+            }
+            {
+                var columnData = new Double[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].Angle_X; }
+                tb.AddDataColumn("double:Angle.X", columnData);
+            }
+            {
+                var columnData = new Double[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].Angle_Y; }
+                tb.AddDataColumn("double:Angle.Y", columnData);
+            }
+            {
+                var columnData = new Double[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].Angle_Z; }
+                tb.AddDataColumn("double:Angle.Z", columnData);
+            }
+            {
+                var columnData = new Double[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].Tiling_X; }
+                tb.AddDataColumn("double:Tiling.X", columnData);
+            }
+            {
+                var columnData = new Double[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].Tiling_Y; }
+                tb.AddDataColumn("double:Tiling.Y", columnData);
+            }
+            {
+                var columnData = new Double[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].Tiling_Z; }
+                tb.AddDataColumn("double:Tiling.Z", columnData);
+            }
+            {
+                var columnData = new int[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i]._Material?.Index ?? EntityRelation.None; }
+                tb.AddIndexColumn("index:Vim.Material:Material", columnData);
+            }
+            {
+                var columnData = new int[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i]._Color1Texture?.Index ?? EntityRelation.None; }
+                tb.AddIndexColumn("index:Vim.Asset:Color1Texture", columnData);
+            }
+            {
+                var columnData = new int[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i]._Color2Texture?.Index ?? EntityRelation.None; }
+                tb.AddIndexColumn("index:Vim.Asset:Color2Texture", columnData);
+            }
+            {
+                var columnData = new int[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i]._Color1Map?.Index ?? EntityRelation.None; }
+                tb.AddIndexColumn("index:Vim.ProceduralTexture:Color1Map", columnData);
+            }
+            {
+                var columnData = new int[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i]._Color2Map?.Index ?? EntityRelation.None; }
+                tb.AddIndexColumn("index:Vim.ProceduralTexture:Color2Map", columnData);
+            }
+            return tb;
+        }
         public static EntityTableBuilder ToMaterialInElementTableBuilder(this EntitySetBuilder<MaterialInElement> entitySet)
         {
             var tb = new EntityTableBuilder(TableNames.MaterialInElement);
@@ -10286,6 +10983,7 @@ namespace Vim.Format.ObjectModel {
         public readonly EntitySetBuilder<LevelInView> LevelInViewBuilder = new EntitySetBuilder<LevelInView>(TableNames.LevelInView);
         public readonly EntitySetBuilder<Camera> CameraBuilder = new EntitySetBuilder<Camera>(TableNames.Camera);
         public readonly EntitySetBuilder<Material> MaterialBuilder = new EntitySetBuilder<Material>(TableNames.Material);
+        public readonly EntitySetBuilder<ProceduralTexture> ProceduralTextureBuilder = new EntitySetBuilder<ProceduralTexture>(TableNames.ProceduralTexture);
         public readonly EntitySetBuilder<MaterialInElement> MaterialInElementBuilder = new EntitySetBuilder<MaterialInElement>(TableNames.MaterialInElement);
         public readonly EntitySetBuilder<CompoundStructureLayer> CompoundStructureLayerBuilder = new EntitySetBuilder<CompoundStructureLayer>(TableNames.CompoundStructureLayer);
         public readonly EntitySetBuilder<CompoundStructure> CompoundStructureBuilder = new EntitySetBuilder<CompoundStructure>(TableNames.CompoundStructure);
@@ -10343,6 +11041,7 @@ namespace Vim.Format.ObjectModel {
             db.Tables.Add(LevelInViewBuilder.EntityTableName, LevelInViewBuilder.ToLevelInViewTableBuilder());
             db.Tables.Add(CameraBuilder.EntityTableName, CameraBuilder.ToCameraTableBuilder());
             db.Tables.Add(MaterialBuilder.EntityTableName, MaterialBuilder.ToMaterialTableBuilder());
+            db.Tables.Add(ProceduralTextureBuilder.EntityTableName, ProceduralTextureBuilder.ToProceduralTextureTableBuilder());
             db.Tables.Add(MaterialInElementBuilder.EntityTableName, MaterialInElementBuilder.ToMaterialInElementTableBuilder());
             db.Tables.Add(CompoundStructureLayerBuilder.EntityTableName, CompoundStructureLayerBuilder.ToCompoundStructureLayerTableBuilder());
             db.Tables.Add(CompoundStructureBuilder.EntityTableName, CompoundStructureBuilder.ToCompoundStructureTableBuilder());
@@ -10403,6 +11102,7 @@ namespace Vim.Format.ObjectModel {
             LevelInViewBuilder.Clear();
             CameraBuilder.Clear();
             MaterialBuilder.Clear();
+            ProceduralTextureBuilder.Clear();
             MaterialInElementBuilder.Clear();
             CompoundStructureLayerBuilder.Clear();
             CompoundStructureBuilder.Clear();

@@ -6597,6 +6597,818 @@ export class MaterialTable implements IMaterialTable {
     
 }
 
+export interface IProceduralTexture {
+    index: number
+    slot?: string
+    kind?: string
+    color1_X?: number
+    color1_Y?: number
+    color1_Z?: number
+    color2_X?: number
+    color2_Y?: number
+    color2_Z?: number
+    size?: number
+    width?: number
+    noiseType?: number
+    levels?: number
+    phase?: number
+    thresholdLow?: number
+    thresholdHigh?: number
+    waveSets?: number
+    waveLengthMin?: number
+    waveLengthMax?: number
+    amplitude?: number
+    distribution?: number
+    seed?: number
+    radialNoise?: number
+    axialNoise?: number
+    latewoodRatio?: number
+    earlywoodSharpness?: number
+    latewoodSharpness?: number
+    lateColorPower?: number
+    useManualLateColor?: number
+    offset_X?: number
+    offset_Y?: number
+    offset_Z?: number
+    angle_X?: number
+    angle_Y?: number
+    angle_Z?: number
+    tiling_X?: number
+    tiling_Y?: number
+    tiling_Z?: number
+    
+    materialIndex?: number
+    material?: IMaterial
+    color1TextureIndex?: number
+    color1Texture?: IAsset
+    color2TextureIndex?: number
+    color2Texture?: IAsset
+    color1MapIndex?: number
+    color1Map?: IProceduralTexture
+    color2MapIndex?: number
+    color2Map?: IProceduralTexture
+}
+
+export interface IProceduralTextureTable {
+    getCount(): Promise<number>
+    get(proceduralTextureIndex: number): Promise<IProceduralTexture>
+    getAll(): Promise<IProceduralTexture[]>
+    
+    getSlot(proceduralTextureIndex: number): Promise<string | undefined>
+    getAllSlot(): Promise<string[] | undefined>
+    getKind(proceduralTextureIndex: number): Promise<string | undefined>
+    getAllKind(): Promise<string[] | undefined>
+    getColor1_X(proceduralTextureIndex: number): Promise<number | undefined>
+    getAllColor1_X(): Promise<number[] | undefined>
+    getColor1_Y(proceduralTextureIndex: number): Promise<number | undefined>
+    getAllColor1_Y(): Promise<number[] | undefined>
+    getColor1_Z(proceduralTextureIndex: number): Promise<number | undefined>
+    getAllColor1_Z(): Promise<number[] | undefined>
+    getColor2_X(proceduralTextureIndex: number): Promise<number | undefined>
+    getAllColor2_X(): Promise<number[] | undefined>
+    getColor2_Y(proceduralTextureIndex: number): Promise<number | undefined>
+    getAllColor2_Y(): Promise<number[] | undefined>
+    getColor2_Z(proceduralTextureIndex: number): Promise<number | undefined>
+    getAllColor2_Z(): Promise<number[] | undefined>
+    getSize(proceduralTextureIndex: number): Promise<number | undefined>
+    getAllSize(): Promise<number[] | undefined>
+    getWidth(proceduralTextureIndex: number): Promise<number | undefined>
+    getAllWidth(): Promise<number[] | undefined>
+    getNoiseType(proceduralTextureIndex: number): Promise<number | undefined>
+    getAllNoiseType(): Promise<number[] | undefined>
+    getLevels(proceduralTextureIndex: number): Promise<number | undefined>
+    getAllLevels(): Promise<number[] | undefined>
+    getPhase(proceduralTextureIndex: number): Promise<number | undefined>
+    getAllPhase(): Promise<number[] | undefined>
+    getThresholdLow(proceduralTextureIndex: number): Promise<number | undefined>
+    getAllThresholdLow(): Promise<number[] | undefined>
+    getThresholdHigh(proceduralTextureIndex: number): Promise<number | undefined>
+    getAllThresholdHigh(): Promise<number[] | undefined>
+    getWaveSets(proceduralTextureIndex: number): Promise<number | undefined>
+    getAllWaveSets(): Promise<number[] | undefined>
+    getWaveLengthMin(proceduralTextureIndex: number): Promise<number | undefined>
+    getAllWaveLengthMin(): Promise<number[] | undefined>
+    getWaveLengthMax(proceduralTextureIndex: number): Promise<number | undefined>
+    getAllWaveLengthMax(): Promise<number[] | undefined>
+    getAmplitude(proceduralTextureIndex: number): Promise<number | undefined>
+    getAllAmplitude(): Promise<number[] | undefined>
+    getDistribution(proceduralTextureIndex: number): Promise<number | undefined>
+    getAllDistribution(): Promise<number[] | undefined>
+    getSeed(proceduralTextureIndex: number): Promise<number | undefined>
+    getAllSeed(): Promise<number[] | undefined>
+    getRadialNoise(proceduralTextureIndex: number): Promise<number | undefined>
+    getAllRadialNoise(): Promise<number[] | undefined>
+    getAxialNoise(proceduralTextureIndex: number): Promise<number | undefined>
+    getAllAxialNoise(): Promise<number[] | undefined>
+    getLatewoodRatio(proceduralTextureIndex: number): Promise<number | undefined>
+    getAllLatewoodRatio(): Promise<number[] | undefined>
+    getEarlywoodSharpness(proceduralTextureIndex: number): Promise<number | undefined>
+    getAllEarlywoodSharpness(): Promise<number[] | undefined>
+    getLatewoodSharpness(proceduralTextureIndex: number): Promise<number | undefined>
+    getAllLatewoodSharpness(): Promise<number[] | undefined>
+    getLateColorPower(proceduralTextureIndex: number): Promise<number | undefined>
+    getAllLateColorPower(): Promise<number[] | undefined>
+    getUseManualLateColor(proceduralTextureIndex: number): Promise<number | undefined>
+    getAllUseManualLateColor(): Promise<number[] | undefined>
+    getOffset_X(proceduralTextureIndex: number): Promise<number | undefined>
+    getAllOffset_X(): Promise<number[] | undefined>
+    getOffset_Y(proceduralTextureIndex: number): Promise<number | undefined>
+    getAllOffset_Y(): Promise<number[] | undefined>
+    getOffset_Z(proceduralTextureIndex: number): Promise<number | undefined>
+    getAllOffset_Z(): Promise<number[] | undefined>
+    getAngle_X(proceduralTextureIndex: number): Promise<number | undefined>
+    getAllAngle_X(): Promise<number[] | undefined>
+    getAngle_Y(proceduralTextureIndex: number): Promise<number | undefined>
+    getAllAngle_Y(): Promise<number[] | undefined>
+    getAngle_Z(proceduralTextureIndex: number): Promise<number | undefined>
+    getAllAngle_Z(): Promise<number[] | undefined>
+    getTiling_X(proceduralTextureIndex: number): Promise<number | undefined>
+    getAllTiling_X(): Promise<number[] | undefined>
+    getTiling_Y(proceduralTextureIndex: number): Promise<number | undefined>
+    getAllTiling_Y(): Promise<number[] | undefined>
+    getTiling_Z(proceduralTextureIndex: number): Promise<number | undefined>
+    getAllTiling_Z(): Promise<number[] | undefined>
+    
+    getMaterialIndex(proceduralTextureIndex: number): Promise<number | undefined>
+    getAllMaterialIndex(): Promise<number[] | undefined>
+    getMaterial(proceduralTextureIndex: number): Promise<IMaterial | undefined>
+    getColor1TextureIndex(proceduralTextureIndex: number): Promise<number | undefined>
+    getAllColor1TextureIndex(): Promise<number[] | undefined>
+    getColor1Texture(proceduralTextureIndex: number): Promise<IAsset | undefined>
+    getColor2TextureIndex(proceduralTextureIndex: number): Promise<number | undefined>
+    getAllColor2TextureIndex(): Promise<number[] | undefined>
+    getColor2Texture(proceduralTextureIndex: number): Promise<IAsset | undefined>
+    getColor1MapIndex(proceduralTextureIndex: number): Promise<number | undefined>
+    getAllColor1MapIndex(): Promise<number[] | undefined>
+    getColor1Map(proceduralTextureIndex: number): Promise<IProceduralTexture | undefined>
+    getColor2MapIndex(proceduralTextureIndex: number): Promise<number | undefined>
+    getAllColor2MapIndex(): Promise<number[] | undefined>
+    getColor2Map(proceduralTextureIndex: number): Promise<IProceduralTexture | undefined>
+}
+
+export class ProceduralTexture implements IProceduralTexture {
+    index: number
+    slot?: string
+    kind?: string
+    color1_X?: number
+    color1_Y?: number
+    color1_Z?: number
+    color2_X?: number
+    color2_Y?: number
+    color2_Z?: number
+    size?: number
+    width?: number
+    noiseType?: number
+    levels?: number
+    phase?: number
+    thresholdLow?: number
+    thresholdHigh?: number
+    waveSets?: number
+    waveLengthMin?: number
+    waveLengthMax?: number
+    amplitude?: number
+    distribution?: number
+    seed?: number
+    radialNoise?: number
+    axialNoise?: number
+    latewoodRatio?: number
+    earlywoodSharpness?: number
+    latewoodSharpness?: number
+    lateColorPower?: number
+    useManualLateColor?: number
+    offset_X?: number
+    offset_Y?: number
+    offset_Z?: number
+    angle_X?: number
+    angle_Y?: number
+    angle_Z?: number
+    tiling_X?: number
+    tiling_Y?: number
+    tiling_Z?: number
+    
+    materialIndex?: number
+    material?: IMaterial
+    color1TextureIndex?: number
+    color1Texture?: IAsset
+    color2TextureIndex?: number
+    color2Texture?: IAsset
+    color1MapIndex?: number
+    color1Map?: IProceduralTexture
+    color2MapIndex?: number
+    color2Map?: IProceduralTexture
+    
+    static async createFromTable(table: IProceduralTextureTable, index: number): Promise<IProceduralTexture> {
+        let result = new ProceduralTexture()
+        result.index = index
+        
+        await Promise.all([
+            table.getSlot(index).then(v => result.slot = v),
+            table.getKind(index).then(v => result.kind = v),
+            table.getColor1_X(index).then(v => result.color1_X = v),
+            table.getColor1_Y(index).then(v => result.color1_Y = v),
+            table.getColor1_Z(index).then(v => result.color1_Z = v),
+            table.getColor2_X(index).then(v => result.color2_X = v),
+            table.getColor2_Y(index).then(v => result.color2_Y = v),
+            table.getColor2_Z(index).then(v => result.color2_Z = v),
+            table.getSize(index).then(v => result.size = v),
+            table.getWidth(index).then(v => result.width = v),
+            table.getNoiseType(index).then(v => result.noiseType = v),
+            table.getLevels(index).then(v => result.levels = v),
+            table.getPhase(index).then(v => result.phase = v),
+            table.getThresholdLow(index).then(v => result.thresholdLow = v),
+            table.getThresholdHigh(index).then(v => result.thresholdHigh = v),
+            table.getWaveSets(index).then(v => result.waveSets = v),
+            table.getWaveLengthMin(index).then(v => result.waveLengthMin = v),
+            table.getWaveLengthMax(index).then(v => result.waveLengthMax = v),
+            table.getAmplitude(index).then(v => result.amplitude = v),
+            table.getDistribution(index).then(v => result.distribution = v),
+            table.getSeed(index).then(v => result.seed = v),
+            table.getRadialNoise(index).then(v => result.radialNoise = v),
+            table.getAxialNoise(index).then(v => result.axialNoise = v),
+            table.getLatewoodRatio(index).then(v => result.latewoodRatio = v),
+            table.getEarlywoodSharpness(index).then(v => result.earlywoodSharpness = v),
+            table.getLatewoodSharpness(index).then(v => result.latewoodSharpness = v),
+            table.getLateColorPower(index).then(v => result.lateColorPower = v),
+            table.getUseManualLateColor(index).then(v => result.useManualLateColor = v),
+            table.getOffset_X(index).then(v => result.offset_X = v),
+            table.getOffset_Y(index).then(v => result.offset_Y = v),
+            table.getOffset_Z(index).then(v => result.offset_Z = v),
+            table.getAngle_X(index).then(v => result.angle_X = v),
+            table.getAngle_Y(index).then(v => result.angle_Y = v),
+            table.getAngle_Z(index).then(v => result.angle_Z = v),
+            table.getTiling_X(index).then(v => result.tiling_X = v),
+            table.getTiling_Y(index).then(v => result.tiling_Y = v),
+            table.getTiling_Z(index).then(v => result.tiling_Z = v),
+            table.getMaterialIndex(index).then(v => result.materialIndex = v),
+            table.getColor1TextureIndex(index).then(v => result.color1TextureIndex = v),
+            table.getColor2TextureIndex(index).then(v => result.color2TextureIndex = v),
+            table.getColor1MapIndex(index).then(v => result.color1MapIndex = v),
+            table.getColor2MapIndex(index).then(v => result.color2MapIndex = v),
+        ])
+        
+        return result
+    }
+}
+
+export class ProceduralTextureTable implements IProceduralTextureTable {
+    private document: VimDocument
+    private entityTable: EntityTable
+    
+    static async createFromDocument(document: VimDocument): Promise<IProceduralTextureTable | undefined> {
+        const entity = await document.entities.getBfast("Vim.ProceduralTexture")
+        
+        if (!entity) {
+            return undefined
+        }
+        
+        let table = new ProceduralTextureTable()
+        table.document = document
+        table.entityTable = new EntityTable(entity, document.strings)
+        
+        return table
+    }
+    
+    getCount(): Promise<number> {
+        return this.entityTable.getCount()
+    }
+    
+    async get(proceduralTextureIndex: number): Promise<IProceduralTexture> {
+        return await ProceduralTexture.createFromTable(this, proceduralTextureIndex)
+    }
+    
+    async getAll(): Promise<IProceduralTexture[]> {
+        const localTable = await this.entityTable.getLocal()
+        
+        let slot: string[] | undefined
+        let kind: string[] | undefined
+        let color1_X: number[] | undefined
+        let color1_Y: number[] | undefined
+        let color1_Z: number[] | undefined
+        let color2_X: number[] | undefined
+        let color2_Y: number[] | undefined
+        let color2_Z: number[] | undefined
+        let size: number[] | undefined
+        let width: number[] | undefined
+        let noiseType: number[] | undefined
+        let levels: number[] | undefined
+        let phase: number[] | undefined
+        let thresholdLow: number[] | undefined
+        let thresholdHigh: number[] | undefined
+        let waveSets: number[] | undefined
+        let waveLengthMin: number[] | undefined
+        let waveLengthMax: number[] | undefined
+        let amplitude: number[] | undefined
+        let distribution: number[] | undefined
+        let seed: number[] | undefined
+        let radialNoise: number[] | undefined
+        let axialNoise: number[] | undefined
+        let latewoodRatio: number[] | undefined
+        let earlywoodSharpness: number[] | undefined
+        let latewoodSharpness: number[] | undefined
+        let lateColorPower: number[] | undefined
+        let useManualLateColor: number[] | undefined
+        let offset_X: number[] | undefined
+        let offset_Y: number[] | undefined
+        let offset_Z: number[] | undefined
+        let angle_X: number[] | undefined
+        let angle_Y: number[] | undefined
+        let angle_Z: number[] | undefined
+        let tiling_X: number[] | undefined
+        let tiling_Y: number[] | undefined
+        let tiling_Z: number[] | undefined
+        let materialIndex: number[] | undefined
+        let color1TextureIndex: number[] | undefined
+        let color2TextureIndex: number[] | undefined
+        let color1MapIndex: number[] | undefined
+        let color2MapIndex: number[] | undefined
+        
+        await Promise.all([
+            (async () => { slot = (await localTable.getStringArray("string:Slot")) })(),
+            (async () => { kind = (await localTable.getStringArray("string:Kind")) })(),
+            (async () => { color1_X = (await localTable.getNumberArray("double:Color1.X")) })(),
+            (async () => { color1_Y = (await localTable.getNumberArray("double:Color1.Y")) })(),
+            (async () => { color1_Z = (await localTable.getNumberArray("double:Color1.Z")) })(),
+            (async () => { color2_X = (await localTable.getNumberArray("double:Color2.X")) })(),
+            (async () => { color2_Y = (await localTable.getNumberArray("double:Color2.Y")) })(),
+            (async () => { color2_Z = (await localTable.getNumberArray("double:Color2.Z")) })(),
+            (async () => { size = (await localTable.getNumberArray("double:Size")) })(),
+            (async () => { width = (await localTable.getNumberArray("double:Width")) })(),
+            (async () => { noiseType = (await localTable.getNumberArray("int:NoiseType")) })(),
+            (async () => { levels = (await localTable.getNumberArray("double:Levels")) })(),
+            (async () => { phase = (await localTable.getNumberArray("double:Phase")) })(),
+            (async () => { thresholdLow = (await localTable.getNumberArray("double:ThresholdLow")) })(),
+            (async () => { thresholdHigh = (await localTable.getNumberArray("double:ThresholdHigh")) })(),
+            (async () => { waveSets = (await localTable.getNumberArray("int:WaveSets")) })(),
+            (async () => { waveLengthMin = (await localTable.getNumberArray("double:WaveLengthMin")) })(),
+            (async () => { waveLengthMax = (await localTable.getNumberArray("double:WaveLengthMax")) })(),
+            (async () => { amplitude = (await localTable.getNumberArray("double:Amplitude")) })(),
+            (async () => { distribution = (await localTable.getNumberArray("int:Distribution")) })(),
+            (async () => { seed = (await localTable.getNumberArray("int:Seed")) })(),
+            (async () => { radialNoise = (await localTable.getNumberArray("double:RadialNoise")) })(),
+            (async () => { axialNoise = (await localTable.getNumberArray("double:AxialNoise")) })(),
+            (async () => { latewoodRatio = (await localTable.getNumberArray("double:LatewoodRatio")) })(),
+            (async () => { earlywoodSharpness = (await localTable.getNumberArray("double:EarlywoodSharpness")) })(),
+            (async () => { latewoodSharpness = (await localTable.getNumberArray("double:LatewoodSharpness")) })(),
+            (async () => { lateColorPower = (await localTable.getNumberArray("double:LateColorPower")) })(),
+            (async () => { useManualLateColor = (await localTable.getNumberArray("int:UseManualLateColor")) })(),
+            (async () => { offset_X = (await localTable.getNumberArray("double:Offset.X")) })(),
+            (async () => { offset_Y = (await localTable.getNumberArray("double:Offset.Y")) })(),
+            (async () => { offset_Z = (await localTable.getNumberArray("double:Offset.Z")) })(),
+            (async () => { angle_X = (await localTable.getNumberArray("double:Angle.X")) })(),
+            (async () => { angle_Y = (await localTable.getNumberArray("double:Angle.Y")) })(),
+            (async () => { angle_Z = (await localTable.getNumberArray("double:Angle.Z")) })(),
+            (async () => { tiling_X = (await localTable.getNumberArray("double:Tiling.X")) })(),
+            (async () => { tiling_Y = (await localTable.getNumberArray("double:Tiling.Y")) })(),
+            (async () => { tiling_Z = (await localTable.getNumberArray("double:Tiling.Z")) })(),
+            (async () => { materialIndex = (await localTable.getNumberArray("index:Vim.Material:Material")) })(),
+            (async () => { color1TextureIndex = (await localTable.getNumberArray("index:Vim.Asset:Color1Texture")) })(),
+            (async () => { color2TextureIndex = (await localTable.getNumberArray("index:Vim.Asset:Color2Texture")) })(),
+            (async () => { color1MapIndex = (await localTable.getNumberArray("index:Vim.ProceduralTexture:Color1Map")) })(),
+            (async () => { color2MapIndex = (await localTable.getNumberArray("index:Vim.ProceduralTexture:Color2Map")) })(),
+        ])
+        
+        let proceduralTexture: IProceduralTexture[] = []
+        
+        const rowCount = await this.getCount()
+        for (let i = 0; i < rowCount; i++) {
+            proceduralTexture.push({
+                index: i,
+                slot: slot ? slot[i] : undefined,
+                kind: kind ? kind[i] : undefined,
+                color1_X: color1_X ? color1_X[i] : undefined,
+                color1_Y: color1_Y ? color1_Y[i] : undefined,
+                color1_Z: color1_Z ? color1_Z[i] : undefined,
+                color2_X: color2_X ? color2_X[i] : undefined,
+                color2_Y: color2_Y ? color2_Y[i] : undefined,
+                color2_Z: color2_Z ? color2_Z[i] : undefined,
+                size: size ? size[i] : undefined,
+                width: width ? width[i] : undefined,
+                noiseType: noiseType ? noiseType[i] : undefined,
+                levels: levels ? levels[i] : undefined,
+                phase: phase ? phase[i] : undefined,
+                thresholdLow: thresholdLow ? thresholdLow[i] : undefined,
+                thresholdHigh: thresholdHigh ? thresholdHigh[i] : undefined,
+                waveSets: waveSets ? waveSets[i] : undefined,
+                waveLengthMin: waveLengthMin ? waveLengthMin[i] : undefined,
+                waveLengthMax: waveLengthMax ? waveLengthMax[i] : undefined,
+                amplitude: amplitude ? amplitude[i] : undefined,
+                distribution: distribution ? distribution[i] : undefined,
+                seed: seed ? seed[i] : undefined,
+                radialNoise: radialNoise ? radialNoise[i] : undefined,
+                axialNoise: axialNoise ? axialNoise[i] : undefined,
+                latewoodRatio: latewoodRatio ? latewoodRatio[i] : undefined,
+                earlywoodSharpness: earlywoodSharpness ? earlywoodSharpness[i] : undefined,
+                latewoodSharpness: latewoodSharpness ? latewoodSharpness[i] : undefined,
+                lateColorPower: lateColorPower ? lateColorPower[i] : undefined,
+                useManualLateColor: useManualLateColor ? useManualLateColor[i] : undefined,
+                offset_X: offset_X ? offset_X[i] : undefined,
+                offset_Y: offset_Y ? offset_Y[i] : undefined,
+                offset_Z: offset_Z ? offset_Z[i] : undefined,
+                angle_X: angle_X ? angle_X[i] : undefined,
+                angle_Y: angle_Y ? angle_Y[i] : undefined,
+                angle_Z: angle_Z ? angle_Z[i] : undefined,
+                tiling_X: tiling_X ? tiling_X[i] : undefined,
+                tiling_Y: tiling_Y ? tiling_Y[i] : undefined,
+                tiling_Z: tiling_Z ? tiling_Z[i] : undefined,
+                materialIndex: materialIndex ? materialIndex[i] : undefined,
+                color1TextureIndex: color1TextureIndex ? color1TextureIndex[i] : undefined,
+                color2TextureIndex: color2TextureIndex ? color2TextureIndex[i] : undefined,
+                color1MapIndex: color1MapIndex ? color1MapIndex[i] : undefined,
+                color2MapIndex: color2MapIndex ? color2MapIndex[i] : undefined
+            })
+        }
+        
+        return proceduralTexture
+    }
+    
+    async getSlot(proceduralTextureIndex: number): Promise<string | undefined> {
+        return (await this.entityTable.getString(proceduralTextureIndex, "string:Slot"))
+    }
+    
+    async getAllSlot(): Promise<string[] | undefined> {
+        return (await this.entityTable.getStringArray("string:Slot"))
+    }
+    
+    async getKind(proceduralTextureIndex: number): Promise<string | undefined> {
+        return (await this.entityTable.getString(proceduralTextureIndex, "string:Kind"))
+    }
+    
+    async getAllKind(): Promise<string[] | undefined> {
+        return (await this.entityTable.getStringArray("string:Kind"))
+    }
+    
+    async getColor1_X(proceduralTextureIndex: number): Promise<number | undefined> {
+        return (await this.entityTable.getNumber(proceduralTextureIndex, "double:Color1.X"))
+    }
+    
+    async getAllColor1_X(): Promise<number[] | undefined> {
+        return (await this.entityTable.getNumberArray("double:Color1.X"))
+    }
+    
+    async getColor1_Y(proceduralTextureIndex: number): Promise<number | undefined> {
+        return (await this.entityTable.getNumber(proceduralTextureIndex, "double:Color1.Y"))
+    }
+    
+    async getAllColor1_Y(): Promise<number[] | undefined> {
+        return (await this.entityTable.getNumberArray("double:Color1.Y"))
+    }
+    
+    async getColor1_Z(proceduralTextureIndex: number): Promise<number | undefined> {
+        return (await this.entityTable.getNumber(proceduralTextureIndex, "double:Color1.Z"))
+    }
+    
+    async getAllColor1_Z(): Promise<number[] | undefined> {
+        return (await this.entityTable.getNumberArray("double:Color1.Z"))
+    }
+    
+    async getColor2_X(proceduralTextureIndex: number): Promise<number | undefined> {
+        return (await this.entityTable.getNumber(proceduralTextureIndex, "double:Color2.X"))
+    }
+    
+    async getAllColor2_X(): Promise<number[] | undefined> {
+        return (await this.entityTable.getNumberArray("double:Color2.X"))
+    }
+    
+    async getColor2_Y(proceduralTextureIndex: number): Promise<number | undefined> {
+        return (await this.entityTable.getNumber(proceduralTextureIndex, "double:Color2.Y"))
+    }
+    
+    async getAllColor2_Y(): Promise<number[] | undefined> {
+        return (await this.entityTable.getNumberArray("double:Color2.Y"))
+    }
+    
+    async getColor2_Z(proceduralTextureIndex: number): Promise<number | undefined> {
+        return (await this.entityTable.getNumber(proceduralTextureIndex, "double:Color2.Z"))
+    }
+    
+    async getAllColor2_Z(): Promise<number[] | undefined> {
+        return (await this.entityTable.getNumberArray("double:Color2.Z"))
+    }
+    
+    async getSize(proceduralTextureIndex: number): Promise<number | undefined> {
+        return (await this.entityTable.getNumber(proceduralTextureIndex, "double:Size"))
+    }
+    
+    async getAllSize(): Promise<number[] | undefined> {
+        return (await this.entityTable.getNumberArray("double:Size"))
+    }
+    
+    async getWidth(proceduralTextureIndex: number): Promise<number | undefined> {
+        return (await this.entityTable.getNumber(proceduralTextureIndex, "double:Width"))
+    }
+    
+    async getAllWidth(): Promise<number[] | undefined> {
+        return (await this.entityTable.getNumberArray("double:Width"))
+    }
+    
+    async getNoiseType(proceduralTextureIndex: number): Promise<number | undefined> {
+        return (await this.entityTable.getNumber(proceduralTextureIndex, "int:NoiseType"))
+    }
+    
+    async getAllNoiseType(): Promise<number[] | undefined> {
+        return (await this.entityTable.getNumberArray("int:NoiseType"))
+    }
+    
+    async getLevels(proceduralTextureIndex: number): Promise<number | undefined> {
+        return (await this.entityTable.getNumber(proceduralTextureIndex, "double:Levels"))
+    }
+    
+    async getAllLevels(): Promise<number[] | undefined> {
+        return (await this.entityTable.getNumberArray("double:Levels"))
+    }
+    
+    async getPhase(proceduralTextureIndex: number): Promise<number | undefined> {
+        return (await this.entityTable.getNumber(proceduralTextureIndex, "double:Phase"))
+    }
+    
+    async getAllPhase(): Promise<number[] | undefined> {
+        return (await this.entityTable.getNumberArray("double:Phase"))
+    }
+    
+    async getThresholdLow(proceduralTextureIndex: number): Promise<number | undefined> {
+        return (await this.entityTable.getNumber(proceduralTextureIndex, "double:ThresholdLow"))
+    }
+    
+    async getAllThresholdLow(): Promise<number[] | undefined> {
+        return (await this.entityTable.getNumberArray("double:ThresholdLow"))
+    }
+    
+    async getThresholdHigh(proceduralTextureIndex: number): Promise<number | undefined> {
+        return (await this.entityTable.getNumber(proceduralTextureIndex, "double:ThresholdHigh"))
+    }
+    
+    async getAllThresholdHigh(): Promise<number[] | undefined> {
+        return (await this.entityTable.getNumberArray("double:ThresholdHigh"))
+    }
+    
+    async getWaveSets(proceduralTextureIndex: number): Promise<number | undefined> {
+        return (await this.entityTable.getNumber(proceduralTextureIndex, "int:WaveSets"))
+    }
+    
+    async getAllWaveSets(): Promise<number[] | undefined> {
+        return (await this.entityTable.getNumberArray("int:WaveSets"))
+    }
+    
+    async getWaveLengthMin(proceduralTextureIndex: number): Promise<number | undefined> {
+        return (await this.entityTable.getNumber(proceduralTextureIndex, "double:WaveLengthMin"))
+    }
+    
+    async getAllWaveLengthMin(): Promise<number[] | undefined> {
+        return (await this.entityTable.getNumberArray("double:WaveLengthMin"))
+    }
+    
+    async getWaveLengthMax(proceduralTextureIndex: number): Promise<number | undefined> {
+        return (await this.entityTable.getNumber(proceduralTextureIndex, "double:WaveLengthMax"))
+    }
+    
+    async getAllWaveLengthMax(): Promise<number[] | undefined> {
+        return (await this.entityTable.getNumberArray("double:WaveLengthMax"))
+    }
+    
+    async getAmplitude(proceduralTextureIndex: number): Promise<number | undefined> {
+        return (await this.entityTable.getNumber(proceduralTextureIndex, "double:Amplitude"))
+    }
+    
+    async getAllAmplitude(): Promise<number[] | undefined> {
+        return (await this.entityTable.getNumberArray("double:Amplitude"))
+    }
+    
+    async getDistribution(proceduralTextureIndex: number): Promise<number | undefined> {
+        return (await this.entityTable.getNumber(proceduralTextureIndex, "int:Distribution"))
+    }
+    
+    async getAllDistribution(): Promise<number[] | undefined> {
+        return (await this.entityTable.getNumberArray("int:Distribution"))
+    }
+    
+    async getSeed(proceduralTextureIndex: number): Promise<number | undefined> {
+        return (await this.entityTable.getNumber(proceduralTextureIndex, "int:Seed"))
+    }
+    
+    async getAllSeed(): Promise<number[] | undefined> {
+        return (await this.entityTable.getNumberArray("int:Seed"))
+    }
+    
+    async getRadialNoise(proceduralTextureIndex: number): Promise<number | undefined> {
+        return (await this.entityTable.getNumber(proceduralTextureIndex, "double:RadialNoise"))
+    }
+    
+    async getAllRadialNoise(): Promise<number[] | undefined> {
+        return (await this.entityTable.getNumberArray("double:RadialNoise"))
+    }
+    
+    async getAxialNoise(proceduralTextureIndex: number): Promise<number | undefined> {
+        return (await this.entityTable.getNumber(proceduralTextureIndex, "double:AxialNoise"))
+    }
+    
+    async getAllAxialNoise(): Promise<number[] | undefined> {
+        return (await this.entityTable.getNumberArray("double:AxialNoise"))
+    }
+    
+    async getLatewoodRatio(proceduralTextureIndex: number): Promise<number | undefined> {
+        return (await this.entityTable.getNumber(proceduralTextureIndex, "double:LatewoodRatio"))
+    }
+    
+    async getAllLatewoodRatio(): Promise<number[] | undefined> {
+        return (await this.entityTable.getNumberArray("double:LatewoodRatio"))
+    }
+    
+    async getEarlywoodSharpness(proceduralTextureIndex: number): Promise<number | undefined> {
+        return (await this.entityTable.getNumber(proceduralTextureIndex, "double:EarlywoodSharpness"))
+    }
+    
+    async getAllEarlywoodSharpness(): Promise<number[] | undefined> {
+        return (await this.entityTable.getNumberArray("double:EarlywoodSharpness"))
+    }
+    
+    async getLatewoodSharpness(proceduralTextureIndex: number): Promise<number | undefined> {
+        return (await this.entityTable.getNumber(proceduralTextureIndex, "double:LatewoodSharpness"))
+    }
+    
+    async getAllLatewoodSharpness(): Promise<number[] | undefined> {
+        return (await this.entityTable.getNumberArray("double:LatewoodSharpness"))
+    }
+    
+    async getLateColorPower(proceduralTextureIndex: number): Promise<number | undefined> {
+        return (await this.entityTable.getNumber(proceduralTextureIndex, "double:LateColorPower"))
+    }
+    
+    async getAllLateColorPower(): Promise<number[] | undefined> {
+        return (await this.entityTable.getNumberArray("double:LateColorPower"))
+    }
+    
+    async getUseManualLateColor(proceduralTextureIndex: number): Promise<number | undefined> {
+        return (await this.entityTable.getNumber(proceduralTextureIndex, "int:UseManualLateColor"))
+    }
+    
+    async getAllUseManualLateColor(): Promise<number[] | undefined> {
+        return (await this.entityTable.getNumberArray("int:UseManualLateColor"))
+    }
+    
+    async getOffset_X(proceduralTextureIndex: number): Promise<number | undefined> {
+        return (await this.entityTable.getNumber(proceduralTextureIndex, "double:Offset.X"))
+    }
+    
+    async getAllOffset_X(): Promise<number[] | undefined> {
+        return (await this.entityTable.getNumberArray("double:Offset.X"))
+    }
+    
+    async getOffset_Y(proceduralTextureIndex: number): Promise<number | undefined> {
+        return (await this.entityTable.getNumber(proceduralTextureIndex, "double:Offset.Y"))
+    }
+    
+    async getAllOffset_Y(): Promise<number[] | undefined> {
+        return (await this.entityTable.getNumberArray("double:Offset.Y"))
+    }
+    
+    async getOffset_Z(proceduralTextureIndex: number): Promise<number | undefined> {
+        return (await this.entityTable.getNumber(proceduralTextureIndex, "double:Offset.Z"))
+    }
+    
+    async getAllOffset_Z(): Promise<number[] | undefined> {
+        return (await this.entityTable.getNumberArray("double:Offset.Z"))
+    }
+    
+    async getAngle_X(proceduralTextureIndex: number): Promise<number | undefined> {
+        return (await this.entityTable.getNumber(proceduralTextureIndex, "double:Angle.X"))
+    }
+    
+    async getAllAngle_X(): Promise<number[] | undefined> {
+        return (await this.entityTable.getNumberArray("double:Angle.X"))
+    }
+    
+    async getAngle_Y(proceduralTextureIndex: number): Promise<number | undefined> {
+        return (await this.entityTable.getNumber(proceduralTextureIndex, "double:Angle.Y"))
+    }
+    
+    async getAllAngle_Y(): Promise<number[] | undefined> {
+        return (await this.entityTable.getNumberArray("double:Angle.Y"))
+    }
+    
+    async getAngle_Z(proceduralTextureIndex: number): Promise<number | undefined> {
+        return (await this.entityTable.getNumber(proceduralTextureIndex, "double:Angle.Z"))
+    }
+    
+    async getAllAngle_Z(): Promise<number[] | undefined> {
+        return (await this.entityTable.getNumberArray("double:Angle.Z"))
+    }
+    
+    async getTiling_X(proceduralTextureIndex: number): Promise<number | undefined> {
+        return (await this.entityTable.getNumber(proceduralTextureIndex, "double:Tiling.X"))
+    }
+    
+    async getAllTiling_X(): Promise<number[] | undefined> {
+        return (await this.entityTable.getNumberArray("double:Tiling.X"))
+    }
+    
+    async getTiling_Y(proceduralTextureIndex: number): Promise<number | undefined> {
+        return (await this.entityTable.getNumber(proceduralTextureIndex, "double:Tiling.Y"))
+    }
+    
+    async getAllTiling_Y(): Promise<number[] | undefined> {
+        return (await this.entityTable.getNumberArray("double:Tiling.Y"))
+    }
+    
+    async getTiling_Z(proceduralTextureIndex: number): Promise<number | undefined> {
+        return (await this.entityTable.getNumber(proceduralTextureIndex, "double:Tiling.Z"))
+    }
+    
+    async getAllTiling_Z(): Promise<number[] | undefined> {
+        return (await this.entityTable.getNumberArray("double:Tiling.Z"))
+    }
+    
+    async getMaterialIndex(proceduralTextureIndex: number): Promise<number | undefined> {
+        return await this.entityTable.getNumber(proceduralTextureIndex, "index:Vim.Material:Material")
+    }
+    
+    async getAllMaterialIndex(): Promise<number[] | undefined> {
+        return await this.entityTable.getNumberArray("index:Vim.Material:Material")
+    }
+    
+    async getMaterial(proceduralTextureIndex: number): Promise<IMaterial | undefined> {
+        const index = await this.getMaterialIndex(proceduralTextureIndex)
+        
+        if (index === undefined) {
+            return undefined
+        }
+        
+        return await this.document.material?.get(index)
+    }
+    
+    async getColor1TextureIndex(proceduralTextureIndex: number): Promise<number | undefined> {
+        return await this.entityTable.getNumber(proceduralTextureIndex, "index:Vim.Asset:Color1Texture")
+    }
+    
+    async getAllColor1TextureIndex(): Promise<number[] | undefined> {
+        return await this.entityTable.getNumberArray("index:Vim.Asset:Color1Texture")
+    }
+    
+    async getColor1Texture(proceduralTextureIndex: number): Promise<IAsset | undefined> {
+        const index = await this.getColor1TextureIndex(proceduralTextureIndex)
+        
+        if (index === undefined) {
+            return undefined
+        }
+        
+        return await this.document.asset?.get(index)
+    }
+    
+    async getColor2TextureIndex(proceduralTextureIndex: number): Promise<number | undefined> {
+        return await this.entityTable.getNumber(proceduralTextureIndex, "index:Vim.Asset:Color2Texture")
+    }
+    
+    async getAllColor2TextureIndex(): Promise<number[] | undefined> {
+        return await this.entityTable.getNumberArray("index:Vim.Asset:Color2Texture")
+    }
+    
+    async getColor2Texture(proceduralTextureIndex: number): Promise<IAsset | undefined> {
+        const index = await this.getColor2TextureIndex(proceduralTextureIndex)
+        
+        if (index === undefined) {
+            return undefined
+        }
+        
+        return await this.document.asset?.get(index)
+    }
+    
+    async getColor1MapIndex(proceduralTextureIndex: number): Promise<number | undefined> {
+        return await this.entityTable.getNumber(proceduralTextureIndex, "index:Vim.ProceduralTexture:Color1Map")
+    }
+    
+    async getAllColor1MapIndex(): Promise<number[] | undefined> {
+        return await this.entityTable.getNumberArray("index:Vim.ProceduralTexture:Color1Map")
+    }
+    
+    async getColor1Map(proceduralTextureIndex: number): Promise<IProceduralTexture | undefined> {
+        const index = await this.getColor1MapIndex(proceduralTextureIndex)
+        
+        if (index === undefined) {
+            return undefined
+        }
+        
+        return await this.document.proceduralTexture?.get(index)
+    }
+    
+    async getColor2MapIndex(proceduralTextureIndex: number): Promise<number | undefined> {
+        return await this.entityTable.getNumber(proceduralTextureIndex, "index:Vim.ProceduralTexture:Color2Map")
+    }
+    
+    async getAllColor2MapIndex(): Promise<number[] | undefined> {
+        return await this.entityTable.getNumberArray("index:Vim.ProceduralTexture:Color2Map")
+    }
+    
+    async getColor2Map(proceduralTextureIndex: number): Promise<IProceduralTexture | undefined> {
+        const index = await this.getColor2MapIndex(proceduralTextureIndex)
+        
+        if (index === undefined) {
+            return undefined
+        }
+        
+        return await this.document.proceduralTexture?.get(index)
+    }
+    
+}
+
 export interface IMaterialInElement {
     index: number
     area?: number
@@ -10821,6 +11633,7 @@ export class VimDocument {
     levelInView: ILevelInViewTable | undefined
     camera: ICameraTable | undefined
     material: IMaterialTable | undefined
+    proceduralTexture: IProceduralTextureTable | undefined
     materialInElement: IMaterialInElementTable | undefined
     compoundStructureLayer: ICompoundStructureLayerTable | undefined
     compoundStructure: ICompoundStructureTable | undefined
@@ -10892,6 +11705,7 @@ export class VimDocument {
         doc.levelInView = await LevelInViewTable.createFromDocument(doc)
         doc.camera = await CameraTable.createFromDocument(doc)
         doc.material = await MaterialTable.createFromDocument(doc)
+        doc.proceduralTexture = await ProceduralTextureTable.createFromDocument(doc)
         doc.materialInElement = await MaterialInElementTable.createFromDocument(doc)
         doc.compoundStructureLayer = await CompoundStructureLayerTable.createFromDocument(doc)
         doc.compoundStructure = await CompoundStructureTable.createFromDocument(doc)

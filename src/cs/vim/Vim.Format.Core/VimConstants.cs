@@ -53,6 +53,7 @@ namespace Vim.Format
         public const string Warning = "Vim.Warning";
         public const string ElementInWarning = "Vim.ElementInWarning";
         public const string MaterialInElement = "Vim.MaterialInElement";
+        public const string ProceduralTexture = "Vim.ProceduralTexture";
         public const string BasePoint = "Vim.BasePoint";
         public const string PhaseFilter = "Vim.PhaseFilter";
         public const string Grid = "Vim.Grid";

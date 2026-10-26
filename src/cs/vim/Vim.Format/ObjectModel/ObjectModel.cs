@@ -20,6 +20,7 @@ namespace Vim.Format.ObjectModel
             //   Vim.Material__double:AppearanceColor.Z
             //   Vim.Material__double:Metalness
             //   Vim.Material__double:Reflectivity
+            //   Vim.ProceduralTexture (new table: solid procedural textures, filled only by materials=realistic+textures)
             public const string v5_8_0 = "5.8.0";
 
             // Schema additions
@@ -1482,6 +1483,151 @@ namespace Vim.Format.ObjectModel
 
         /// <summary>The reflectivity facing the viewer (F0), in [0..1] (Revit: Reflectivity > Direct, or the F0 value). 0 when the appearance gives none.</summary>
         public double Reflectivity;
+    }
+
+    /// <summary>
+    /// A solid ("3D") procedural texture in a material's colour or bump slot (realistic materials with textures, schema
+    /// 5.8.0): Revit's Marble, Noise, Speckle, Waves and Wood maps, and the Advanced Wood appearance. These are not images;
+    /// a renderer draws them from these settings at each point of the surface, in model coordinates (feet). Values are
+    /// Revit's own (colours as stored, sRGB in [0..1]); only distances are converted to feet. A setting the kind does not
+    /// use is 0.
+    /// </summary>
+    [TableName(TableNames.ProceduralTexture)]
+    public partial class ProceduralTexture : Entity
+    {
+        /// <summary>The material whose slot holds the map.</summary>
+        public Relation<Material> _Material;
+
+        /// <summary>"Color" or "Bump".</summary>
+        public string Slot;
+
+        /// <summary>"Marble", "Noise", "Speckle", "Wave", "Wood" or "AdvancedWood".</summary>
+        public string Kind;
+
+        /// <summary>The map's colour 1 (Advanced Wood: the early wood colour).</summary>
+        public double Color1_X;
+        public double Color1_Y;
+        public double Color1_Z;
+        public DVector3 Color1
+        {
+            get => new DVector3(Color1_X, Color1_Y, Color1_Z);
+            set => (Color1_X, Color1_Y, Color1_Z) = value;
+        }
+
+        /// <summary>The map's colour 2 (Advanced Wood: the late wood colour, manual or early colour ^ LateColorPower).</summary>
+        public double Color2_X;
+        public double Color2_Y;
+        public double Color2_Z;
+        public DVector3 Color2
+        {
+            get => new DVector3(Color2_X, Color2_Y, Color2_Z);
+            set => (Color2_X, Color2_Y, Color2_Z) = value;
+        }
+
+        /// <summary>An image connected to colour 1 (it replaces the colour), laid with the material's texture coordinates.</summary>
+        public Relation<Asset> _Color1Texture;
+
+        /// <summary>An image connected to colour 2.</summary>
+        public Relation<Asset> _Color2Texture;
+
+        /// <summary>A procedural texture connected to colour 1.</summary>
+        public Relation<ProceduralTexture> _Color1Map;
+
+        /// <summary>A procedural texture connected to colour 2.</summary>
+        public Relation<ProceduralTexture> _Color2Map;
+
+        /// <summary>
+        /// The map's size in feet: Marble vein spacing (Revit's Size is in metres), Noise size, Speckle size (Revit's Size
+        /// x 5.7), Wood and Advanced Wood ring thickness. Wave: Revit's wave radius value, as stored.
+        /// </summary>
+        public double Size;
+
+        /// <summary>Marble: vein width, as a fraction of the spacing.</summary>
+        public double Width;
+
+        /// <summary>Noise: 0 regular, 1 fractal, 2 turbulence.</summary>
+        public int NoiseType;
+
+        /// <summary>Noise: the number of fractal levels.</summary>
+        public double Levels;
+
+        /// <summary>Noise and Wave: the phase.</summary>
+        public double Phase;
+
+        /// <summary>Noise: the low threshold, in [0..1].</summary>
+        public double ThresholdLow;
+
+        /// <summary>Noise: the high threshold, in [0..1].</summary>
+        public double ThresholdHigh;
+
+        /// <summary>Wave: the number of wave sets.</summary>
+        public int WaveSets;
+
+        /// <summary>Wave: the shortest wave length, in feet.</summary>
+        public double WaveLengthMin;
+
+        /// <summary>Wave: the longest wave length, in feet.</summary>
+        public double WaveLengthMax;
+
+        /// <summary>Wave: the amplitude.</summary>
+        public double Amplitude;
+
+        /// <summary>Wave: Revit's distribution, 1 = 3D (spherical waves), 0 = 2D (circular waves).</summary>
+        public int Distribution;
+
+        /// <summary>Wave: the random seed.</summary>
+        public int Seed;
+
+        /// <summary>Wood: the radial noise.</summary>
+        public double RadialNoise;
+
+        /// <summary>Wood: the axial noise.</summary>
+        public double AxialNoise;
+
+        /// <summary>Advanced Wood: the late wood share of each ring, in [0..1].</summary>
+        public double LatewoodRatio;
+
+        /// <summary>Advanced Wood: the sharpness of the early wood edge, in [0..1].</summary>
+        public double EarlywoodSharpness;
+
+        /// <summary>Advanced Wood: the sharpness of the late wood edge, in [0..1].</summary>
+        public double LatewoodSharpness;
+
+        /// <summary>Advanced Wood: the late colour power (late = early ^ power, when no manual late colour).</summary>
+        public double LateColorPower;
+
+        /// <summary>Advanced Wood: 1 when the late wood colour is set by hand.</summary>
+        public int UseManualLateColor;
+
+        /// <summary>The map's offset, in feet.</summary>
+        public double Offset_X;
+        public double Offset_Y;
+        public double Offset_Z;
+        public DVector3 Offset
+        {
+            get => new DVector3(Offset_X, Offset_Y, Offset_Z);
+            set => (Offset_X, Offset_Y, Offset_Z) = value;
+        }
+
+        /// <summary>The map's rotation about X, Y and Z, in degrees.</summary>
+        public double Angle_X;
+        public double Angle_Y;
+        public double Angle_Z;
+        public DVector3 Angle
+        {
+            get => new DVector3(Angle_X, Angle_Y, Angle_Z);
+            set => (Angle_X, Angle_Y, Angle_Z) = value;
+        }
+
+        /// <summary>The map's tiling along X, Y and Z.</summary>
+        public double Tiling_X = 1;
+        public double Tiling_Y = 1;
+        public double Tiling_Z = 1;
+        public DVector3 Tiling
+        {
+            get => new DVector3(Tiling_X, Tiling_Y, Tiling_Z);
+            set => (Tiling_X, Tiling_Y, Tiling_Z) = value;
+        }
     }
 
     /// <summary>
