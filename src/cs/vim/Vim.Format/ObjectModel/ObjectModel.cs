@@ -1497,7 +1497,9 @@ namespace Vim.Format.ObjectModel
     /// 9.84 ft wall per map (materials torture model, walls MR03-MR08 and MR20, 2026-10-26):
     /// - Marble Size: Revit's value READS AS METRES (Size 1 = veins 3.33 ft apart, MR03); stored in feet (x 3.2808).
     /// - Speckle Size: Revit's value x 5.7 is the speck lattice in feet (Size 0.04 = 0.23 ft, MR05); stored in feet.
-    /// - Noise Size, Wood Thickness, Wave lengths, Advanced Wood ring thickness: read as feet (MR04, MR08, MR07, MR20); as is.
+    /// - Noise Size, Wood Thickness, Wave lengths: read as feet (MR04, MR08, MR07); as is.
+    /// - Advanced Wood ring thickness: Revit's API gives a distance (1 = 1 cm), but Revit draws one ring per foot for 1
+    ///   (MR20): the raw number is stored, read as feet.
     /// - Wave radius: Revit's value as stored (not used to draw).
     /// - Offsets: feet (Revit's distance properties converted from their own unit). Angles: degrees, as stored.
     /// </summary>
