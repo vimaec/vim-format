@@ -21246,7 +21246,17 @@ export interface ISunAndShadowSettings {
     altitude?: number
     azimuth?: number
     relativeToView?: boolean
+    latitude?: number
+    longitude?: number
+    timeZone?: number
+    projectLocationName?: string
+    usesGroundPlane?: boolean
+    castShadows?: boolean
+    sunlightIntensity?: number
+    shadowIntensity?: number
     
+    groundPlaneLevelIndex?: number
+    groundPlaneLevel?: ILevel
     viewIndex?: number
     view?: IView
 }
@@ -21276,7 +21286,26 @@ export interface ISunAndShadowSettingsTable {
     getAllAzimuth(): Promise<number[] | undefined>
     getRelativeToView(sunAndShadowSettingsIndex: number): Promise<boolean | undefined>
     getAllRelativeToView(): Promise<boolean[] | undefined>
+    getLatitude(sunAndShadowSettingsIndex: number): Promise<number | undefined>
+    getAllLatitude(): Promise<number[] | undefined>
+    getLongitude(sunAndShadowSettingsIndex: number): Promise<number | undefined>
+    getAllLongitude(): Promise<number[] | undefined>
+    getTimeZone(sunAndShadowSettingsIndex: number): Promise<number | undefined>
+    getAllTimeZone(): Promise<number[] | undefined>
+    getProjectLocationName(sunAndShadowSettingsIndex: number): Promise<string | undefined>
+    getAllProjectLocationName(): Promise<string[] | undefined>
+    getUsesGroundPlane(sunAndShadowSettingsIndex: number): Promise<boolean | undefined>
+    getAllUsesGroundPlane(): Promise<boolean[] | undefined>
+    getCastShadows(sunAndShadowSettingsIndex: number): Promise<boolean | undefined>
+    getAllCastShadows(): Promise<boolean[] | undefined>
+    getSunlightIntensity(sunAndShadowSettingsIndex: number): Promise<number | undefined>
+    getAllSunlightIntensity(): Promise<number[] | undefined>
+    getShadowIntensity(sunAndShadowSettingsIndex: number): Promise<number | undefined>
+    getAllShadowIntensity(): Promise<number[] | undefined>
     
+    getGroundPlaneLevelIndex(sunAndShadowSettingsIndex: number): Promise<number | undefined>
+    getAllGroundPlaneLevelIndex(): Promise<number[] | undefined>
+    getGroundPlaneLevel(sunAndShadowSettingsIndex: number): Promise<ILevel | undefined>
     getViewIndex(sunAndShadowSettingsIndex: number): Promise<number | undefined>
     getAllViewIndex(): Promise<number[] | undefined>
     getView(sunAndShadowSettingsIndex: number): Promise<IView | undefined>
@@ -21294,7 +21323,17 @@ export class SunAndShadowSettings implements ISunAndShadowSettings {
     altitude?: number
     azimuth?: number
     relativeToView?: boolean
+    latitude?: number
+    longitude?: number
+    timeZone?: number
+    projectLocationName?: string
+    usesGroundPlane?: boolean
+    castShadows?: boolean
+    sunlightIntensity?: number
+    shadowIntensity?: number
     
+    groundPlaneLevelIndex?: number
+    groundPlaneLevel?: ILevel
     viewIndex?: number
     view?: IView
     
@@ -21313,6 +21352,15 @@ export class SunAndShadowSettings implements ISunAndShadowSettings {
             table.getAltitude(index).then(v => result.altitude = v),
             table.getAzimuth(index).then(v => result.azimuth = v),
             table.getRelativeToView(index).then(v => result.relativeToView = v),
+            table.getLatitude(index).then(v => result.latitude = v),
+            table.getLongitude(index).then(v => result.longitude = v),
+            table.getTimeZone(index).then(v => result.timeZone = v),
+            table.getProjectLocationName(index).then(v => result.projectLocationName = v),
+            table.getUsesGroundPlane(index).then(v => result.usesGroundPlane = v),
+            table.getCastShadows(index).then(v => result.castShadows = v),
+            table.getSunlightIntensity(index).then(v => result.sunlightIntensity = v),
+            table.getShadowIntensity(index).then(v => result.shadowIntensity = v),
+            table.getGroundPlaneLevelIndex(index).then(v => result.groundPlaneLevelIndex = v),
             table.getViewIndex(index).then(v => result.viewIndex = v),
         ])
         
@@ -21359,6 +21407,15 @@ export class SunAndShadowSettingsTable implements ISunAndShadowSettingsTable {
         let altitude: number[] | undefined
         let azimuth: number[] | undefined
         let relativeToView: boolean[] | undefined
+        let latitude: number[] | undefined
+        let longitude: number[] | undefined
+        let timeZone: number[] | undefined
+        let projectLocationName: string[] | undefined
+        let usesGroundPlane: boolean[] | undefined
+        let castShadows: boolean[] | undefined
+        let sunlightIntensity: number[] | undefined
+        let shadowIntensity: number[] | undefined
+        let groundPlaneLevelIndex: number[] | undefined
         let viewIndex: number[] | undefined
         
         await Promise.all([
@@ -21372,6 +21429,15 @@ export class SunAndShadowSettingsTable implements ISunAndShadowSettingsTable {
             (async () => { altitude = (await localTable.getNumberArray("double:Altitude")) })(),
             (async () => { azimuth = (await localTable.getNumberArray("double:Azimuth")) })(),
             (async () => { relativeToView = (await localTable.getBooleanArray("byte:RelativeToView")) })(),
+            (async () => { latitude = (await localTable.getNumberArray("double:Latitude")) })(),
+            (async () => { longitude = (await localTable.getNumberArray("double:Longitude")) })(),
+            (async () => { timeZone = (await localTable.getNumberArray("double:TimeZone")) })(),
+            (async () => { projectLocationName = (await localTable.getStringArray("string:ProjectLocationName")) })(),
+            (async () => { usesGroundPlane = (await localTable.getBooleanArray("byte:UsesGroundPlane")) })(),
+            (async () => { castShadows = (await localTable.getBooleanArray("byte:CastShadows")) })(),
+            (async () => { sunlightIntensity = (await localTable.getNumberArray("int:SunlightIntensity")) })(),
+            (async () => { shadowIntensity = (await localTable.getNumberArray("int:ShadowIntensity")) })(),
+            (async () => { groundPlaneLevelIndex = (await localTable.getNumberArray("index:Vim.Level:GroundPlaneLevel")) })(),
             (async () => { viewIndex = (await localTable.getNumberArray("index:Vim.View:View")) })(),
         ])
         
@@ -21391,6 +21457,15 @@ export class SunAndShadowSettingsTable implements ISunAndShadowSettingsTable {
                 altitude: altitude ? altitude[i] : undefined,
                 azimuth: azimuth ? azimuth[i] : undefined,
                 relativeToView: relativeToView ? relativeToView[i] : undefined,
+                latitude: latitude ? latitude[i] : undefined,
+                longitude: longitude ? longitude[i] : undefined,
+                timeZone: timeZone ? timeZone[i] : undefined,
+                projectLocationName: projectLocationName ? projectLocationName[i] : undefined,
+                usesGroundPlane: usesGroundPlane ? usesGroundPlane[i] : undefined,
+                castShadows: castShadows ? castShadows[i] : undefined,
+                sunlightIntensity: sunlightIntensity ? sunlightIntensity[i] : undefined,
+                shadowIntensity: shadowIntensity ? shadowIntensity[i] : undefined,
+                groundPlaneLevelIndex: groundPlaneLevelIndex ? groundPlaneLevelIndex[i] : undefined,
                 viewIndex: viewIndex ? viewIndex[i] : undefined
             })
         }
@@ -21476,6 +21551,88 @@ export class SunAndShadowSettingsTable implements ISunAndShadowSettingsTable {
     
     async getAllRelativeToView(): Promise<boolean[] | undefined> {
         return (await this.entityTable.getBooleanArray("byte:RelativeToView"))
+    }
+    
+    async getLatitude(sunAndShadowSettingsIndex: number): Promise<number | undefined> {
+        return (await this.entityTable.getNumber(sunAndShadowSettingsIndex, "double:Latitude"))
+    }
+    
+    async getAllLatitude(): Promise<number[] | undefined> {
+        return (await this.entityTable.getNumberArray("double:Latitude"))
+    }
+    
+    async getLongitude(sunAndShadowSettingsIndex: number): Promise<number | undefined> {
+        return (await this.entityTable.getNumber(sunAndShadowSettingsIndex, "double:Longitude"))
+    }
+    
+    async getAllLongitude(): Promise<number[] | undefined> {
+        return (await this.entityTable.getNumberArray("double:Longitude"))
+    }
+    
+    async getTimeZone(sunAndShadowSettingsIndex: number): Promise<number | undefined> {
+        return (await this.entityTable.getNumber(sunAndShadowSettingsIndex, "double:TimeZone"))
+    }
+    
+    async getAllTimeZone(): Promise<number[] | undefined> {
+        return (await this.entityTable.getNumberArray("double:TimeZone"))
+    }
+    
+    async getProjectLocationName(sunAndShadowSettingsIndex: number): Promise<string | undefined> {
+        return (await this.entityTable.getString(sunAndShadowSettingsIndex, "string:ProjectLocationName"))
+    }
+    
+    async getAllProjectLocationName(): Promise<string[] | undefined> {
+        return (await this.entityTable.getStringArray("string:ProjectLocationName"))
+    }
+    
+    async getUsesGroundPlane(sunAndShadowSettingsIndex: number): Promise<boolean | undefined> {
+        return (await this.entityTable.getBoolean(sunAndShadowSettingsIndex, "byte:UsesGroundPlane"))
+    }
+    
+    async getAllUsesGroundPlane(): Promise<boolean[] | undefined> {
+        return (await this.entityTable.getBooleanArray("byte:UsesGroundPlane"))
+    }
+    
+    async getCastShadows(sunAndShadowSettingsIndex: number): Promise<boolean | undefined> {
+        return (await this.entityTable.getBoolean(sunAndShadowSettingsIndex, "byte:CastShadows"))
+    }
+    
+    async getAllCastShadows(): Promise<boolean[] | undefined> {
+        return (await this.entityTable.getBooleanArray("byte:CastShadows"))
+    }
+    
+    async getSunlightIntensity(sunAndShadowSettingsIndex: number): Promise<number | undefined> {
+        return (await this.entityTable.getNumber(sunAndShadowSettingsIndex, "int:SunlightIntensity"))
+    }
+    
+    async getAllSunlightIntensity(): Promise<number[] | undefined> {
+        return (await this.entityTable.getNumberArray("int:SunlightIntensity"))
+    }
+    
+    async getShadowIntensity(sunAndShadowSettingsIndex: number): Promise<number | undefined> {
+        return (await this.entityTable.getNumber(sunAndShadowSettingsIndex, "int:ShadowIntensity"))
+    }
+    
+    async getAllShadowIntensity(): Promise<number[] | undefined> {
+        return (await this.entityTable.getNumberArray("int:ShadowIntensity"))
+    }
+    
+    async getGroundPlaneLevelIndex(sunAndShadowSettingsIndex: number): Promise<number | undefined> {
+        return await this.entityTable.getNumber(sunAndShadowSettingsIndex, "index:Vim.Level:GroundPlaneLevel")
+    }
+    
+    async getAllGroundPlaneLevelIndex(): Promise<number[] | undefined> {
+        return await this.entityTable.getNumberArray("index:Vim.Level:GroundPlaneLevel")
+    }
+    
+    async getGroundPlaneLevel(sunAndShadowSettingsIndex: number): Promise<ILevel | undefined> {
+        const index = await this.getGroundPlaneLevelIndex(sunAndShadowSettingsIndex)
+        
+        if (index === undefined) {
+            return undefined
+        }
+        
+        return await this.document.level?.get(index)
     }
     
     async getViewIndex(sunAndShadowSettingsIndex: number): Promise<number | undefined> {

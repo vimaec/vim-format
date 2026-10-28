@@ -32246,7 +32246,17 @@ namespace Vim
         double mAltitude;
         double mAzimuth;
         bool mRelativeToView;
+        double mLatitude;
+        double mLongitude;
+        double mTimeZone;
+        std::string mProjectLocationName;
+        bool mUsesGroundPlane;
+        bool mCastShadows;
+        int mSunlightIntensity;
+        int mShadowIntensity;
         
+        int mGroundPlaneLevelIndex;
+        Level* mGroundPlaneLevel;
         int mViewIndex;
         View* mView;
         
@@ -32280,6 +32290,15 @@ namespace Vim
             sunAndShadowSettings->mAltitude = GetAltitude(sunAndShadowSettingsIndex);
             sunAndShadowSettings->mAzimuth = GetAzimuth(sunAndShadowSettingsIndex);
             sunAndShadowSettings->mRelativeToView = GetRelativeToView(sunAndShadowSettingsIndex);
+            sunAndShadowSettings->mLatitude = GetLatitude(sunAndShadowSettingsIndex);
+            sunAndShadowSettings->mLongitude = GetLongitude(sunAndShadowSettingsIndex);
+            sunAndShadowSettings->mTimeZone = GetTimeZone(sunAndShadowSettingsIndex);
+            sunAndShadowSettings->mProjectLocationName = GetProjectLocationName(sunAndShadowSettingsIndex);
+            sunAndShadowSettings->mUsesGroundPlane = GetUsesGroundPlane(sunAndShadowSettingsIndex);
+            sunAndShadowSettings->mCastShadows = GetCastShadows(sunAndShadowSettingsIndex);
+            sunAndShadowSettings->mSunlightIntensity = GetSunlightIntensity(sunAndShadowSettingsIndex);
+            sunAndShadowSettings->mShadowIntensity = GetShadowIntensity(sunAndShadowSettingsIndex);
+            sunAndShadowSettings->mGroundPlaneLevelIndex = GetGroundPlaneLevelIndex(sunAndShadowSettingsIndex);
             sunAndShadowSettings->mViewIndex = GetViewIndex(sunAndShadowSettingsIndex);
             return sunAndShadowSettings;
         }
@@ -32296,6 +32315,15 @@ namespace Vim
             bool existsAltitude = mEntityTable.column_exists("double:Altitude");
             bool existsAzimuth = mEntityTable.column_exists("double:Azimuth");
             bool existsRelativeToView = mEntityTable.column_exists("byte:RelativeToView");
+            bool existsLatitude = mEntityTable.column_exists("double:Latitude");
+            bool existsLongitude = mEntityTable.column_exists("double:Longitude");
+            bool existsTimeZone = mEntityTable.column_exists("double:TimeZone");
+            bool existsProjectLocationName = mEntityTable.column_exists("string:ProjectLocationName");
+            bool existsUsesGroundPlane = mEntityTable.column_exists("byte:UsesGroundPlane");
+            bool existsCastShadows = mEntityTable.column_exists("byte:CastShadows");
+            bool existsSunlightIntensity = mEntityTable.column_exists("int:SunlightIntensity");
+            bool existsShadowIntensity = mEntityTable.column_exists("int:ShadowIntensity");
+            bool existsGroundPlaneLevel = mEntityTable.column_exists("index:Vim.Level:GroundPlaneLevel");
             bool existsView = mEntityTable.column_exists("index:Vim.View:View");
             
             const auto count = GetCount();
@@ -32341,6 +32369,44 @@ namespace Vim
                 memcpy(relativeToViewData, mEntityTable.mDataColumns["byte:RelativeToView"].begin(), count * sizeof(bfast::byte));
             }
             
+            double* latitudeData = new double[count];
+            if (mEntityTable.column_exists("double:Latitude")) {
+                memcpy(latitudeData, mEntityTable.mDataColumns["double:Latitude"].begin(), count * sizeof(double));
+            }
+            
+            double* longitudeData = new double[count];
+            if (mEntityTable.column_exists("double:Longitude")) {
+                memcpy(longitudeData, mEntityTable.mDataColumns["double:Longitude"].begin(), count * sizeof(double));
+            }
+            
+            double* timeZoneData = new double[count];
+            if (mEntityTable.column_exists("double:TimeZone")) {
+                memcpy(timeZoneData, mEntityTable.mDataColumns["double:TimeZone"].begin(), count * sizeof(double));
+            }
+            
+            const std::vector<int>& projectLocationNameData = mEntityTable.column_exists("string:ProjectLocationName") ? mEntityTable.mStringColumns["string:ProjectLocationName"] : std::vector<int>();
+            
+            bfast::byte* usesGroundPlaneData = new bfast::byte[count];
+            if (mEntityTable.column_exists("byte:UsesGroundPlane")) {
+                memcpy(usesGroundPlaneData, mEntityTable.mDataColumns["byte:UsesGroundPlane"].begin(), count * sizeof(bfast::byte));
+            }
+            
+            bfast::byte* castShadowsData = new bfast::byte[count];
+            if (mEntityTable.column_exists("byte:CastShadows")) {
+                memcpy(castShadowsData, mEntityTable.mDataColumns["byte:CastShadows"].begin(), count * sizeof(bfast::byte));
+            }
+            
+            int* sunlightIntensityData = new int[count];
+            if (mEntityTable.column_exists("int:SunlightIntensity")) {
+                memcpy(sunlightIntensityData, mEntityTable.mDataColumns["int:SunlightIntensity"].begin(), count * sizeof(int));
+            }
+            
+            int* shadowIntensityData = new int[count];
+            if (mEntityTable.column_exists("int:ShadowIntensity")) {
+                memcpy(shadowIntensityData, mEntityTable.mDataColumns["int:ShadowIntensity"].begin(), count * sizeof(int));
+            }
+            
+            const std::vector<int>& groundPlaneLevelData = mEntityTable.column_exists("index:Vim.Level:GroundPlaneLevel") ? mEntityTable.mIndexColumns["index:Vim.Level:GroundPlaneLevel"] : std::vector<int>();
             const std::vector<int>& viewData = mEntityTable.column_exists("index:Vim.View:View") ? mEntityTable.mIndexColumns["index:Vim.View:View"] : std::vector<int>();
             
             for (int i = 0; i < count; ++i)
@@ -32367,6 +32433,23 @@ namespace Vim
                     entity.mAzimuth = azimuthData[i];
                 if (existsRelativeToView)
                     entity.mRelativeToView = relativeToViewData[i];
+                if (existsLatitude)
+                    entity.mLatitude = latitudeData[i];
+                if (existsLongitude)
+                    entity.mLongitude = longitudeData[i];
+                if (existsTimeZone)
+                    entity.mTimeZone = timeZoneData[i];
+                if (existsProjectLocationName)
+                    entity.mProjectLocationName = std::string(reinterpret_cast<const char*>(mStrings[projectLocationNameData[i]]));
+                if (existsUsesGroundPlane)
+                    entity.mUsesGroundPlane = usesGroundPlaneData[i];
+                if (existsCastShadows)
+                    entity.mCastShadows = castShadowsData[i];
+                if (existsSunlightIntensity)
+                    entity.mSunlightIntensity = sunlightIntensityData[i];
+                if (existsShadowIntensity)
+                    entity.mShadowIntensity = shadowIntensityData[i];
+                entity.mGroundPlaneLevelIndex = existsGroundPlaneLevel ? groundPlaneLevelData[i] : -1;
                 entity.mViewIndex = existsView ? viewData[i] : -1;
                 sunAndShadowSettings->push_back(entity);
             }
@@ -32377,6 +32460,13 @@ namespace Vim
             delete[] altitudeData;
             delete[] azimuthData;
             delete[] relativeToViewData;
+            delete[] latitudeData;
+            delete[] longitudeData;
+            delete[] timeZoneData;
+            delete[] usesGroundPlaneData;
+            delete[] castShadowsData;
+            delete[] sunlightIntensityData;
+            delete[] shadowIntensityData;
             
             return sunAndShadowSettings;
         }
@@ -32663,6 +32753,243 @@ namespace Vim
             delete[] relativeToViewData;
             
             return result;
+        }
+        
+        double GetLatitude(int sunAndShadowSettingsIndex)
+        {
+            if (sunAndShadowSettingsIndex < 0 || sunAndShadowSettingsIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("double:Latitude")) {
+                return *reinterpret_cast<double*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["double:Latitude"].begin() + sunAndShadowSettingsIndex * sizeof(double)));
+            }
+            
+            return {};
+        }
+        
+        std::vector<double>* GetAllLatitude()
+        {
+            const auto count = GetCount();
+            
+            double* latitudeData = new double[count];
+            if (mEntityTable.column_exists("double:Latitude")) {
+                memcpy(latitudeData, mEntityTable.mDataColumns["double:Latitude"].begin(), count * sizeof(double));
+            }
+            
+            std::vector<double>* result = new std::vector<double>(latitudeData, latitudeData + count);
+            
+            delete[] latitudeData;
+            
+            return result;
+        }
+        
+        double GetLongitude(int sunAndShadowSettingsIndex)
+        {
+            if (sunAndShadowSettingsIndex < 0 || sunAndShadowSettingsIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("double:Longitude")) {
+                return *reinterpret_cast<double*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["double:Longitude"].begin() + sunAndShadowSettingsIndex * sizeof(double)));
+            }
+            
+            return {};
+        }
+        
+        std::vector<double>* GetAllLongitude()
+        {
+            const auto count = GetCount();
+            
+            double* longitudeData = new double[count];
+            if (mEntityTable.column_exists("double:Longitude")) {
+                memcpy(longitudeData, mEntityTable.mDataColumns["double:Longitude"].begin(), count * sizeof(double));
+            }
+            
+            std::vector<double>* result = new std::vector<double>(longitudeData, longitudeData + count);
+            
+            delete[] longitudeData;
+            
+            return result;
+        }
+        
+        double GetTimeZone(int sunAndShadowSettingsIndex)
+        {
+            if (sunAndShadowSettingsIndex < 0 || sunAndShadowSettingsIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("double:TimeZone")) {
+                return *reinterpret_cast<double*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["double:TimeZone"].begin() + sunAndShadowSettingsIndex * sizeof(double)));
+            }
+            
+            return {};
+        }
+        
+        std::vector<double>* GetAllTimeZone()
+        {
+            const auto count = GetCount();
+            
+            double* timeZoneData = new double[count];
+            if (mEntityTable.column_exists("double:TimeZone")) {
+                memcpy(timeZoneData, mEntityTable.mDataColumns["double:TimeZone"].begin(), count * sizeof(double));
+            }
+            
+            std::vector<double>* result = new std::vector<double>(timeZoneData, timeZoneData + count);
+            
+            delete[] timeZoneData;
+            
+            return result;
+        }
+        
+        std::string GetProjectLocationName(int sunAndShadowSettingsIndex)
+        {
+            if (sunAndShadowSettingsIndex < 0 || sunAndShadowSettingsIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("string:ProjectLocationName")) {
+                return std::string(reinterpret_cast<const char*>(mStrings[mEntityTable.mStringColumns["string:ProjectLocationName"][sunAndShadowSettingsIndex]]));
+            }
+            
+            return {};
+        }
+        
+        std::vector<std::string>* GetAllProjectLocationName()
+        {
+            const auto count = GetCount();
+            
+            const std::vector<int>& projectLocationNameData = mEntityTable.column_exists("string:ProjectLocationName") ? mEntityTable.mStringColumns["string:ProjectLocationName"] : std::vector<int>();
+            
+            std::vector<std::string>* result = new std::vector<std::string>();
+            result->reserve(count);
+            
+            for (int i = 0; i < count; ++i)
+            {
+                result->push_back(std::string(reinterpret_cast<const char*>(mStrings[projectLocationNameData[i]])));
+            }
+            
+            return result;
+        }
+        
+        bool GetUsesGroundPlane(int sunAndShadowSettingsIndex)
+        {
+            if (sunAndShadowSettingsIndex < 0 || sunAndShadowSettingsIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("byte:UsesGroundPlane")) {
+                return static_cast<bool>(*reinterpret_cast<bfast::byte*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["byte:UsesGroundPlane"].begin() + sunAndShadowSettingsIndex * sizeof(bfast::byte))));
+            }
+            
+            return {};
+        }
+        
+        std::vector<bool>* GetAllUsesGroundPlane()
+        {
+            const auto count = GetCount();
+            
+            bfast::byte* usesGroundPlaneData = new bfast::byte[count];
+            if (mEntityTable.column_exists("byte:UsesGroundPlane")) {
+                memcpy(usesGroundPlaneData, mEntityTable.mDataColumns["byte:UsesGroundPlane"].begin(), count * sizeof(bfast::byte));
+            }
+            
+            std::vector<bool>* result = new std::vector<bool>(usesGroundPlaneData, usesGroundPlaneData + count);
+            
+            delete[] usesGroundPlaneData;
+            
+            return result;
+        }
+        
+        bool GetCastShadows(int sunAndShadowSettingsIndex)
+        {
+            if (sunAndShadowSettingsIndex < 0 || sunAndShadowSettingsIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("byte:CastShadows")) {
+                return static_cast<bool>(*reinterpret_cast<bfast::byte*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["byte:CastShadows"].begin() + sunAndShadowSettingsIndex * sizeof(bfast::byte))));
+            }
+            
+            return {};
+        }
+        
+        std::vector<bool>* GetAllCastShadows()
+        {
+            const auto count = GetCount();
+            
+            bfast::byte* castShadowsData = new bfast::byte[count];
+            if (mEntityTable.column_exists("byte:CastShadows")) {
+                memcpy(castShadowsData, mEntityTable.mDataColumns["byte:CastShadows"].begin(), count * sizeof(bfast::byte));
+            }
+            
+            std::vector<bool>* result = new std::vector<bool>(castShadowsData, castShadowsData + count);
+            
+            delete[] castShadowsData;
+            
+            return result;
+        }
+        
+        int GetSunlightIntensity(int sunAndShadowSettingsIndex)
+        {
+            if (sunAndShadowSettingsIndex < 0 || sunAndShadowSettingsIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("int:SunlightIntensity")) {
+                return *reinterpret_cast<int*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["int:SunlightIntensity"].begin() + sunAndShadowSettingsIndex * sizeof(int)));
+            }
+            
+            return {};
+        }
+        
+        std::vector<int>* GetAllSunlightIntensity()
+        {
+            const auto count = GetCount();
+            
+            int* sunlightIntensityData = new int[count];
+            if (mEntityTable.column_exists("int:SunlightIntensity")) {
+                memcpy(sunlightIntensityData, mEntityTable.mDataColumns["int:SunlightIntensity"].begin(), count * sizeof(int));
+            }
+            
+            std::vector<int>* result = new std::vector<int>(sunlightIntensityData, sunlightIntensityData + count);
+            
+            delete[] sunlightIntensityData;
+            
+            return result;
+        }
+        
+        int GetShadowIntensity(int sunAndShadowSettingsIndex)
+        {
+            if (sunAndShadowSettingsIndex < 0 || sunAndShadowSettingsIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("int:ShadowIntensity")) {
+                return *reinterpret_cast<int*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["int:ShadowIntensity"].begin() + sunAndShadowSettingsIndex * sizeof(int)));
+            }
+            
+            return {};
+        }
+        
+        std::vector<int>* GetAllShadowIntensity()
+        {
+            const auto count = GetCount();
+            
+            int* shadowIntensityData = new int[count];
+            if (mEntityTable.column_exists("int:ShadowIntensity")) {
+                memcpy(shadowIntensityData, mEntityTable.mDataColumns["int:ShadowIntensity"].begin(), count * sizeof(int));
+            }
+            
+            std::vector<int>* result = new std::vector<int>(shadowIntensityData, shadowIntensityData + count);
+            
+            delete[] shadowIntensityData;
+            
+            return result;
+        }
+        
+        int GetGroundPlaneLevelIndex(int sunAndShadowSettingsIndex)
+        {
+            if (!mEntityTable.column_exists("index:Vim.Level:GroundPlaneLevel")) {
+                return -1;
+            }
+            
+            if (sunAndShadowSettingsIndex < 0 || sunAndShadowSettingsIndex >= GetCount())
+                return -1;
+            
+            return mEntityTable.mIndexColumns["index:Vim.Level:GroundPlaneLevel"][sunAndShadowSettingsIndex];
         }
         
         int GetViewIndex(int sunAndShadowSettingsIndex)

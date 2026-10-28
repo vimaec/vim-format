@@ -3396,10 +3396,13 @@ namespace Vim.Format.ObjectModel {
     // AUTO-GENERATED
     public partial class SunAndShadowSettings
     {
+        public Vim.Format.ObjectModel.Level GroundPlaneLevel => _GroundPlaneLevel?.Value;
+        public int GroundPlaneLevelIndex => _GroundPlaneLevel?.Index ?? EntityRelation.None;
         public Vim.Format.ObjectModel.View View => _View?.Value;
         public int ViewIndex => _View?.Index ?? EntityRelation.None;
         public SunAndShadowSettings()
         {
+            _GroundPlaneLevel = new Relation<Vim.Format.ObjectModel.Level>();
             _View = new Relation<Vim.Format.ObjectModel.View>();
         }
         
@@ -3419,6 +3422,15 @@ namespace Vim.Format.ObjectModel {
                     (Altitude == other.Altitude) &&
                     (Azimuth == other.Azimuth) &&
                     (RelativeToView == other.RelativeToView) &&
+                    (Latitude == other.Latitude) &&
+                    (Longitude == other.Longitude) &&
+                    (TimeZone == other.TimeZone) &&
+                    (ProjectLocationName == other.ProjectLocationName) &&
+                    (UsesGroundPlane == other.UsesGroundPlane) &&
+                    (CastShadows == other.CastShadows) &&
+                    (SunlightIntensity == other.SunlightIntensity) &&
+                    (ShadowIntensity == other.ShadowIntensity) &&
+                    (_GroundPlaneLevel?.Index == other._GroundPlaneLevel?.Index) &&
                     (_View?.Index == other._View?.Index);
                 if (!fieldsAreEqual)
                 {
@@ -7561,6 +7573,24 @@ namespace Vim.Format.ObjectModel {
         public Double GetSunAndShadowSettingsAzimuth(int index, Double defaultValue = default) => SunAndShadowSettingsAzimuth?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
         public IArray<Boolean> SunAndShadowSettingsRelativeToView { get; }
         public Boolean GetSunAndShadowSettingsRelativeToView(int index, Boolean defaultValue = default) => SunAndShadowSettingsRelativeToView?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Double> SunAndShadowSettingsLatitude { get; }
+        public Double GetSunAndShadowSettingsLatitude(int index, Double defaultValue = default) => SunAndShadowSettingsLatitude?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Double> SunAndShadowSettingsLongitude { get; }
+        public Double GetSunAndShadowSettingsLongitude(int index, Double defaultValue = default) => SunAndShadowSettingsLongitude?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Double> SunAndShadowSettingsTimeZone { get; }
+        public Double GetSunAndShadowSettingsTimeZone(int index, Double defaultValue = default) => SunAndShadowSettingsTimeZone?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<String> SunAndShadowSettingsProjectLocationName { get; }
+        public String GetSunAndShadowSettingsProjectLocationName(int index, String defaultValue = "") => SunAndShadowSettingsProjectLocationName?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Boolean> SunAndShadowSettingsUsesGroundPlane { get; }
+        public Boolean GetSunAndShadowSettingsUsesGroundPlane(int index, Boolean defaultValue = default) => SunAndShadowSettingsUsesGroundPlane?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Boolean> SunAndShadowSettingsCastShadows { get; }
+        public Boolean GetSunAndShadowSettingsCastShadows(int index, Boolean defaultValue = default) => SunAndShadowSettingsCastShadows?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Int32> SunAndShadowSettingsSunlightIntensity { get; }
+        public Int32 GetSunAndShadowSettingsSunlightIntensity(int index, Int32 defaultValue = default) => SunAndShadowSettingsSunlightIntensity?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Int32> SunAndShadowSettingsShadowIntensity { get; }
+        public Int32 GetSunAndShadowSettingsShadowIntensity(int index, Int32 defaultValue = default) => SunAndShadowSettingsShadowIntensity?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<int> SunAndShadowSettingsGroundPlaneLevelIndex { get; }
+        public int GetSunAndShadowSettingsGroundPlaneLevelIndex(int index) => SunAndShadowSettingsGroundPlaneLevelIndex?.ElementAtOrDefault(index, EntityRelation.None) ?? EntityRelation.None;
         public IArray<int> SunAndShadowSettingsViewIndex { get; }
         public int GetSunAndShadowSettingsViewIndex(int index) => SunAndShadowSettingsViewIndex?.ElementAtOrDefault(index, EntityRelation.None) ?? EntityRelation.None;
         public int NumSunAndShadowSettings => SunAndShadowSettingsEntityTable?.NumRows ?? 0;
@@ -7581,6 +7611,15 @@ namespace Vim.Format.ObjectModel {
             r.Altitude = SunAndShadowSettingsAltitude.ElementAtOrDefault(n);
             r.Azimuth = SunAndShadowSettingsAzimuth.ElementAtOrDefault(n);
             r.RelativeToView = SunAndShadowSettingsRelativeToView.ElementAtOrDefault(n);
+            r.Latitude = SunAndShadowSettingsLatitude.ElementAtOrDefault(n);
+            r.Longitude = SunAndShadowSettingsLongitude.ElementAtOrDefault(n);
+            r.TimeZone = SunAndShadowSettingsTimeZone.ElementAtOrDefault(n);
+            r.ProjectLocationName = SunAndShadowSettingsProjectLocationName.ElementAtOrDefault(n);
+            r.UsesGroundPlane = SunAndShadowSettingsUsesGroundPlane.ElementAtOrDefault(n);
+            r.CastShadows = SunAndShadowSettingsCastShadows.ElementAtOrDefault(n);
+            r.SunlightIntensity = SunAndShadowSettingsSunlightIntensity.ElementAtOrDefault(n);
+            r.ShadowIntensity = SunAndShadowSettingsShadowIntensity.ElementAtOrDefault(n);
+            r._GroundPlaneLevel = new Relation<Vim.Format.ObjectModel.Level>(GetSunAndShadowSettingsGroundPlaneLevelIndex(n), GetLevel);
             r._View = new Relation<Vim.Format.ObjectModel.View>(GetSunAndShadowSettingsViewIndex(n), GetView);
             return r;
         }
@@ -8898,6 +8937,14 @@ namespace Vim.Format.ObjectModel {
             SunAndShadowSettingsAltitude = SunAndShadowSettingsEntityTable?.GetDataColumnValues<Double>("double:Altitude") ?? Array.Empty<Double>().ToIArray();
             SunAndShadowSettingsAzimuth = SunAndShadowSettingsEntityTable?.GetDataColumnValues<Double>("double:Azimuth") ?? Array.Empty<Double>().ToIArray();
             SunAndShadowSettingsRelativeToView = SunAndShadowSettingsEntityTable?.GetDataColumnValues<Boolean>("byte:RelativeToView") ?? Array.Empty<Boolean>().ToIArray();
+            SunAndShadowSettingsLatitude = SunAndShadowSettingsEntityTable?.GetDataColumnValues<Double>("double:Latitude") ?? Array.Empty<Double>().ToIArray();
+            SunAndShadowSettingsLongitude = SunAndShadowSettingsEntityTable?.GetDataColumnValues<Double>("double:Longitude") ?? Array.Empty<Double>().ToIArray();
+            SunAndShadowSettingsTimeZone = SunAndShadowSettingsEntityTable?.GetDataColumnValues<Double>("double:TimeZone") ?? Array.Empty<Double>().ToIArray();
+            SunAndShadowSettingsProjectLocationName = SunAndShadowSettingsEntityTable?.GetStringColumnValues("string:ProjectLocationName") ?? Array.Empty<String>().ToIArray();
+            SunAndShadowSettingsUsesGroundPlane = SunAndShadowSettingsEntityTable?.GetDataColumnValues<Boolean>("byte:UsesGroundPlane") ?? Array.Empty<Boolean>().ToIArray();
+            SunAndShadowSettingsCastShadows = SunAndShadowSettingsEntityTable?.GetDataColumnValues<Boolean>("byte:CastShadows") ?? Array.Empty<Boolean>().ToIArray();
+            SunAndShadowSettingsSunlightIntensity = SunAndShadowSettingsEntityTable?.GetDataColumnValues<Int32>("int:SunlightIntensity") ?? Array.Empty<Int32>().ToIArray();
+            SunAndShadowSettingsShadowIntensity = SunAndShadowSettingsEntityTable?.GetDataColumnValues<Int32>("int:ShadowIntensity") ?? Array.Empty<Int32>().ToIArray();
             ExportRevisionVimRevision = ExportRevisionEntityTable?.GetStringColumnValues("string:VimRevision") ?? Array.Empty<String>().ToIArray();
             ExportRevisionKind = ExportRevisionEntityTable?.GetDataColumnValues<Int32>("int:Kind") ?? Array.Empty<Int32>().ToIArray();
             ExportRevisionGenerator = ExportRevisionEntityTable?.GetStringColumnValues("string:Generator") ?? Array.Empty<String>().ToIArray();
@@ -9133,6 +9180,7 @@ namespace Vim.Format.ObjectModel {
             LightTypeFamilyTypeIndex = LightTypeEntityTable?.GetIndexColumnValues("index:Vim.FamilyType:FamilyType") ?? Array.Empty<int>().ToIArray();
             LightSourceLightTypeIndex = LightSourceEntityTable?.GetIndexColumnValues("index:Vim.LightType:LightType") ?? Array.Empty<int>().ToIArray();
             LightSourceElementIndex = LightSourceEntityTable?.GetIndexColumnValues("index:Vim.Element:Element") ?? Array.Empty<int>().ToIArray();
+            SunAndShadowSettingsGroundPlaneLevelIndex = SunAndShadowSettingsEntityTable?.GetIndexColumnValues("index:Vim.Level:GroundPlaneLevel") ?? Array.Empty<int>().ToIArray();
             SunAndShadowSettingsViewIndex = SunAndShadowSettingsEntityTable?.GetIndexColumnValues("index:Vim.View:View") ?? Array.Empty<int>().ToIArray();
             ExportRevisionBimDocumentIndex = ExportRevisionEntityTable?.GetIndexColumnValues("index:Vim.BimDocument:BimDocument") ?? Array.Empty<int>().ToIArray();
             ElementInExportRevisionExportRevisionIndex = ElementInExportRevisionEntityTable?.GetIndexColumnValues("index:Vim.ExportRevision:ExportRevision") ?? Array.Empty<int>().ToIArray();
@@ -15882,6 +15930,15 @@ namespace Vim.Format.ObjectModel {
             Column_Altitude = GetDataColumnValues<Double>("double:Altitude") ?? Array.Empty<Double>();
             Column_Azimuth = GetDataColumnValues<Double>("double:Azimuth") ?? Array.Empty<Double>();
             Column_RelativeToView = GetDataColumnValues<Boolean>("byte:RelativeToView") ?? Array.Empty<Boolean>();
+            Column_Latitude = GetDataColumnValues<Double>("double:Latitude") ?? Array.Empty<Double>();
+            Column_Longitude = GetDataColumnValues<Double>("double:Longitude") ?? Array.Empty<Double>();
+            Column_TimeZone = GetDataColumnValues<Double>("double:TimeZone") ?? Array.Empty<Double>();
+            Column_ProjectLocationName = GetStringColumnValues("string:ProjectLocationName") ?? Array.Empty<String>();
+            Column_UsesGroundPlane = GetDataColumnValues<Boolean>("byte:UsesGroundPlane") ?? Array.Empty<Boolean>();
+            Column_CastShadows = GetDataColumnValues<Boolean>("byte:CastShadows") ?? Array.Empty<Boolean>();
+            Column_SunlightIntensity = GetDataColumnValues<Int32>("int:SunlightIntensity") ?? Array.Empty<Int32>();
+            Column_ShadowIntensity = GetDataColumnValues<Int32>("int:ShadowIntensity") ?? Array.Empty<Int32>();
+            Column_GroundPlaneLevelIndex = GetIndexColumnValues("index:Vim.Level:GroundPlaneLevel") ?? Array.Empty<int>();
             Column_ViewIndex = GetIndexColumnValues("index:Vim.View:View") ?? Array.Empty<int>();
         }
         
@@ -15905,6 +15962,26 @@ namespace Vim.Format.ObjectModel {
         public Double GetAzimuth(int index, Double @default = default) => Column_Azimuth.ElementAtOrDefault(index, @default);
         public Boolean[] Column_RelativeToView { get; }
         public Boolean GetRelativeToView(int index, Boolean @default = default) => Column_RelativeToView.ElementAtOrDefault(index, @default);
+        public Double[] Column_Latitude { get; }
+        public Double GetLatitude(int index, Double @default = default) => Column_Latitude.ElementAtOrDefault(index, @default);
+        public Double[] Column_Longitude { get; }
+        public Double GetLongitude(int index, Double @default = default) => Column_Longitude.ElementAtOrDefault(index, @default);
+        public Double[] Column_TimeZone { get; }
+        public Double GetTimeZone(int index, Double @default = default) => Column_TimeZone.ElementAtOrDefault(index, @default);
+        public String[] Column_ProjectLocationName { get; }
+        public String GetProjectLocationName(int index, String @default = "") => Column_ProjectLocationName.ElementAtOrDefault(index, @default);
+        public Boolean[] Column_UsesGroundPlane { get; }
+        public Boolean GetUsesGroundPlane(int index, Boolean @default = default) => Column_UsesGroundPlane.ElementAtOrDefault(index, @default);
+        public Boolean[] Column_CastShadows { get; }
+        public Boolean GetCastShadows(int index, Boolean @default = default) => Column_CastShadows.ElementAtOrDefault(index, @default);
+        public Int32[] Column_SunlightIntensity { get; }
+        public Int32 GetSunlightIntensity(int index, Int32 @default = default) => Column_SunlightIntensity.ElementAtOrDefault(index, @default);
+        public Int32[] Column_ShadowIntensity { get; }
+        public Int32 GetShadowIntensity(int index, Int32 @default = default) => Column_ShadowIntensity.ElementAtOrDefault(index, @default);
+        public int[] Column_GroundPlaneLevelIndex { get; }
+        public int GetGroundPlaneLevelIndex(int index) => Column_GroundPlaneLevelIndex.ElementAtOrDefault(index, EntityRelation.None);
+        public Level GetGroundPlaneLevel(int index) => _GetReferencedGroundPlaneLevel(GetGroundPlaneLevelIndex(index));
+        private Level _GetReferencedGroundPlaneLevel(int referencedIndex) => ParentTableSet.GetLevel(referencedIndex);
         public int[] Column_ViewIndex { get; }
         public int GetViewIndex(int index) => Column_ViewIndex.ElementAtOrDefault(index, EntityRelation.None);
         public View GetView(int index) => _GetReferencedView(GetViewIndex(index));
@@ -15925,6 +16002,15 @@ namespace Vim.Format.ObjectModel {
             r.Altitude = GetAltitude(index);
             r.Azimuth = GetAzimuth(index);
             r.RelativeToView = GetRelativeToView(index);
+            r.Latitude = GetLatitude(index);
+            r.Longitude = GetLongitude(index);
+            r.TimeZone = GetTimeZone(index);
+            r.ProjectLocationName = GetProjectLocationName(index);
+            r.UsesGroundPlane = GetUsesGroundPlane(index);
+            r.CastShadows = GetCastShadows(index);
+            r.SunlightIntensity = GetSunlightIntensity(index);
+            r.ShadowIntensity = GetShadowIntensity(index);
+            r._GroundPlaneLevel = new Relation<Vim.Format.ObjectModel.Level>(GetGroundPlaneLevelIndex(index), _GetReferencedGroundPlaneLevel);
             r._View = new Relation<Vim.Format.ObjectModel.View>(GetViewIndex(index), _GetReferencedView);
             return r;
         }
@@ -21203,6 +21289,51 @@ namespace Vim.Format.ObjectModel {
                 var columnData = new Boolean[entityCount];
                 for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].RelativeToView; }
                 tb.AddDataColumn("byte:RelativeToView", columnData);
+            }
+            {
+                var columnData = new Double[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].Latitude; }
+                tb.AddDataColumn("double:Latitude", columnData);
+            }
+            {
+                var columnData = new Double[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].Longitude; }
+                tb.AddDataColumn("double:Longitude", columnData);
+            }
+            {
+                var columnData = new Double[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].TimeZone; }
+                tb.AddDataColumn("double:TimeZone", columnData);
+            }
+            {
+                var columnData = new String[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].ProjectLocationName; }
+                tb.AddStringColumn("string:ProjectLocationName", columnData);
+            }
+            {
+                var columnData = new Boolean[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].UsesGroundPlane; }
+                tb.AddDataColumn("byte:UsesGroundPlane", columnData);
+            }
+            {
+                var columnData = new Boolean[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].CastShadows; }
+                tb.AddDataColumn("byte:CastShadows", columnData);
+            }
+            {
+                var columnData = new Int32[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].SunlightIntensity; }
+                tb.AddDataColumn("int:SunlightIntensity", columnData);
+            }
+            {
+                var columnData = new Int32[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].ShadowIntensity; }
+                tb.AddDataColumn("int:ShadowIntensity", columnData);
+            }
+            {
+                var columnData = new int[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i]._GroundPlaneLevel?.Index ?? EntityRelation.None; }
+                tb.AddIndexColumn("index:Vim.Level:GroundPlaneLevel", columnData);
             }
             {
                 var columnData = new int[entityCount];

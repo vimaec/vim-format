@@ -238,5 +238,18 @@
       "Vim.Element__int:LocationSource",
       "Vim.Shape__int:Kind"
     ]
+  },
+  "5.19.0 to 5.20.0": {
+    "Added": [
+      "Vim.SunAndShadowSettings__byte:CastShadows",
+      "Vim.SunAndShadowSettings__byte:UsesGroundPlane",
+      "Vim.SunAndShadowSettings__double:Latitude",
+      "Vim.SunAndShadowSettings__double:Longitude",
+      "Vim.SunAndShadowSettings__double:TimeZone",
+      "Vim.SunAndShadowSettings__index:Vim.Level:GroundPlaneLevel",
+      "Vim.SunAndShadowSettings__int:ShadowIntensity",
+      "Vim.SunAndShadowSettings__int:SunlightIntensity",
+      "Vim.SunAndShadowSettings__string:ProjectLocationName"
+    ]
   }
 }
