@@ -264,6 +264,7 @@ namespace Vim.Format.ObjectModel
                 ValidateDomain(nameof(material.AppearanceImageFade), material.AppearanceImageFade, 0d, 1d, index);
                 ValidateDomain(nameof(material.AppearanceTransparency), material.AppearanceTransparency, 0d, 1d, index);
                 ValidateDomain(nameof(material.Roughness), material.Roughness, 0d, 1d, index);
+                ValidateDVector3Domain(nameof(material.AppearanceColor), material.AppearanceColor, DVector3.Zero, DVector3.One, index);
                 ValidateDomain(nameof(material.Metalness), material.Metalness, 0d, 1d, index);
                 ValidateDomain(nameof(material.Reflectivity), material.Reflectivity, 0d, 1d, index);
             }

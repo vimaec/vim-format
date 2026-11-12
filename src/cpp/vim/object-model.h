@@ -94,6 +94,8 @@ namespace Vim
     class CameraTable;
     class Material;
     class MaterialTable;
+    class ProceduralTexture;
+    class ProceduralTextureTable;
     class MaterialInElement;
     class MaterialInElementTable;
     class CompoundStructureLayer;
@@ -243,6 +245,7 @@ namespace Vim
         LevelInViewTable* mLevelInView;
         CameraTable* mCamera;
         MaterialTable* mMaterial;
+        ProceduralTextureTable* mProceduralTexture;
         MaterialInElementTable* mMaterialInElement;
         CompoundStructureLayerTable* mCompoundStructureLayer;
         CompoundStructureTable* mCompoundStructure;
@@ -18554,6 +18557,1592 @@ namespace Vim
         return new MaterialTable(scene.mEntityTables["Vim.Material"], scene.mStrings);
     }
     
+    class ProceduralTexture
+    {
+    public:
+        int mIndex;
+        std::string mSlot;
+        std::string mKind;
+        double mColor1_X;
+        double mColor1_Y;
+        double mColor1_Z;
+        double mColor2_X;
+        double mColor2_Y;
+        double mColor2_Z;
+        double mSize;
+        double mWidth;
+        int mNoiseType;
+        double mLevels;
+        double mPhase;
+        double mThresholdLow;
+        double mThresholdHigh;
+        int mWaveSets;
+        double mWaveLengthMin;
+        double mWaveLengthMax;
+        double mAmplitude;
+        int mDistribution;
+        int mSeed;
+        double mRadialNoise;
+        double mAxialNoise;
+        double mLatewoodRatio;
+        double mEarlywoodSharpness;
+        double mLatewoodSharpness;
+        double mLateColorPower;
+        int mUseManualLateColor;
+        double mOffset_X;
+        double mOffset_Y;
+        double mOffset_Z;
+        double mAngle_X;
+        double mAngle_Y;
+        double mAngle_Z;
+        double mTiling_X;
+        double mTiling_Y;
+        double mTiling_Z;
+        
+        int mMaterialIndex;
+        Material* mMaterial;
+        int mColor1TextureIndex;
+        Asset* mColor1Texture;
+        int mColor2TextureIndex;
+        Asset* mColor2Texture;
+        int mColor1MapIndex;
+        ProceduralTexture* mColor1Map;
+        int mColor2MapIndex;
+        ProceduralTexture* mColor2Map;
+        
+        ProceduralTexture() {}
+    };
+    
+    class ProceduralTextureTable
+    {
+        EntityTable& mEntityTable;
+        std::vector<const bfast::byte*>& mStrings;
+    public:
+        ProceduralTextureTable(EntityTable& entityTable, std::vector<const bfast::byte*>& strings):
+            mEntityTable(entityTable), mStrings(strings) {}
+        
+        size_t GetCount()
+        {
+            return mEntityTable.get_count();
+        }
+        
+        ProceduralTexture* Get(int proceduralTextureIndex)
+        {
+            ProceduralTexture* proceduralTexture = new ProceduralTexture();
+            proceduralTexture->mIndex = proceduralTextureIndex;
+            proceduralTexture->mSlot = GetSlot(proceduralTextureIndex);
+            proceduralTexture->mKind = GetKind(proceduralTextureIndex);
+            proceduralTexture->mColor1_X = GetColor1_X(proceduralTextureIndex);
+            proceduralTexture->mColor1_Y = GetColor1_Y(proceduralTextureIndex);
+            proceduralTexture->mColor1_Z = GetColor1_Z(proceduralTextureIndex);
+            proceduralTexture->mColor2_X = GetColor2_X(proceduralTextureIndex);
+            proceduralTexture->mColor2_Y = GetColor2_Y(proceduralTextureIndex);
+            proceduralTexture->mColor2_Z = GetColor2_Z(proceduralTextureIndex);
+            proceduralTexture->mSize = GetSize(proceduralTextureIndex);
+            proceduralTexture->mWidth = GetWidth(proceduralTextureIndex);
+            proceduralTexture->mNoiseType = GetNoiseType(proceduralTextureIndex);
+            proceduralTexture->mLevels = GetLevels(proceduralTextureIndex);
+            proceduralTexture->mPhase = GetPhase(proceduralTextureIndex);
+            proceduralTexture->mThresholdLow = GetThresholdLow(proceduralTextureIndex);
+            proceduralTexture->mThresholdHigh = GetThresholdHigh(proceduralTextureIndex);
+            proceduralTexture->mWaveSets = GetWaveSets(proceduralTextureIndex);
+            proceduralTexture->mWaveLengthMin = GetWaveLengthMin(proceduralTextureIndex);
+            proceduralTexture->mWaveLengthMax = GetWaveLengthMax(proceduralTextureIndex);
+            proceduralTexture->mAmplitude = GetAmplitude(proceduralTextureIndex);
+            proceduralTexture->mDistribution = GetDistribution(proceduralTextureIndex);
+            proceduralTexture->mSeed = GetSeed(proceduralTextureIndex);
+            proceduralTexture->mRadialNoise = GetRadialNoise(proceduralTextureIndex);
+            proceduralTexture->mAxialNoise = GetAxialNoise(proceduralTextureIndex);
+            proceduralTexture->mLatewoodRatio = GetLatewoodRatio(proceduralTextureIndex);
+            proceduralTexture->mEarlywoodSharpness = GetEarlywoodSharpness(proceduralTextureIndex);
+            proceduralTexture->mLatewoodSharpness = GetLatewoodSharpness(proceduralTextureIndex);
+            proceduralTexture->mLateColorPower = GetLateColorPower(proceduralTextureIndex);
+            proceduralTexture->mUseManualLateColor = GetUseManualLateColor(proceduralTextureIndex);
+            proceduralTexture->mOffset_X = GetOffset_X(proceduralTextureIndex);
+            proceduralTexture->mOffset_Y = GetOffset_Y(proceduralTextureIndex);
+            proceduralTexture->mOffset_Z = GetOffset_Z(proceduralTextureIndex);
+            proceduralTexture->mAngle_X = GetAngle_X(proceduralTextureIndex);
+            proceduralTexture->mAngle_Y = GetAngle_Y(proceduralTextureIndex);
+            proceduralTexture->mAngle_Z = GetAngle_Z(proceduralTextureIndex);
+            proceduralTexture->mTiling_X = GetTiling_X(proceduralTextureIndex);
+            proceduralTexture->mTiling_Y = GetTiling_Y(proceduralTextureIndex);
+            proceduralTexture->mTiling_Z = GetTiling_Z(proceduralTextureIndex);
+            proceduralTexture->mMaterialIndex = GetMaterialIndex(proceduralTextureIndex);
+            proceduralTexture->mColor1TextureIndex = GetColor1TextureIndex(proceduralTextureIndex);
+            proceduralTexture->mColor2TextureIndex = GetColor2TextureIndex(proceduralTextureIndex);
+            proceduralTexture->mColor1MapIndex = GetColor1MapIndex(proceduralTextureIndex);
+            proceduralTexture->mColor2MapIndex = GetColor2MapIndex(proceduralTextureIndex);
+            return proceduralTexture;
+        }
+        
+        std::vector<ProceduralTexture>* GetAll()
+        {
+            bool existsSlot = mEntityTable.column_exists("string:Slot");
+            bool existsKind = mEntityTable.column_exists("string:Kind");
+            bool existsColor1_X = mEntityTable.column_exists("double:Color1.X");
+            bool existsColor1_Y = mEntityTable.column_exists("double:Color1.Y");
+            bool existsColor1_Z = mEntityTable.column_exists("double:Color1.Z");
+            bool existsColor2_X = mEntityTable.column_exists("double:Color2.X");
+            bool existsColor2_Y = mEntityTable.column_exists("double:Color2.Y");
+            bool existsColor2_Z = mEntityTable.column_exists("double:Color2.Z");
+            bool existsSize = mEntityTable.column_exists("double:Size");
+            bool existsWidth = mEntityTable.column_exists("double:Width");
+            bool existsNoiseType = mEntityTable.column_exists("int:NoiseType");
+            bool existsLevels = mEntityTable.column_exists("double:Levels");
+            bool existsPhase = mEntityTable.column_exists("double:Phase");
+            bool existsThresholdLow = mEntityTable.column_exists("double:ThresholdLow");
+            bool existsThresholdHigh = mEntityTable.column_exists("double:ThresholdHigh");
+            bool existsWaveSets = mEntityTable.column_exists("int:WaveSets");
+            bool existsWaveLengthMin = mEntityTable.column_exists("double:WaveLengthMin");
+            bool existsWaveLengthMax = mEntityTable.column_exists("double:WaveLengthMax");
+            bool existsAmplitude = mEntityTable.column_exists("double:Amplitude");
+            bool existsDistribution = mEntityTable.column_exists("int:Distribution");
+            bool existsSeed = mEntityTable.column_exists("int:Seed");
+            bool existsRadialNoise = mEntityTable.column_exists("double:RadialNoise");
+            bool existsAxialNoise = mEntityTable.column_exists("double:AxialNoise");
+            bool existsLatewoodRatio = mEntityTable.column_exists("double:LatewoodRatio");
+            bool existsEarlywoodSharpness = mEntityTable.column_exists("double:EarlywoodSharpness");
+            bool existsLatewoodSharpness = mEntityTable.column_exists("double:LatewoodSharpness");
+            bool existsLateColorPower = mEntityTable.column_exists("double:LateColorPower");
+            bool existsUseManualLateColor = mEntityTable.column_exists("int:UseManualLateColor");
+            bool existsOffset_X = mEntityTable.column_exists("double:Offset.X");
+            bool existsOffset_Y = mEntityTable.column_exists("double:Offset.Y");
+            bool existsOffset_Z = mEntityTable.column_exists("double:Offset.Z");
+            bool existsAngle_X = mEntityTable.column_exists("double:Angle.X");
+            bool existsAngle_Y = mEntityTable.column_exists("double:Angle.Y");
+            bool existsAngle_Z = mEntityTable.column_exists("double:Angle.Z");
+            bool existsTiling_X = mEntityTable.column_exists("double:Tiling.X");
+            bool existsTiling_Y = mEntityTable.column_exists("double:Tiling.Y");
+            bool existsTiling_Z = mEntityTable.column_exists("double:Tiling.Z");
+            bool existsMaterial = mEntityTable.column_exists("index:Vim.Material:Material");
+            bool existsColor1Texture = mEntityTable.column_exists("index:Vim.Asset:Color1Texture");
+            bool existsColor2Texture = mEntityTable.column_exists("index:Vim.Asset:Color2Texture");
+            bool existsColor1Map = mEntityTable.column_exists("index:Vim.ProceduralTexture:Color1Map");
+            bool existsColor2Map = mEntityTable.column_exists("index:Vim.ProceduralTexture:Color2Map");
+            
+            const auto count = GetCount();
+            
+            std::vector<ProceduralTexture>* proceduralTexture = new std::vector<ProceduralTexture>();
+            proceduralTexture->reserve(count);
+            
+            const std::vector<int>& slotData = mEntityTable.column_exists("string:Slot") ? mEntityTable.mStringColumns["string:Slot"] : std::vector<int>();
+            
+            const std::vector<int>& kindData = mEntityTable.column_exists("string:Kind") ? mEntityTable.mStringColumns["string:Kind"] : std::vector<int>();
+            
+            double* color1_XData = new double[count];
+            if (mEntityTable.column_exists("double:Color1.X")) {
+                memcpy(color1_XData, mEntityTable.mDataColumns["double:Color1.X"].begin(), count * sizeof(double));
+            }
+            
+            double* color1_YData = new double[count];
+            if (mEntityTable.column_exists("double:Color1.Y")) {
+                memcpy(color1_YData, mEntityTable.mDataColumns["double:Color1.Y"].begin(), count * sizeof(double));
+            }
+            
+            double* color1_ZData = new double[count];
+            if (mEntityTable.column_exists("double:Color1.Z")) {
+                memcpy(color1_ZData, mEntityTable.mDataColumns["double:Color1.Z"].begin(), count * sizeof(double));
+            }
+            
+            double* color2_XData = new double[count];
+            if (mEntityTable.column_exists("double:Color2.X")) {
+                memcpy(color2_XData, mEntityTable.mDataColumns["double:Color2.X"].begin(), count * sizeof(double));
+            }
+            
+            double* color2_YData = new double[count];
+            if (mEntityTable.column_exists("double:Color2.Y")) {
+                memcpy(color2_YData, mEntityTable.mDataColumns["double:Color2.Y"].begin(), count * sizeof(double));
+            }
+            
+            double* color2_ZData = new double[count];
+            if (mEntityTable.column_exists("double:Color2.Z")) {
+                memcpy(color2_ZData, mEntityTable.mDataColumns["double:Color2.Z"].begin(), count * sizeof(double));
+            }
+            
+            double* sizeData = new double[count];
+            if (mEntityTable.column_exists("double:Size")) {
+                memcpy(sizeData, mEntityTable.mDataColumns["double:Size"].begin(), count * sizeof(double));
+            }
+            
+            double* widthData = new double[count];
+            if (mEntityTable.column_exists("double:Width")) {
+                memcpy(widthData, mEntityTable.mDataColumns["double:Width"].begin(), count * sizeof(double));
+            }
+            
+            int* noiseTypeData = new int[count];
+            if (mEntityTable.column_exists("int:NoiseType")) {
+                memcpy(noiseTypeData, mEntityTable.mDataColumns["int:NoiseType"].begin(), count * sizeof(int));
+            }
+            
+            double* levelsData = new double[count];
+            if (mEntityTable.column_exists("double:Levels")) {
+                memcpy(levelsData, mEntityTable.mDataColumns["double:Levels"].begin(), count * sizeof(double));
+            }
+            
+            double* phaseData = new double[count];
+            if (mEntityTable.column_exists("double:Phase")) {
+                memcpy(phaseData, mEntityTable.mDataColumns["double:Phase"].begin(), count * sizeof(double));
+            }
+            
+            double* thresholdLowData = new double[count];
+            if (mEntityTable.column_exists("double:ThresholdLow")) {
+                memcpy(thresholdLowData, mEntityTable.mDataColumns["double:ThresholdLow"].begin(), count * sizeof(double));
+            }
+            
+            double* thresholdHighData = new double[count];
+            if (mEntityTable.column_exists("double:ThresholdHigh")) {
+                memcpy(thresholdHighData, mEntityTable.mDataColumns["double:ThresholdHigh"].begin(), count * sizeof(double));
+            }
+            
+            int* waveSetsData = new int[count];
+            if (mEntityTable.column_exists("int:WaveSets")) {
+                memcpy(waveSetsData, mEntityTable.mDataColumns["int:WaveSets"].begin(), count * sizeof(int));
+            }
+            
+            double* waveLengthMinData = new double[count];
+            if (mEntityTable.column_exists("double:WaveLengthMin")) {
+                memcpy(waveLengthMinData, mEntityTable.mDataColumns["double:WaveLengthMin"].begin(), count * sizeof(double));
+            }
+            
+            double* waveLengthMaxData = new double[count];
+            if (mEntityTable.column_exists("double:WaveLengthMax")) {
+                memcpy(waveLengthMaxData, mEntityTable.mDataColumns["double:WaveLengthMax"].begin(), count * sizeof(double));
+            }
+            
+            double* amplitudeData = new double[count];
+            if (mEntityTable.column_exists("double:Amplitude")) {
+                memcpy(amplitudeData, mEntityTable.mDataColumns["double:Amplitude"].begin(), count * sizeof(double));
+            }
+            
+            int* distributionData = new int[count];
+            if (mEntityTable.column_exists("int:Distribution")) {
+                memcpy(distributionData, mEntityTable.mDataColumns["int:Distribution"].begin(), count * sizeof(int));
+            }
+            
+            int* seedData = new int[count];
+            if (mEntityTable.column_exists("int:Seed")) {
+                memcpy(seedData, mEntityTable.mDataColumns["int:Seed"].begin(), count * sizeof(int));
+            }
+            
+            double* radialNoiseData = new double[count];
+            if (mEntityTable.column_exists("double:RadialNoise")) {
+                memcpy(radialNoiseData, mEntityTable.mDataColumns["double:RadialNoise"].begin(), count * sizeof(double));
+            }
+            
+            double* axialNoiseData = new double[count];
+            if (mEntityTable.column_exists("double:AxialNoise")) {
+                memcpy(axialNoiseData, mEntityTable.mDataColumns["double:AxialNoise"].begin(), count * sizeof(double));
+            }
+            
+            double* latewoodRatioData = new double[count];
+            if (mEntityTable.column_exists("double:LatewoodRatio")) {
+                memcpy(latewoodRatioData, mEntityTable.mDataColumns["double:LatewoodRatio"].begin(), count * sizeof(double));
+            }
+            
+            double* earlywoodSharpnessData = new double[count];
+            if (mEntityTable.column_exists("double:EarlywoodSharpness")) {
+                memcpy(earlywoodSharpnessData, mEntityTable.mDataColumns["double:EarlywoodSharpness"].begin(), count * sizeof(double));
+            }
+            
+            double* latewoodSharpnessData = new double[count];
+            if (mEntityTable.column_exists("double:LatewoodSharpness")) {
+                memcpy(latewoodSharpnessData, mEntityTable.mDataColumns["double:LatewoodSharpness"].begin(), count * sizeof(double));
+            }
+            
+            double* lateColorPowerData = new double[count];
+            if (mEntityTable.column_exists("double:LateColorPower")) {
+                memcpy(lateColorPowerData, mEntityTable.mDataColumns["double:LateColorPower"].begin(), count * sizeof(double));
+            }
+            
+            int* useManualLateColorData = new int[count];
+            if (mEntityTable.column_exists("int:UseManualLateColor")) {
+                memcpy(useManualLateColorData, mEntityTable.mDataColumns["int:UseManualLateColor"].begin(), count * sizeof(int));
+            }
+            
+            double* offset_XData = new double[count];
+            if (mEntityTable.column_exists("double:Offset.X")) {
+                memcpy(offset_XData, mEntityTable.mDataColumns["double:Offset.X"].begin(), count * sizeof(double));
+            }
+            
+            double* offset_YData = new double[count];
+            if (mEntityTable.column_exists("double:Offset.Y")) {
+                memcpy(offset_YData, mEntityTable.mDataColumns["double:Offset.Y"].begin(), count * sizeof(double));
+            }
+            
+            double* offset_ZData = new double[count];
+            if (mEntityTable.column_exists("double:Offset.Z")) {
+                memcpy(offset_ZData, mEntityTable.mDataColumns["double:Offset.Z"].begin(), count * sizeof(double));
+            }
+            
+            double* angle_XData = new double[count];
+            if (mEntityTable.column_exists("double:Angle.X")) {
+                memcpy(angle_XData, mEntityTable.mDataColumns["double:Angle.X"].begin(), count * sizeof(double));
+            }
+            
+            double* angle_YData = new double[count];
+            if (mEntityTable.column_exists("double:Angle.Y")) {
+                memcpy(angle_YData, mEntityTable.mDataColumns["double:Angle.Y"].begin(), count * sizeof(double));
+            }
+            
+            double* angle_ZData = new double[count];
+            if (mEntityTable.column_exists("double:Angle.Z")) {
+                memcpy(angle_ZData, mEntityTable.mDataColumns["double:Angle.Z"].begin(), count * sizeof(double));
+            }
+            
+            double* tiling_XData = new double[count];
+            if (mEntityTable.column_exists("double:Tiling.X")) {
+                memcpy(tiling_XData, mEntityTable.mDataColumns["double:Tiling.X"].begin(), count * sizeof(double));
+            }
+            
+            double* tiling_YData = new double[count];
+            if (mEntityTable.column_exists("double:Tiling.Y")) {
+                memcpy(tiling_YData, mEntityTable.mDataColumns["double:Tiling.Y"].begin(), count * sizeof(double));
+            }
+            
+            double* tiling_ZData = new double[count];
+            if (mEntityTable.column_exists("double:Tiling.Z")) {
+                memcpy(tiling_ZData, mEntityTable.mDataColumns["double:Tiling.Z"].begin(), count * sizeof(double));
+            }
+            
+            const std::vector<int>& materialData = mEntityTable.column_exists("index:Vim.Material:Material") ? mEntityTable.mIndexColumns["index:Vim.Material:Material"] : std::vector<int>();
+            const std::vector<int>& color1TextureData = mEntityTable.column_exists("index:Vim.Asset:Color1Texture") ? mEntityTable.mIndexColumns["index:Vim.Asset:Color1Texture"] : std::vector<int>();
+            const std::vector<int>& color2TextureData = mEntityTable.column_exists("index:Vim.Asset:Color2Texture") ? mEntityTable.mIndexColumns["index:Vim.Asset:Color2Texture"] : std::vector<int>();
+            const std::vector<int>& color1MapData = mEntityTable.column_exists("index:Vim.ProceduralTexture:Color1Map") ? mEntityTable.mIndexColumns["index:Vim.ProceduralTexture:Color1Map"] : std::vector<int>();
+            const std::vector<int>& color2MapData = mEntityTable.column_exists("index:Vim.ProceduralTexture:Color2Map") ? mEntityTable.mIndexColumns["index:Vim.ProceduralTexture:Color2Map"] : std::vector<int>();
+            
+            for (int i = 0; i < count; ++i)
+            {
+                ProceduralTexture entity;
+                entity.mIndex = i;
+                if (existsSlot)
+                    entity.mSlot = std::string(reinterpret_cast<const char*>(mStrings[slotData[i]]));
+                if (existsKind)
+                    entity.mKind = std::string(reinterpret_cast<const char*>(mStrings[kindData[i]]));
+                if (existsColor1_X)
+                    entity.mColor1_X = color1_XData[i];
+                if (existsColor1_Y)
+                    entity.mColor1_Y = color1_YData[i];
+                if (existsColor1_Z)
+                    entity.mColor1_Z = color1_ZData[i];
+                if (existsColor2_X)
+                    entity.mColor2_X = color2_XData[i];
+                if (existsColor2_Y)
+                    entity.mColor2_Y = color2_YData[i];
+                if (existsColor2_Z)
+                    entity.mColor2_Z = color2_ZData[i];
+                if (existsSize)
+                    entity.mSize = sizeData[i];
+                if (existsWidth)
+                    entity.mWidth = widthData[i];
+                if (existsNoiseType)
+                    entity.mNoiseType = noiseTypeData[i];
+                if (existsLevels)
+                    entity.mLevels = levelsData[i];
+                if (existsPhase)
+                    entity.mPhase = phaseData[i];
+                if (existsThresholdLow)
+                    entity.mThresholdLow = thresholdLowData[i];
+                if (existsThresholdHigh)
+                    entity.mThresholdHigh = thresholdHighData[i];
+                if (existsWaveSets)
+                    entity.mWaveSets = waveSetsData[i];
+                if (existsWaveLengthMin)
+                    entity.mWaveLengthMin = waveLengthMinData[i];
+                if (existsWaveLengthMax)
+                    entity.mWaveLengthMax = waveLengthMaxData[i];
+                if (existsAmplitude)
+                    entity.mAmplitude = amplitudeData[i];
+                if (existsDistribution)
+                    entity.mDistribution = distributionData[i];
+                if (existsSeed)
+                    entity.mSeed = seedData[i];
+                if (existsRadialNoise)
+                    entity.mRadialNoise = radialNoiseData[i];
+                if (existsAxialNoise)
+                    entity.mAxialNoise = axialNoiseData[i];
+                if (existsLatewoodRatio)
+                    entity.mLatewoodRatio = latewoodRatioData[i];
+                if (existsEarlywoodSharpness)
+                    entity.mEarlywoodSharpness = earlywoodSharpnessData[i];
+                if (existsLatewoodSharpness)
+                    entity.mLatewoodSharpness = latewoodSharpnessData[i];
+                if (existsLateColorPower)
+                    entity.mLateColorPower = lateColorPowerData[i];
+                if (existsUseManualLateColor)
+                    entity.mUseManualLateColor = useManualLateColorData[i];
+                if (existsOffset_X)
+                    entity.mOffset_X = offset_XData[i];
+                if (existsOffset_Y)
+                    entity.mOffset_Y = offset_YData[i];
+                if (existsOffset_Z)
+                    entity.mOffset_Z = offset_ZData[i];
+                if (existsAngle_X)
+                    entity.mAngle_X = angle_XData[i];
+                if (existsAngle_Y)
+                    entity.mAngle_Y = angle_YData[i];
+                if (existsAngle_Z)
+                    entity.mAngle_Z = angle_ZData[i];
+                if (existsTiling_X)
+                    entity.mTiling_X = tiling_XData[i];
+                if (existsTiling_Y)
+                    entity.mTiling_Y = tiling_YData[i];
+                if (existsTiling_Z)
+                    entity.mTiling_Z = tiling_ZData[i];
+                entity.mMaterialIndex = existsMaterial ? materialData[i] : -1;
+                entity.mColor1TextureIndex = existsColor1Texture ? color1TextureData[i] : -1;
+                entity.mColor2TextureIndex = existsColor2Texture ? color2TextureData[i] : -1;
+                entity.mColor1MapIndex = existsColor1Map ? color1MapData[i] : -1;
+                entity.mColor2MapIndex = existsColor2Map ? color2MapData[i] : -1;
+                proceduralTexture->push_back(entity);
+            }
+            
+            delete[] color1_XData;
+            delete[] color1_YData;
+            delete[] color1_ZData;
+            delete[] color2_XData;
+            delete[] color2_YData;
+            delete[] color2_ZData;
+            delete[] sizeData;
+            delete[] widthData;
+            delete[] noiseTypeData;
+            delete[] levelsData;
+            delete[] phaseData;
+            delete[] thresholdLowData;
+            delete[] thresholdHighData;
+            delete[] waveSetsData;
+            delete[] waveLengthMinData;
+            delete[] waveLengthMaxData;
+            delete[] amplitudeData;
+            delete[] distributionData;
+            delete[] seedData;
+            delete[] radialNoiseData;
+            delete[] axialNoiseData;
+            delete[] latewoodRatioData;
+            delete[] earlywoodSharpnessData;
+            delete[] latewoodSharpnessData;
+            delete[] lateColorPowerData;
+            delete[] useManualLateColorData;
+            delete[] offset_XData;
+            delete[] offset_YData;
+            delete[] offset_ZData;
+            delete[] angle_XData;
+            delete[] angle_YData;
+            delete[] angle_ZData;
+            delete[] tiling_XData;
+            delete[] tiling_YData;
+            delete[] tiling_ZData;
+            
+            return proceduralTexture;
+        }
+        
+        std::string GetSlot(int proceduralTextureIndex)
+        {
+            if (proceduralTextureIndex < 0 || proceduralTextureIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("string:Slot")) {
+                return std::string(reinterpret_cast<const char*>(mStrings[mEntityTable.mStringColumns["string:Slot"][proceduralTextureIndex]]));
+            }
+            
+            return {};
+        }
+        
+        std::vector<std::string>* GetAllSlot()
+        {
+            const auto count = GetCount();
+            
+            const std::vector<int>& slotData = mEntityTable.column_exists("string:Slot") ? mEntityTable.mStringColumns["string:Slot"] : std::vector<int>();
+            
+            std::vector<std::string>* result = new std::vector<std::string>();
+            result->reserve(count);
+            
+            for (int i = 0; i < count; ++i)
+            {
+                result->push_back(std::string(reinterpret_cast<const char*>(mStrings[slotData[i]])));
+            }
+            
+            return result;
+        }
+        
+        std::string GetKind(int proceduralTextureIndex)
+        {
+            if (proceduralTextureIndex < 0 || proceduralTextureIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("string:Kind")) {
+                return std::string(reinterpret_cast<const char*>(mStrings[mEntityTable.mStringColumns["string:Kind"][proceduralTextureIndex]]));
+            }
+            
+            return {};
+        }
+        
+        std::vector<std::string>* GetAllKind()
+        {
+            const auto count = GetCount();
+            
+            const std::vector<int>& kindData = mEntityTable.column_exists("string:Kind") ? mEntityTable.mStringColumns["string:Kind"] : std::vector<int>();
+            
+            std::vector<std::string>* result = new std::vector<std::string>();
+            result->reserve(count);
+            
+            for (int i = 0; i < count; ++i)
+            {
+                result->push_back(std::string(reinterpret_cast<const char*>(mStrings[kindData[i]])));
+            }
+            
+            return result;
+        }
+        
+        double GetColor1_X(int proceduralTextureIndex)
+        {
+            if (proceduralTextureIndex < 0 || proceduralTextureIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("double:Color1.X")) {
+                return *reinterpret_cast<double*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["double:Color1.X"].begin() + proceduralTextureIndex * sizeof(double)));
+            }
+            
+            return {};
+        }
+        
+        std::vector<double>* GetAllColor1_X()
+        {
+            const auto count = GetCount();
+            
+            double* color1_XData = new double[count];
+            if (mEntityTable.column_exists("double:Color1.X")) {
+                memcpy(color1_XData, mEntityTable.mDataColumns["double:Color1.X"].begin(), count * sizeof(double));
+            }
+            
+            std::vector<double>* result = new std::vector<double>(color1_XData, color1_XData + count);
+            
+            delete[] color1_XData;
+            
+            return result;
+        }
+        
+        double GetColor1_Y(int proceduralTextureIndex)
+        {
+            if (proceduralTextureIndex < 0 || proceduralTextureIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("double:Color1.Y")) {
+                return *reinterpret_cast<double*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["double:Color1.Y"].begin() + proceduralTextureIndex * sizeof(double)));
+            }
+            
+            return {};
+        }
+        
+        std::vector<double>* GetAllColor1_Y()
+        {
+            const auto count = GetCount();
+            
+            double* color1_YData = new double[count];
+            if (mEntityTable.column_exists("double:Color1.Y")) {
+                memcpy(color1_YData, mEntityTable.mDataColumns["double:Color1.Y"].begin(), count * sizeof(double));
+            }
+            
+            std::vector<double>* result = new std::vector<double>(color1_YData, color1_YData + count);
+            
+            delete[] color1_YData;
+            
+            return result;
+        }
+        
+        double GetColor1_Z(int proceduralTextureIndex)
+        {
+            if (proceduralTextureIndex < 0 || proceduralTextureIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("double:Color1.Z")) {
+                return *reinterpret_cast<double*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["double:Color1.Z"].begin() + proceduralTextureIndex * sizeof(double)));
+            }
+            
+            return {};
+        }
+        
+        std::vector<double>* GetAllColor1_Z()
+        {
+            const auto count = GetCount();
+            
+            double* color1_ZData = new double[count];
+            if (mEntityTable.column_exists("double:Color1.Z")) {
+                memcpy(color1_ZData, mEntityTable.mDataColumns["double:Color1.Z"].begin(), count * sizeof(double));
+            }
+            
+            std::vector<double>* result = new std::vector<double>(color1_ZData, color1_ZData + count);
+            
+            delete[] color1_ZData;
+            
+            return result;
+        }
+        
+        double GetColor2_X(int proceduralTextureIndex)
+        {
+            if (proceduralTextureIndex < 0 || proceduralTextureIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("double:Color2.X")) {
+                return *reinterpret_cast<double*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["double:Color2.X"].begin() + proceduralTextureIndex * sizeof(double)));
+            }
+            
+            return {};
+        }
+        
+        std::vector<double>* GetAllColor2_X()
+        {
+            const auto count = GetCount();
+            
+            double* color2_XData = new double[count];
+            if (mEntityTable.column_exists("double:Color2.X")) {
+                memcpy(color2_XData, mEntityTable.mDataColumns["double:Color2.X"].begin(), count * sizeof(double));
+            }
+            
+            std::vector<double>* result = new std::vector<double>(color2_XData, color2_XData + count);
+            
+            delete[] color2_XData;
+            
+            return result;
+        }
+        
+        double GetColor2_Y(int proceduralTextureIndex)
+        {
+            if (proceduralTextureIndex < 0 || proceduralTextureIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("double:Color2.Y")) {
+                return *reinterpret_cast<double*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["double:Color2.Y"].begin() + proceduralTextureIndex * sizeof(double)));
+            }
+            
+            return {};
+        }
+        
+        std::vector<double>* GetAllColor2_Y()
+        {
+            const auto count = GetCount();
+            
+            double* color2_YData = new double[count];
+            if (mEntityTable.column_exists("double:Color2.Y")) {
+                memcpy(color2_YData, mEntityTable.mDataColumns["double:Color2.Y"].begin(), count * sizeof(double));
+            }
+            
+            std::vector<double>* result = new std::vector<double>(color2_YData, color2_YData + count);
+            
+            delete[] color2_YData;
+            
+            return result;
+        }
+        
+        double GetColor2_Z(int proceduralTextureIndex)
+        {
+            if (proceduralTextureIndex < 0 || proceduralTextureIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("double:Color2.Z")) {
+                return *reinterpret_cast<double*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["double:Color2.Z"].begin() + proceduralTextureIndex * sizeof(double)));
+            }
+            
+            return {};
+        }
+        
+        std::vector<double>* GetAllColor2_Z()
+        {
+            const auto count = GetCount();
+            
+            double* color2_ZData = new double[count];
+            if (mEntityTable.column_exists("double:Color2.Z")) {
+                memcpy(color2_ZData, mEntityTable.mDataColumns["double:Color2.Z"].begin(), count * sizeof(double));
+            }
+            
+            std::vector<double>* result = new std::vector<double>(color2_ZData, color2_ZData + count);
+            
+            delete[] color2_ZData;
+            
+            return result;
+        }
+        
+        double GetSize(int proceduralTextureIndex)
+        {
+            if (proceduralTextureIndex < 0 || proceduralTextureIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("double:Size")) {
+                return *reinterpret_cast<double*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["double:Size"].begin() + proceduralTextureIndex * sizeof(double)));
+            }
+            
+            return {};
+        }
+        
+        std::vector<double>* GetAllSize()
+        {
+            const auto count = GetCount();
+            
+            double* sizeData = new double[count];
+            if (mEntityTable.column_exists("double:Size")) {
+                memcpy(sizeData, mEntityTable.mDataColumns["double:Size"].begin(), count * sizeof(double));
+            }
+            
+            std::vector<double>* result = new std::vector<double>(sizeData, sizeData + count);
+            
+            delete[] sizeData;
+            
+            return result;
+        }
+        
+        double GetWidth(int proceduralTextureIndex)
+        {
+            if (proceduralTextureIndex < 0 || proceduralTextureIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("double:Width")) {
+                return *reinterpret_cast<double*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["double:Width"].begin() + proceduralTextureIndex * sizeof(double)));
+            }
+            
+            return {};
+        }
+        
+        std::vector<double>* GetAllWidth()
+        {
+            const auto count = GetCount();
+            
+            double* widthData = new double[count];
+            if (mEntityTable.column_exists("double:Width")) {
+                memcpy(widthData, mEntityTable.mDataColumns["double:Width"].begin(), count * sizeof(double));
+            }
+            
+            std::vector<double>* result = new std::vector<double>(widthData, widthData + count);
+            
+            delete[] widthData;
+            
+            return result;
+        }
+        
+        int GetNoiseType(int proceduralTextureIndex)
+        {
+            if (proceduralTextureIndex < 0 || proceduralTextureIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("int:NoiseType")) {
+                return *reinterpret_cast<int*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["int:NoiseType"].begin() + proceduralTextureIndex * sizeof(int)));
+            }
+            
+            return {};
+        }
+        
+        std::vector<int>* GetAllNoiseType()
+        {
+            const auto count = GetCount();
+            
+            int* noiseTypeData = new int[count];
+            if (mEntityTable.column_exists("int:NoiseType")) {
+                memcpy(noiseTypeData, mEntityTable.mDataColumns["int:NoiseType"].begin(), count * sizeof(int));
+            }
+            
+            std::vector<int>* result = new std::vector<int>(noiseTypeData, noiseTypeData + count);
+            
+            delete[] noiseTypeData;
+            
+            return result;
+        }
+        
+        double GetLevels(int proceduralTextureIndex)
+        {
+            if (proceduralTextureIndex < 0 || proceduralTextureIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("double:Levels")) {
+                return *reinterpret_cast<double*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["double:Levels"].begin() + proceduralTextureIndex * sizeof(double)));
+            }
+            
+            return {};
+        }
+        
+        std::vector<double>* GetAllLevels()
+        {
+            const auto count = GetCount();
+            
+            double* levelsData = new double[count];
+            if (mEntityTable.column_exists("double:Levels")) {
+                memcpy(levelsData, mEntityTable.mDataColumns["double:Levels"].begin(), count * sizeof(double));
+            }
+            
+            std::vector<double>* result = new std::vector<double>(levelsData, levelsData + count);
+            
+            delete[] levelsData;
+            
+            return result;
+        }
+        
+        double GetPhase(int proceduralTextureIndex)
+        {
+            if (proceduralTextureIndex < 0 || proceduralTextureIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("double:Phase")) {
+                return *reinterpret_cast<double*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["double:Phase"].begin() + proceduralTextureIndex * sizeof(double)));
+            }
+            
+            return {};
+        }
+        
+        std::vector<double>* GetAllPhase()
+        {
+            const auto count = GetCount();
+            
+            double* phaseData = new double[count];
+            if (mEntityTable.column_exists("double:Phase")) {
+                memcpy(phaseData, mEntityTable.mDataColumns["double:Phase"].begin(), count * sizeof(double));
+            }
+            
+            std::vector<double>* result = new std::vector<double>(phaseData, phaseData + count);
+            
+            delete[] phaseData;
+            
+            return result;
+        }
+        
+        double GetThresholdLow(int proceduralTextureIndex)
+        {
+            if (proceduralTextureIndex < 0 || proceduralTextureIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("double:ThresholdLow")) {
+                return *reinterpret_cast<double*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["double:ThresholdLow"].begin() + proceduralTextureIndex * sizeof(double)));
+            }
+            
+            return {};
+        }
+        
+        std::vector<double>* GetAllThresholdLow()
+        {
+            const auto count = GetCount();
+            
+            double* thresholdLowData = new double[count];
+            if (mEntityTable.column_exists("double:ThresholdLow")) {
+                memcpy(thresholdLowData, mEntityTable.mDataColumns["double:ThresholdLow"].begin(), count * sizeof(double));
+            }
+            
+            std::vector<double>* result = new std::vector<double>(thresholdLowData, thresholdLowData + count);
+            
+            delete[] thresholdLowData;
+            
+            return result;
+        }
+        
+        double GetThresholdHigh(int proceduralTextureIndex)
+        {
+            if (proceduralTextureIndex < 0 || proceduralTextureIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("double:ThresholdHigh")) {
+                return *reinterpret_cast<double*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["double:ThresholdHigh"].begin() + proceduralTextureIndex * sizeof(double)));
+            }
+            
+            return {};
+        }
+        
+        std::vector<double>* GetAllThresholdHigh()
+        {
+            const auto count = GetCount();
+            
+            double* thresholdHighData = new double[count];
+            if (mEntityTable.column_exists("double:ThresholdHigh")) {
+                memcpy(thresholdHighData, mEntityTable.mDataColumns["double:ThresholdHigh"].begin(), count * sizeof(double));
+            }
+            
+            std::vector<double>* result = new std::vector<double>(thresholdHighData, thresholdHighData + count);
+            
+            delete[] thresholdHighData;
+            
+            return result;
+        }
+        
+        int GetWaveSets(int proceduralTextureIndex)
+        {
+            if (proceduralTextureIndex < 0 || proceduralTextureIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("int:WaveSets")) {
+                return *reinterpret_cast<int*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["int:WaveSets"].begin() + proceduralTextureIndex * sizeof(int)));
+            }
+            
+            return {};
+        }
+        
+        std::vector<int>* GetAllWaveSets()
+        {
+            const auto count = GetCount();
+            
+            int* waveSetsData = new int[count];
+            if (mEntityTable.column_exists("int:WaveSets")) {
+                memcpy(waveSetsData, mEntityTable.mDataColumns["int:WaveSets"].begin(), count * sizeof(int));
+            }
+            
+            std::vector<int>* result = new std::vector<int>(waveSetsData, waveSetsData + count);
+            
+            delete[] waveSetsData;
+            
+            return result;
+        }
+        
+        double GetWaveLengthMin(int proceduralTextureIndex)
+        {
+            if (proceduralTextureIndex < 0 || proceduralTextureIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("double:WaveLengthMin")) {
+                return *reinterpret_cast<double*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["double:WaveLengthMin"].begin() + proceduralTextureIndex * sizeof(double)));
+            }
+            
+            return {};
+        }
+        
+        std::vector<double>* GetAllWaveLengthMin()
+        {
+            const auto count = GetCount();
+            
+            double* waveLengthMinData = new double[count];
+            if (mEntityTable.column_exists("double:WaveLengthMin")) {
+                memcpy(waveLengthMinData, mEntityTable.mDataColumns["double:WaveLengthMin"].begin(), count * sizeof(double));
+            }
+            
+            std::vector<double>* result = new std::vector<double>(waveLengthMinData, waveLengthMinData + count);
+            
+            delete[] waveLengthMinData;
+            
+            return result;
+        }
+        
+        double GetWaveLengthMax(int proceduralTextureIndex)
+        {
+            if (proceduralTextureIndex < 0 || proceduralTextureIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("double:WaveLengthMax")) {
+                return *reinterpret_cast<double*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["double:WaveLengthMax"].begin() + proceduralTextureIndex * sizeof(double)));
+            }
+            
+            return {};
+        }
+        
+        std::vector<double>* GetAllWaveLengthMax()
+        {
+            const auto count = GetCount();
+            
+            double* waveLengthMaxData = new double[count];
+            if (mEntityTable.column_exists("double:WaveLengthMax")) {
+                memcpy(waveLengthMaxData, mEntityTable.mDataColumns["double:WaveLengthMax"].begin(), count * sizeof(double));
+            }
+            
+            std::vector<double>* result = new std::vector<double>(waveLengthMaxData, waveLengthMaxData + count);
+            
+            delete[] waveLengthMaxData;
+            
+            return result;
+        }
+        
+        double GetAmplitude(int proceduralTextureIndex)
+        {
+            if (proceduralTextureIndex < 0 || proceduralTextureIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("double:Amplitude")) {
+                return *reinterpret_cast<double*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["double:Amplitude"].begin() + proceduralTextureIndex * sizeof(double)));
+            }
+            
+            return {};
+        }
+        
+        std::vector<double>* GetAllAmplitude()
+        {
+            const auto count = GetCount();
+            
+            double* amplitudeData = new double[count];
+            if (mEntityTable.column_exists("double:Amplitude")) {
+                memcpy(amplitudeData, mEntityTable.mDataColumns["double:Amplitude"].begin(), count * sizeof(double));
+            }
+            
+            std::vector<double>* result = new std::vector<double>(amplitudeData, amplitudeData + count);
+            
+            delete[] amplitudeData;
+            
+            return result;
+        }
+        
+        int GetDistribution(int proceduralTextureIndex)
+        {
+            if (proceduralTextureIndex < 0 || proceduralTextureIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("int:Distribution")) {
+                return *reinterpret_cast<int*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["int:Distribution"].begin() + proceduralTextureIndex * sizeof(int)));
+            }
+            
+            return {};
+        }
+        
+        std::vector<int>* GetAllDistribution()
+        {
+            const auto count = GetCount();
+            
+            int* distributionData = new int[count];
+            if (mEntityTable.column_exists("int:Distribution")) {
+                memcpy(distributionData, mEntityTable.mDataColumns["int:Distribution"].begin(), count * sizeof(int));
+            }
+            
+            std::vector<int>* result = new std::vector<int>(distributionData, distributionData + count);
+            
+            delete[] distributionData;
+            
+            return result;
+        }
+        
+        int GetSeed(int proceduralTextureIndex)
+        {
+            if (proceduralTextureIndex < 0 || proceduralTextureIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("int:Seed")) {
+                return *reinterpret_cast<int*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["int:Seed"].begin() + proceduralTextureIndex * sizeof(int)));
+            }
+            
+            return {};
+        }
+        
+        std::vector<int>* GetAllSeed()
+        {
+            const auto count = GetCount();
+            
+            int* seedData = new int[count];
+            if (mEntityTable.column_exists("int:Seed")) {
+                memcpy(seedData, mEntityTable.mDataColumns["int:Seed"].begin(), count * sizeof(int));
+            }
+            
+            std::vector<int>* result = new std::vector<int>(seedData, seedData + count);
+            
+            delete[] seedData;
+            
+            return result;
+        }
+        
+        double GetRadialNoise(int proceduralTextureIndex)
+        {
+            if (proceduralTextureIndex < 0 || proceduralTextureIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("double:RadialNoise")) {
+                return *reinterpret_cast<double*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["double:RadialNoise"].begin() + proceduralTextureIndex * sizeof(double)));
+            }
+            
+            return {};
+        }
+        
+        std::vector<double>* GetAllRadialNoise()
+        {
+            const auto count = GetCount();
+            
+            double* radialNoiseData = new double[count];
+            if (mEntityTable.column_exists("double:RadialNoise")) {
+                memcpy(radialNoiseData, mEntityTable.mDataColumns["double:RadialNoise"].begin(), count * sizeof(double));
+            }
+            
+            std::vector<double>* result = new std::vector<double>(radialNoiseData, radialNoiseData + count);
+            
+            delete[] radialNoiseData;
+            
+            return result;
+        }
+        
+        double GetAxialNoise(int proceduralTextureIndex)
+        {
+            if (proceduralTextureIndex < 0 || proceduralTextureIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("double:AxialNoise")) {
+                return *reinterpret_cast<double*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["double:AxialNoise"].begin() + proceduralTextureIndex * sizeof(double)));
+            }
+            
+            return {};
+        }
+        
+        std::vector<double>* GetAllAxialNoise()
+        {
+            const auto count = GetCount();
+            
+            double* axialNoiseData = new double[count];
+            if (mEntityTable.column_exists("double:AxialNoise")) {
+                memcpy(axialNoiseData, mEntityTable.mDataColumns["double:AxialNoise"].begin(), count * sizeof(double));
+            }
+            
+            std::vector<double>* result = new std::vector<double>(axialNoiseData, axialNoiseData + count);
+            
+            delete[] axialNoiseData;
+            
+            return result;
+        }
+        
+        double GetLatewoodRatio(int proceduralTextureIndex)
+        {
+            if (proceduralTextureIndex < 0 || proceduralTextureIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("double:LatewoodRatio")) {
+                return *reinterpret_cast<double*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["double:LatewoodRatio"].begin() + proceduralTextureIndex * sizeof(double)));
+            }
+            
+            return {};
+        }
+        
+        std::vector<double>* GetAllLatewoodRatio()
+        {
+            const auto count = GetCount();
+            
+            double* latewoodRatioData = new double[count];
+            if (mEntityTable.column_exists("double:LatewoodRatio")) {
+                memcpy(latewoodRatioData, mEntityTable.mDataColumns["double:LatewoodRatio"].begin(), count * sizeof(double));
+            }
+            
+            std::vector<double>* result = new std::vector<double>(latewoodRatioData, latewoodRatioData + count);
+            
+            delete[] latewoodRatioData;
+            
+            return result;
+        }
+        
+        double GetEarlywoodSharpness(int proceduralTextureIndex)
+        {
+            if (proceduralTextureIndex < 0 || proceduralTextureIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("double:EarlywoodSharpness")) {
+                return *reinterpret_cast<double*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["double:EarlywoodSharpness"].begin() + proceduralTextureIndex * sizeof(double)));
+            }
+            
+            return {};
+        }
+        
+        std::vector<double>* GetAllEarlywoodSharpness()
+        {
+            const auto count = GetCount();
+            
+            double* earlywoodSharpnessData = new double[count];
+            if (mEntityTable.column_exists("double:EarlywoodSharpness")) {
+                memcpy(earlywoodSharpnessData, mEntityTable.mDataColumns["double:EarlywoodSharpness"].begin(), count * sizeof(double));
+            }
+            
+            std::vector<double>* result = new std::vector<double>(earlywoodSharpnessData, earlywoodSharpnessData + count);
+            
+            delete[] earlywoodSharpnessData;
+            
+            return result;
+        }
+        
+        double GetLatewoodSharpness(int proceduralTextureIndex)
+        {
+            if (proceduralTextureIndex < 0 || proceduralTextureIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("double:LatewoodSharpness")) {
+                return *reinterpret_cast<double*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["double:LatewoodSharpness"].begin() + proceduralTextureIndex * sizeof(double)));
+            }
+            
+            return {};
+        }
+        
+        std::vector<double>* GetAllLatewoodSharpness()
+        {
+            const auto count = GetCount();
+            
+            double* latewoodSharpnessData = new double[count];
+            if (mEntityTable.column_exists("double:LatewoodSharpness")) {
+                memcpy(latewoodSharpnessData, mEntityTable.mDataColumns["double:LatewoodSharpness"].begin(), count * sizeof(double));
+            }
+            
+            std::vector<double>* result = new std::vector<double>(latewoodSharpnessData, latewoodSharpnessData + count);
+            
+            delete[] latewoodSharpnessData;
+            
+            return result;
+        }
+        
+        double GetLateColorPower(int proceduralTextureIndex)
+        {
+            if (proceduralTextureIndex < 0 || proceduralTextureIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("double:LateColorPower")) {
+                return *reinterpret_cast<double*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["double:LateColorPower"].begin() + proceduralTextureIndex * sizeof(double)));
+            }
+            
+            return {};
+        }
+        
+        std::vector<double>* GetAllLateColorPower()
+        {
+            const auto count = GetCount();
+            
+            double* lateColorPowerData = new double[count];
+            if (mEntityTable.column_exists("double:LateColorPower")) {
+                memcpy(lateColorPowerData, mEntityTable.mDataColumns["double:LateColorPower"].begin(), count * sizeof(double));
+            }
+            
+            std::vector<double>* result = new std::vector<double>(lateColorPowerData, lateColorPowerData + count);
+            
+            delete[] lateColorPowerData;
+            
+            return result;
+        }
+        
+        int GetUseManualLateColor(int proceduralTextureIndex)
+        {
+            if (proceduralTextureIndex < 0 || proceduralTextureIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("int:UseManualLateColor")) {
+                return *reinterpret_cast<int*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["int:UseManualLateColor"].begin() + proceduralTextureIndex * sizeof(int)));
+            }
+            
+            return {};
+        }
+        
+        std::vector<int>* GetAllUseManualLateColor()
+        {
+            const auto count = GetCount();
+            
+            int* useManualLateColorData = new int[count];
+            if (mEntityTable.column_exists("int:UseManualLateColor")) {
+                memcpy(useManualLateColorData, mEntityTable.mDataColumns["int:UseManualLateColor"].begin(), count * sizeof(int));
+            }
+            
+            std::vector<int>* result = new std::vector<int>(useManualLateColorData, useManualLateColorData + count);
+            
+            delete[] useManualLateColorData;
+            
+            return result;
+        }
+        
+        double GetOffset_X(int proceduralTextureIndex)
+        {
+            if (proceduralTextureIndex < 0 || proceduralTextureIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("double:Offset.X")) {
+                return *reinterpret_cast<double*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["double:Offset.X"].begin() + proceduralTextureIndex * sizeof(double)));
+            }
+            
+            return {};
+        }
+        
+        std::vector<double>* GetAllOffset_X()
+        {
+            const auto count = GetCount();
+            
+            double* offset_XData = new double[count];
+            if (mEntityTable.column_exists("double:Offset.X")) {
+                memcpy(offset_XData, mEntityTable.mDataColumns["double:Offset.X"].begin(), count * sizeof(double));
+            }
+            
+            std::vector<double>* result = new std::vector<double>(offset_XData, offset_XData + count);
+            
+            delete[] offset_XData;
+            
+            return result;
+        }
+        
+        double GetOffset_Y(int proceduralTextureIndex)
+        {
+            if (proceduralTextureIndex < 0 || proceduralTextureIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("double:Offset.Y")) {
+                return *reinterpret_cast<double*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["double:Offset.Y"].begin() + proceduralTextureIndex * sizeof(double)));
+            }
+            
+            return {};
+        }
+        
+        std::vector<double>* GetAllOffset_Y()
+        {
+            const auto count = GetCount();
+            
+            double* offset_YData = new double[count];
+            if (mEntityTable.column_exists("double:Offset.Y")) {
+                memcpy(offset_YData, mEntityTable.mDataColumns["double:Offset.Y"].begin(), count * sizeof(double));
+            }
+            
+            std::vector<double>* result = new std::vector<double>(offset_YData, offset_YData + count);
+            
+            delete[] offset_YData;
+            
+            return result;
+        }
+        
+        double GetOffset_Z(int proceduralTextureIndex)
+        {
+            if (proceduralTextureIndex < 0 || proceduralTextureIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("double:Offset.Z")) {
+                return *reinterpret_cast<double*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["double:Offset.Z"].begin() + proceduralTextureIndex * sizeof(double)));
+            }
+            
+            return {};
+        }
+        
+        std::vector<double>* GetAllOffset_Z()
+        {
+            const auto count = GetCount();
+            
+            double* offset_ZData = new double[count];
+            if (mEntityTable.column_exists("double:Offset.Z")) {
+                memcpy(offset_ZData, mEntityTable.mDataColumns["double:Offset.Z"].begin(), count * sizeof(double));
+            }
+            
+            std::vector<double>* result = new std::vector<double>(offset_ZData, offset_ZData + count);
+            
+            delete[] offset_ZData;
+            
+            return result;
+        }
+        
+        double GetAngle_X(int proceduralTextureIndex)
+        {
+            if (proceduralTextureIndex < 0 || proceduralTextureIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("double:Angle.X")) {
+                return *reinterpret_cast<double*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["double:Angle.X"].begin() + proceduralTextureIndex * sizeof(double)));
+            }
+            
+            return {};
+        }
+        
+        std::vector<double>* GetAllAngle_X()
+        {
+            const auto count = GetCount();
+            
+            double* angle_XData = new double[count];
+            if (mEntityTable.column_exists("double:Angle.X")) {
+                memcpy(angle_XData, mEntityTable.mDataColumns["double:Angle.X"].begin(), count * sizeof(double));
+            }
+            
+            std::vector<double>* result = new std::vector<double>(angle_XData, angle_XData + count);
+            
+            delete[] angle_XData;
+            
+            return result;
+        }
+        
+        double GetAngle_Y(int proceduralTextureIndex)
+        {
+            if (proceduralTextureIndex < 0 || proceduralTextureIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("double:Angle.Y")) {
+                return *reinterpret_cast<double*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["double:Angle.Y"].begin() + proceduralTextureIndex * sizeof(double)));
+            }
+            
+            return {};
+        }
+        
+        std::vector<double>* GetAllAngle_Y()
+        {
+            const auto count = GetCount();
+            
+            double* angle_YData = new double[count];
+            if (mEntityTable.column_exists("double:Angle.Y")) {
+                memcpy(angle_YData, mEntityTable.mDataColumns["double:Angle.Y"].begin(), count * sizeof(double));
+            }
+            
+            std::vector<double>* result = new std::vector<double>(angle_YData, angle_YData + count);
+            
+            delete[] angle_YData;
+            
+            return result;
+        }
+        
+        double GetAngle_Z(int proceduralTextureIndex)
+        {
+            if (proceduralTextureIndex < 0 || proceduralTextureIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("double:Angle.Z")) {
+                return *reinterpret_cast<double*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["double:Angle.Z"].begin() + proceduralTextureIndex * sizeof(double)));
+            }
+            
+            return {};
+        }
+        
+        std::vector<double>* GetAllAngle_Z()
+        {
+            const auto count = GetCount();
+            
+            double* angle_ZData = new double[count];
+            if (mEntityTable.column_exists("double:Angle.Z")) {
+                memcpy(angle_ZData, mEntityTable.mDataColumns["double:Angle.Z"].begin(), count * sizeof(double));
+            }
+            
+            std::vector<double>* result = new std::vector<double>(angle_ZData, angle_ZData + count);
+            
+            delete[] angle_ZData;
+            
+            return result;
+        }
+        
+        double GetTiling_X(int proceduralTextureIndex)
+        {
+            if (proceduralTextureIndex < 0 || proceduralTextureIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("double:Tiling.X")) {
+                return *reinterpret_cast<double*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["double:Tiling.X"].begin() + proceduralTextureIndex * sizeof(double)));
+            }
+            
+            return {};
+        }
+        
+        std::vector<double>* GetAllTiling_X()
+        {
+            const auto count = GetCount();
+            
+            double* tiling_XData = new double[count];
+            if (mEntityTable.column_exists("double:Tiling.X")) {
+                memcpy(tiling_XData, mEntityTable.mDataColumns["double:Tiling.X"].begin(), count * sizeof(double));
+            }
+            
+            std::vector<double>* result = new std::vector<double>(tiling_XData, tiling_XData + count);
+            
+            delete[] tiling_XData;
+            
+            return result;
+        }
+        
+        double GetTiling_Y(int proceduralTextureIndex)
+        {
+            if (proceduralTextureIndex < 0 || proceduralTextureIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("double:Tiling.Y")) {
+                return *reinterpret_cast<double*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["double:Tiling.Y"].begin() + proceduralTextureIndex * sizeof(double)));
+            }
+            
+            return {};
+        }
+        
+        std::vector<double>* GetAllTiling_Y()
+        {
+            const auto count = GetCount();
+            
+            double* tiling_YData = new double[count];
+            if (mEntityTable.column_exists("double:Tiling.Y")) {
+                memcpy(tiling_YData, mEntityTable.mDataColumns["double:Tiling.Y"].begin(), count * sizeof(double));
+            }
+            
+            std::vector<double>* result = new std::vector<double>(tiling_YData, tiling_YData + count);
+            
+            delete[] tiling_YData;
+            
+            return result;
+        }
+        
+        double GetTiling_Z(int proceduralTextureIndex)
+        {
+            if (proceduralTextureIndex < 0 || proceduralTextureIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("double:Tiling.Z")) {
+                return *reinterpret_cast<double*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["double:Tiling.Z"].begin() + proceduralTextureIndex * sizeof(double)));
+            }
+            
+            return {};
+        }
+        
+        std::vector<double>* GetAllTiling_Z()
+        {
+            const auto count = GetCount();
+            
+            double* tiling_ZData = new double[count];
+            if (mEntityTable.column_exists("double:Tiling.Z")) {
+                memcpy(tiling_ZData, mEntityTable.mDataColumns["double:Tiling.Z"].begin(), count * sizeof(double));
+            }
+            
+            std::vector<double>* result = new std::vector<double>(tiling_ZData, tiling_ZData + count);
+            
+            delete[] tiling_ZData;
+            
+            return result;
+        }
+        
+        int GetMaterialIndex(int proceduralTextureIndex)
+        {
+            if (!mEntityTable.column_exists("index:Vim.Material:Material")) {
+                return -1;
+            }
+            
+            if (proceduralTextureIndex < 0 || proceduralTextureIndex >= GetCount())
+                return -1;
+            
+            return mEntityTable.mIndexColumns["index:Vim.Material:Material"][proceduralTextureIndex];
+        }
+        
+        int GetColor1TextureIndex(int proceduralTextureIndex)
+        {
+            if (!mEntityTable.column_exists("index:Vim.Asset:Color1Texture")) {
+                return -1;
+            }
+            
+            if (proceduralTextureIndex < 0 || proceduralTextureIndex >= GetCount())
+                return -1;
+            
+            return mEntityTable.mIndexColumns["index:Vim.Asset:Color1Texture"][proceduralTextureIndex];
+        }
+        
+        int GetColor2TextureIndex(int proceduralTextureIndex)
+        {
+            if (!mEntityTable.column_exists("index:Vim.Asset:Color2Texture")) {
+                return -1;
+            }
+            
+            if (proceduralTextureIndex < 0 || proceduralTextureIndex >= GetCount())
+                return -1;
+            
+            return mEntityTable.mIndexColumns["index:Vim.Asset:Color2Texture"][proceduralTextureIndex];
+        }
+        
+        int GetColor1MapIndex(int proceduralTextureIndex)
+        {
+            if (!mEntityTable.column_exists("index:Vim.ProceduralTexture:Color1Map")) {
+                return -1;
+            }
+            
+            if (proceduralTextureIndex < 0 || proceduralTextureIndex >= GetCount())
+                return -1;
+            
+            return mEntityTable.mIndexColumns["index:Vim.ProceduralTexture:Color1Map"][proceduralTextureIndex];
+        }
+        
+        int GetColor2MapIndex(int proceduralTextureIndex)
+        {
+            if (!mEntityTable.column_exists("index:Vim.ProceduralTexture:Color2Map")) {
+                return -1;
+            }
+            
+            if (proceduralTextureIndex < 0 || proceduralTextureIndex >= GetCount())
+                return -1;
+            
+            return mEntityTable.mIndexColumns["index:Vim.ProceduralTexture:Color2Map"][proceduralTextureIndex];
+        }
+        
+    };
+    
+    static ProceduralTextureTable* GetProceduralTextureTable(Scene& scene)
+    {
+        if (scene.mEntityTables.find("Vim.ProceduralTexture") == scene.mEntityTables.end())
+            return {};
+        
+        return new ProceduralTextureTable(scene.mEntityTables["Vim.ProceduralTexture"], scene.mStrings);
+    }
+    
     class MaterialInElement
     {
     public:
@@ -32246,7 +33835,17 @@ namespace Vim
         double mAltitude;
         double mAzimuth;
         bool mRelativeToView;
+        double mLatitude;
+        double mLongitude;
+        double mTimeZone;
+        std::string mProjectLocationName;
+        bool mUsesGroundPlane;
+        bool mCastShadows;
+        int mSunlightIntensity;
+        int mShadowIntensity;
         
+        int mGroundPlaneLevelIndex;
+        Level* mGroundPlaneLevel;
         int mViewIndex;
         View* mView;
         
@@ -32280,6 +33879,15 @@ namespace Vim
             sunAndShadowSettings->mAltitude = GetAltitude(sunAndShadowSettingsIndex);
             sunAndShadowSettings->mAzimuth = GetAzimuth(sunAndShadowSettingsIndex);
             sunAndShadowSettings->mRelativeToView = GetRelativeToView(sunAndShadowSettingsIndex);
+            sunAndShadowSettings->mLatitude = GetLatitude(sunAndShadowSettingsIndex);
+            sunAndShadowSettings->mLongitude = GetLongitude(sunAndShadowSettingsIndex);
+            sunAndShadowSettings->mTimeZone = GetTimeZone(sunAndShadowSettingsIndex);
+            sunAndShadowSettings->mProjectLocationName = GetProjectLocationName(sunAndShadowSettingsIndex);
+            sunAndShadowSettings->mUsesGroundPlane = GetUsesGroundPlane(sunAndShadowSettingsIndex);
+            sunAndShadowSettings->mCastShadows = GetCastShadows(sunAndShadowSettingsIndex);
+            sunAndShadowSettings->mSunlightIntensity = GetSunlightIntensity(sunAndShadowSettingsIndex);
+            sunAndShadowSettings->mShadowIntensity = GetShadowIntensity(sunAndShadowSettingsIndex);
+            sunAndShadowSettings->mGroundPlaneLevelIndex = GetGroundPlaneLevelIndex(sunAndShadowSettingsIndex);
             sunAndShadowSettings->mViewIndex = GetViewIndex(sunAndShadowSettingsIndex);
             return sunAndShadowSettings;
         }
@@ -32296,6 +33904,15 @@ namespace Vim
             bool existsAltitude = mEntityTable.column_exists("double:Altitude");
             bool existsAzimuth = mEntityTable.column_exists("double:Azimuth");
             bool existsRelativeToView = mEntityTable.column_exists("byte:RelativeToView");
+            bool existsLatitude = mEntityTable.column_exists("double:Latitude");
+            bool existsLongitude = mEntityTable.column_exists("double:Longitude");
+            bool existsTimeZone = mEntityTable.column_exists("double:TimeZone");
+            bool existsProjectLocationName = mEntityTable.column_exists("string:ProjectLocationName");
+            bool existsUsesGroundPlane = mEntityTable.column_exists("byte:UsesGroundPlane");
+            bool existsCastShadows = mEntityTable.column_exists("byte:CastShadows");
+            bool existsSunlightIntensity = mEntityTable.column_exists("int:SunlightIntensity");
+            bool existsShadowIntensity = mEntityTable.column_exists("int:ShadowIntensity");
+            bool existsGroundPlaneLevel = mEntityTable.column_exists("index:Vim.Level:GroundPlaneLevel");
             bool existsView = mEntityTable.column_exists("index:Vim.View:View");
             
             const auto count = GetCount();
@@ -32341,6 +33958,44 @@ namespace Vim
                 memcpy(relativeToViewData, mEntityTable.mDataColumns["byte:RelativeToView"].begin(), count * sizeof(bfast::byte));
             }
             
+            double* latitudeData = new double[count];
+            if (mEntityTable.column_exists("double:Latitude")) {
+                memcpy(latitudeData, mEntityTable.mDataColumns["double:Latitude"].begin(), count * sizeof(double));
+            }
+            
+            double* longitudeData = new double[count];
+            if (mEntityTable.column_exists("double:Longitude")) {
+                memcpy(longitudeData, mEntityTable.mDataColumns["double:Longitude"].begin(), count * sizeof(double));
+            }
+            
+            double* timeZoneData = new double[count];
+            if (mEntityTable.column_exists("double:TimeZone")) {
+                memcpy(timeZoneData, mEntityTable.mDataColumns["double:TimeZone"].begin(), count * sizeof(double));
+            }
+            
+            const std::vector<int>& projectLocationNameData = mEntityTable.column_exists("string:ProjectLocationName") ? mEntityTable.mStringColumns["string:ProjectLocationName"] : std::vector<int>();
+            
+            bfast::byte* usesGroundPlaneData = new bfast::byte[count];
+            if (mEntityTable.column_exists("byte:UsesGroundPlane")) {
+                memcpy(usesGroundPlaneData, mEntityTable.mDataColumns["byte:UsesGroundPlane"].begin(), count * sizeof(bfast::byte));
+            }
+            
+            bfast::byte* castShadowsData = new bfast::byte[count];
+            if (mEntityTable.column_exists("byte:CastShadows")) {
+                memcpy(castShadowsData, mEntityTable.mDataColumns["byte:CastShadows"].begin(), count * sizeof(bfast::byte));
+            }
+            
+            int* sunlightIntensityData = new int[count];
+            if (mEntityTable.column_exists("int:SunlightIntensity")) {
+                memcpy(sunlightIntensityData, mEntityTable.mDataColumns["int:SunlightIntensity"].begin(), count * sizeof(int));
+            }
+            
+            int* shadowIntensityData = new int[count];
+            if (mEntityTable.column_exists("int:ShadowIntensity")) {
+                memcpy(shadowIntensityData, mEntityTable.mDataColumns["int:ShadowIntensity"].begin(), count * sizeof(int));
+            }
+            
+            const std::vector<int>& groundPlaneLevelData = mEntityTable.column_exists("index:Vim.Level:GroundPlaneLevel") ? mEntityTable.mIndexColumns["index:Vim.Level:GroundPlaneLevel"] : std::vector<int>();
             const std::vector<int>& viewData = mEntityTable.column_exists("index:Vim.View:View") ? mEntityTable.mIndexColumns["index:Vim.View:View"] : std::vector<int>();
             
             for (int i = 0; i < count; ++i)
@@ -32367,6 +34022,23 @@ namespace Vim
                     entity.mAzimuth = azimuthData[i];
                 if (existsRelativeToView)
                     entity.mRelativeToView = relativeToViewData[i];
+                if (existsLatitude)
+                    entity.mLatitude = latitudeData[i];
+                if (existsLongitude)
+                    entity.mLongitude = longitudeData[i];
+                if (existsTimeZone)
+                    entity.mTimeZone = timeZoneData[i];
+                if (existsProjectLocationName)
+                    entity.mProjectLocationName = std::string(reinterpret_cast<const char*>(mStrings[projectLocationNameData[i]]));
+                if (existsUsesGroundPlane)
+                    entity.mUsesGroundPlane = usesGroundPlaneData[i];
+                if (existsCastShadows)
+                    entity.mCastShadows = castShadowsData[i];
+                if (existsSunlightIntensity)
+                    entity.mSunlightIntensity = sunlightIntensityData[i];
+                if (existsShadowIntensity)
+                    entity.mShadowIntensity = shadowIntensityData[i];
+                entity.mGroundPlaneLevelIndex = existsGroundPlaneLevel ? groundPlaneLevelData[i] : -1;
                 entity.mViewIndex = existsView ? viewData[i] : -1;
                 sunAndShadowSettings->push_back(entity);
             }
@@ -32377,6 +34049,13 @@ namespace Vim
             delete[] altitudeData;
             delete[] azimuthData;
             delete[] relativeToViewData;
+            delete[] latitudeData;
+            delete[] longitudeData;
+            delete[] timeZoneData;
+            delete[] usesGroundPlaneData;
+            delete[] castShadowsData;
+            delete[] sunlightIntensityData;
+            delete[] shadowIntensityData;
             
             return sunAndShadowSettings;
         }
@@ -32663,6 +34342,243 @@ namespace Vim
             delete[] relativeToViewData;
             
             return result;
+        }
+        
+        double GetLatitude(int sunAndShadowSettingsIndex)
+        {
+            if (sunAndShadowSettingsIndex < 0 || sunAndShadowSettingsIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("double:Latitude")) {
+                return *reinterpret_cast<double*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["double:Latitude"].begin() + sunAndShadowSettingsIndex * sizeof(double)));
+            }
+            
+            return {};
+        }
+        
+        std::vector<double>* GetAllLatitude()
+        {
+            const auto count = GetCount();
+            
+            double* latitudeData = new double[count];
+            if (mEntityTable.column_exists("double:Latitude")) {
+                memcpy(latitudeData, mEntityTable.mDataColumns["double:Latitude"].begin(), count * sizeof(double));
+            }
+            
+            std::vector<double>* result = new std::vector<double>(latitudeData, latitudeData + count);
+            
+            delete[] latitudeData;
+            
+            return result;
+        }
+        
+        double GetLongitude(int sunAndShadowSettingsIndex)
+        {
+            if (sunAndShadowSettingsIndex < 0 || sunAndShadowSettingsIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("double:Longitude")) {
+                return *reinterpret_cast<double*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["double:Longitude"].begin() + sunAndShadowSettingsIndex * sizeof(double)));
+            }
+            
+            return {};
+        }
+        
+        std::vector<double>* GetAllLongitude()
+        {
+            const auto count = GetCount();
+            
+            double* longitudeData = new double[count];
+            if (mEntityTable.column_exists("double:Longitude")) {
+                memcpy(longitudeData, mEntityTable.mDataColumns["double:Longitude"].begin(), count * sizeof(double));
+            }
+            
+            std::vector<double>* result = new std::vector<double>(longitudeData, longitudeData + count);
+            
+            delete[] longitudeData;
+            
+            return result;
+        }
+        
+        double GetTimeZone(int sunAndShadowSettingsIndex)
+        {
+            if (sunAndShadowSettingsIndex < 0 || sunAndShadowSettingsIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("double:TimeZone")) {
+                return *reinterpret_cast<double*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["double:TimeZone"].begin() + sunAndShadowSettingsIndex * sizeof(double)));
+            }
+            
+            return {};
+        }
+        
+        std::vector<double>* GetAllTimeZone()
+        {
+            const auto count = GetCount();
+            
+            double* timeZoneData = new double[count];
+            if (mEntityTable.column_exists("double:TimeZone")) {
+                memcpy(timeZoneData, mEntityTable.mDataColumns["double:TimeZone"].begin(), count * sizeof(double));
+            }
+            
+            std::vector<double>* result = new std::vector<double>(timeZoneData, timeZoneData + count);
+            
+            delete[] timeZoneData;
+            
+            return result;
+        }
+        
+        std::string GetProjectLocationName(int sunAndShadowSettingsIndex)
+        {
+            if (sunAndShadowSettingsIndex < 0 || sunAndShadowSettingsIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("string:ProjectLocationName")) {
+                return std::string(reinterpret_cast<const char*>(mStrings[mEntityTable.mStringColumns["string:ProjectLocationName"][sunAndShadowSettingsIndex]]));
+            }
+            
+            return {};
+        }
+        
+        std::vector<std::string>* GetAllProjectLocationName()
+        {
+            const auto count = GetCount();
+            
+            const std::vector<int>& projectLocationNameData = mEntityTable.column_exists("string:ProjectLocationName") ? mEntityTable.mStringColumns["string:ProjectLocationName"] : std::vector<int>();
+            
+            std::vector<std::string>* result = new std::vector<std::string>();
+            result->reserve(count);
+            
+            for (int i = 0; i < count; ++i)
+            {
+                result->push_back(std::string(reinterpret_cast<const char*>(mStrings[projectLocationNameData[i]])));
+            }
+            
+            return result;
+        }
+        
+        bool GetUsesGroundPlane(int sunAndShadowSettingsIndex)
+        {
+            if (sunAndShadowSettingsIndex < 0 || sunAndShadowSettingsIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("byte:UsesGroundPlane")) {
+                return static_cast<bool>(*reinterpret_cast<bfast::byte*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["byte:UsesGroundPlane"].begin() + sunAndShadowSettingsIndex * sizeof(bfast::byte))));
+            }
+            
+            return {};
+        }
+        
+        std::vector<bool>* GetAllUsesGroundPlane()
+        {
+            const auto count = GetCount();
+            
+            bfast::byte* usesGroundPlaneData = new bfast::byte[count];
+            if (mEntityTable.column_exists("byte:UsesGroundPlane")) {
+                memcpy(usesGroundPlaneData, mEntityTable.mDataColumns["byte:UsesGroundPlane"].begin(), count * sizeof(bfast::byte));
+            }
+            
+            std::vector<bool>* result = new std::vector<bool>(usesGroundPlaneData, usesGroundPlaneData + count);
+            
+            delete[] usesGroundPlaneData;
+            
+            return result;
+        }
+        
+        bool GetCastShadows(int sunAndShadowSettingsIndex)
+        {
+            if (sunAndShadowSettingsIndex < 0 || sunAndShadowSettingsIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("byte:CastShadows")) {
+                return static_cast<bool>(*reinterpret_cast<bfast::byte*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["byte:CastShadows"].begin() + sunAndShadowSettingsIndex * sizeof(bfast::byte))));
+            }
+            
+            return {};
+        }
+        
+        std::vector<bool>* GetAllCastShadows()
+        {
+            const auto count = GetCount();
+            
+            bfast::byte* castShadowsData = new bfast::byte[count];
+            if (mEntityTable.column_exists("byte:CastShadows")) {
+                memcpy(castShadowsData, mEntityTable.mDataColumns["byte:CastShadows"].begin(), count * sizeof(bfast::byte));
+            }
+            
+            std::vector<bool>* result = new std::vector<bool>(castShadowsData, castShadowsData + count);
+            
+            delete[] castShadowsData;
+            
+            return result;
+        }
+        
+        int GetSunlightIntensity(int sunAndShadowSettingsIndex)
+        {
+            if (sunAndShadowSettingsIndex < 0 || sunAndShadowSettingsIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("int:SunlightIntensity")) {
+                return *reinterpret_cast<int*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["int:SunlightIntensity"].begin() + sunAndShadowSettingsIndex * sizeof(int)));
+            }
+            
+            return {};
+        }
+        
+        std::vector<int>* GetAllSunlightIntensity()
+        {
+            const auto count = GetCount();
+            
+            int* sunlightIntensityData = new int[count];
+            if (mEntityTable.column_exists("int:SunlightIntensity")) {
+                memcpy(sunlightIntensityData, mEntityTable.mDataColumns["int:SunlightIntensity"].begin(), count * sizeof(int));
+            }
+            
+            std::vector<int>* result = new std::vector<int>(sunlightIntensityData, sunlightIntensityData + count);
+            
+            delete[] sunlightIntensityData;
+            
+            return result;
+        }
+        
+        int GetShadowIntensity(int sunAndShadowSettingsIndex)
+        {
+            if (sunAndShadowSettingsIndex < 0 || sunAndShadowSettingsIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("int:ShadowIntensity")) {
+                return *reinterpret_cast<int*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["int:ShadowIntensity"].begin() + sunAndShadowSettingsIndex * sizeof(int)));
+            }
+            
+            return {};
+        }
+        
+        std::vector<int>* GetAllShadowIntensity()
+        {
+            const auto count = GetCount();
+            
+            int* shadowIntensityData = new int[count];
+            if (mEntityTable.column_exists("int:ShadowIntensity")) {
+                memcpy(shadowIntensityData, mEntityTable.mDataColumns["int:ShadowIntensity"].begin(), count * sizeof(int));
+            }
+            
+            std::vector<int>* result = new std::vector<int>(shadowIntensityData, shadowIntensityData + count);
+            
+            delete[] shadowIntensityData;
+            
+            return result;
+        }
+        
+        int GetGroundPlaneLevelIndex(int sunAndShadowSettingsIndex)
+        {
+            if (!mEntityTable.column_exists("index:Vim.Level:GroundPlaneLevel")) {
+                return -1;
+            }
+            
+            if (sunAndShadowSettingsIndex < 0 || sunAndShadowSettingsIndex >= GetCount())
+                return -1;
+            
+            return mEntityTable.mIndexColumns["index:Vim.Level:GroundPlaneLevel"][sunAndShadowSettingsIndex];
         }
         
         int GetViewIndex(int sunAndShadowSettingsIndex)
@@ -35752,6 +37668,7 @@ namespace Vim
         mLevelInView = GetLevelInViewTable(scene);
         mCamera = GetCameraTable(scene);
         mMaterial = GetMaterialTable(scene);
+        mProceduralTexture = GetProceduralTextureTable(scene);
         mMaterialInElement = GetMaterialInElementTable(scene);
         mCompoundStructureLayer = GetCompoundStructureLayerTable(scene);
         mCompoundStructure = GetCompoundStructureTable(scene);
@@ -35849,6 +37766,7 @@ namespace Vim
         delete mLevelInView;
         delete mCamera;
         delete mMaterial;
+        delete mProceduralTexture;
         delete mMaterialInElement;
         delete mCompoundStructureLayer;
         delete mCompoundStructure;

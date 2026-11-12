@@ -14,6 +14,29 @@ namespace Vim.Format.ObjectModel
         // ReSharper disable MemberHidesStaticFromOuterClass
         public static class History
         {
+            // Schema 5.21.0 = 5.20.0 + the solid procedural textures of realistic materials (the exporter's "Realistic
+            // materials" option with textures; 5.8.0 on sam/exporter-realistic-materials as commit 4ee2a5e). The Material
+            // appearance columns that commit also added (AppearanceColor, Metalness, Reflectivity) were already in 5.18.0.
+            // Schema additions
+            //   Vim.ProceduralTexture (new table, one row per Marble / Noise / Speckle / Wave / Wood / Advanced Wood map
+            //   in a material's colour or bump slot; columns: see the ProceduralTexture class)
+            public const string v5_21_0 = "5.21.0";
+
+            // Schema 5.20.0 = 5.19.0 + the rest of the sun of the exported 3D view (the "Sun settings" exporter option;
+            // 5.8.0 on sam/exporter-sun-settings, where the whole table was new). Place on Earth, ground plane and the view's
+            // shadow settings, added to the 5.8.0 Vim.SunAndShadowSettings table.
+            // Schema additions
+            //   Vim.SunAndShadowSettings__byte:CastShadows
+            //   Vim.SunAndShadowSettings__byte:UsesGroundPlane
+            //   Vim.SunAndShadowSettings__double:Latitude
+            //   Vim.SunAndShadowSettings__double:Longitude
+            //   Vim.SunAndShadowSettings__double:TimeZone
+            //   Vim.SunAndShadowSettings__index:Vim.Level:GroundPlaneLevel
+            //   Vim.SunAndShadowSettings__int:ShadowIntensity
+            //   Vim.SunAndShadowSettings__int:SunlightIntensity
+            //   Vim.SunAndShadowSettings__string:ProjectLocationName
+            public const string v5_20_0 = "5.20.0";
+
             // Schema 5.19.0 = 5.18.0 + the "Prepare for Quest" floors step (experimental exporter option; filled only when
             // Prepare for Quest is on): which levels of the main model a VR walk offers as floors (5.11.0 on sam/quest-levels).
             // Schema additions
@@ -481,7 +504,9 @@ namespace Vim.Format.ObjectModel
         // ReSharper enable MemberHidesStaticFromOuterClass
 
         // [MAINTAIN] Add more object model SerializableVersions below and update the current one.
-        public static SerializableVersion Current => v5_19_0;
+        public static SerializableVersion Current => v5_21_0;
+        public static SerializableVersion v5_21_0 => SerializableVersion.Parse(History.v5_21_0);
+        public static SerializableVersion v5_20_0 => SerializableVersion.Parse(History.v5_20_0);
         public static SerializableVersion v5_19_0 => SerializableVersion.Parse(History.v5_19_0);
         public static SerializableVersion v5_18_0 => SerializableVersion.Parse(History.v5_18_0);
         public static SerializableVersion v5_17_0 => SerializableVersion.Parse(History.v5_17_0);
@@ -2778,6 +2803,162 @@ namespace Vim.Format.ObjectModel
     }
 
     /// <summary>
+    /// A solid ("3D") procedural texture in a material's colour or bump slot (realistic materials with textures, schema
+    /// 5.21.0): Revit's Marble, Noise, Speckle, Waves and Wood maps, and the Advanced Wood appearance. These are not images;
+    /// a renderer draws them from these settings at each point of the surface, in model coordinates (feet). Values are
+    /// Revit's own, in the order Revit's API gives them (colours as stored, sRGB in [0..1]; Color1 / Color2 are never
+    /// swapped - Marble and Speckle draw colour 2 as the background, which is the renderer's business). A setting the
+    /// kind does not use is 0.
+    ///
+    /// Unit conversions (the only values that differ from Revit's API), measured on Revit 2027's Realistic view of one
+    /// 9.84 ft wall per map (materials torture model, walls MR03-MR08 and MR20, 2026-10-26):
+    /// - Marble Size: Revit's value READS AS METRES (Size 1 = veins 3.33 ft apart, MR03); stored in feet (x 3.2808).
+    /// - Speckle Size: Revit's value x 5.7 is the speck lattice in feet (Size 0.04 = 0.23 ft, MR05); stored in feet.
+    /// - Noise Size, Wood Thickness, Wave lengths: read as feet (MR04, MR08, MR07); as is.
+    /// - Advanced Wood ring thickness: Revit's API gives a distance (1 = 1 cm), but Revit draws one ring per foot for 1
+    ///   (MR20): the raw number is stored, read as feet.
+    /// - Wave radius: Revit's value as stored (not used to draw).
+    /// - Offsets: feet (Revit's distance properties converted from their own unit). Angles: degrees, as stored.
+    /// </summary>
+    [TableName(TableNames.ProceduralTexture)]
+    public partial class ProceduralTexture : Entity
+    {
+        /// <summary>The material whose slot holds the map.</summary>
+        public Relation<Material> _Material;
+
+        /// <summary>"Color" or "Bump".</summary>
+        public string Slot;
+
+        /// <summary>"Marble", "Noise", "Speckle", "Wave", "Wood" or "AdvancedWood".</summary>
+        public string Kind;
+
+        /// <summary>The map's colour 1 (Advanced Wood: the early wood colour).</summary>
+        public double Color1_X;
+        public double Color1_Y;
+        public double Color1_Z;
+        public DVector3 Color1
+        {
+            get => new DVector3(Color1_X, Color1_Y, Color1_Z);
+            set => (Color1_X, Color1_Y, Color1_Z) = value;
+        }
+
+        /// <summary>The map's colour 2 (Advanced Wood: the late wood colour, manual or early colour ^ LateColorPower).</summary>
+        public double Color2_X;
+        public double Color2_Y;
+        public double Color2_Z;
+        public DVector3 Color2
+        {
+            get => new DVector3(Color2_X, Color2_Y, Color2_Z);
+            set => (Color2_X, Color2_Y, Color2_Z) = value;
+        }
+
+        /// <summary>An image connected to colour 1 (it replaces the colour), laid with the material's texture coordinates.</summary>
+        public Relation<Asset> _Color1Texture;
+
+        /// <summary>An image connected to colour 2.</summary>
+        public Relation<Asset> _Color2Texture;
+
+        /// <summary>A procedural texture connected to colour 1.</summary>
+        public Relation<ProceduralTexture> _Color1Map;
+
+        /// <summary>A procedural texture connected to colour 2.</summary>
+        public Relation<ProceduralTexture> _Color2Map;
+
+        /// <summary>
+        /// The map's size in feet: Marble vein spacing (Revit's Size is in metres), Noise size, Speckle size (Revit's Size
+        /// x 5.7), Wood and Advanced Wood ring thickness. Wave: Revit's wave radius value, as stored.
+        /// </summary>
+        public double Size;
+
+        /// <summary>Marble: vein width, as a fraction of the spacing.</summary>
+        public double Width;
+
+        /// <summary>Noise: 0 regular, 1 fractal, 2 turbulence.</summary>
+        public int NoiseType;
+
+        /// <summary>Noise: the number of fractal levels.</summary>
+        public double Levels;
+
+        /// <summary>Noise and Wave: the phase.</summary>
+        public double Phase;
+
+        /// <summary>Noise: the low threshold, in [0..1].</summary>
+        public double ThresholdLow;
+
+        /// <summary>Noise: the high threshold, in [0..1].</summary>
+        public double ThresholdHigh;
+
+        /// <summary>Wave: the number of wave sets.</summary>
+        public int WaveSets;
+
+        /// <summary>Wave: the shortest wave length, in feet.</summary>
+        public double WaveLengthMin;
+
+        /// <summary>Wave: the longest wave length, in feet.</summary>
+        public double WaveLengthMax;
+
+        /// <summary>Wave: the amplitude.</summary>
+        public double Amplitude;
+
+        /// <summary>Wave: Revit's distribution, 1 = 3D (spherical waves), 0 = 2D (circular waves).</summary>
+        public int Distribution;
+
+        /// <summary>Wave: the random seed.</summary>
+        public int Seed;
+
+        /// <summary>Wood: the radial noise.</summary>
+        public double RadialNoise;
+
+        /// <summary>Wood: the axial noise.</summary>
+        public double AxialNoise;
+
+        /// <summary>Advanced Wood: the late wood share of each ring, in [0..1].</summary>
+        public double LatewoodRatio;
+
+        /// <summary>Advanced Wood: the sharpness of the early wood edge, in [0..1].</summary>
+        public double EarlywoodSharpness;
+
+        /// <summary>Advanced Wood: the sharpness of the late wood edge, in [0..1].</summary>
+        public double LatewoodSharpness;
+
+        /// <summary>Advanced Wood: the late colour power (late = early ^ power, when no manual late colour).</summary>
+        public double LateColorPower;
+
+        /// <summary>Advanced Wood: 1 when the late wood colour is set by hand.</summary>
+        public int UseManualLateColor;
+
+        /// <summary>The map's offset, in feet.</summary>
+        public double Offset_X;
+        public double Offset_Y;
+        public double Offset_Z;
+        public DVector3 Offset
+        {
+            get => new DVector3(Offset_X, Offset_Y, Offset_Z);
+            set => (Offset_X, Offset_Y, Offset_Z) = value;
+        }
+
+        /// <summary>The map's rotation about X, Y and Z, in degrees.</summary>
+        public double Angle_X;
+        public double Angle_Y;
+        public double Angle_Z;
+        public DVector3 Angle
+        {
+            get => new DVector3(Angle_X, Angle_Y, Angle_Z);
+            set => (Angle_X, Angle_Y, Angle_Z) = value;
+        }
+
+        /// <summary>The map's tiling along X, Y and Z.</summary>
+        public double Tiling_X = 1;
+        public double Tiling_Y = 1;
+        public double Tiling_Z = 1;
+        public DVector3 Tiling
+        {
+            get => new DVector3(Tiling_X, Tiling_Y, Tiling_Z);
+            set => (Tiling_X, Tiling_Y, Tiling_Z) = value;
+        }
+    }
+
+    /// <summary>
     /// An associative table binding a Material to an Element.
     /// </summary>
     [TableName(TableNames.MaterialInElement)]
@@ -4301,8 +4482,9 @@ namespace Vim.Format.ObjectModel
     }
 
     /// <summary>
-    /// Represents the sun of a 3D view. Revit: maps to the View's SunAndShadowSettings.<br/>
-    /// The place on Earth (latitude, longitude, time zone, elevation) is in the BimDocument, and the angle to true north in the BasePoint.
+    /// Represents the sun of a 3D view.
+    /// - Revit: maps to View.SunAndShadowSettings (the Sun Settings dialog of the view)
+    /// The project's place on Earth is also in the BimDocument (Latitude, Longitude, TimeZone, Elevation), and its angle to true north in the BasePoint.
     /// </summary>
     [TableName(TableNames.SunAndShadowSettings)]
     public partial class SunAndShadowSettings : Entity
@@ -4345,14 +4527,15 @@ namespace Vim.Format.ObjectModel
         public int NumberOfFrames;
 
         /// <summary>
-        /// The altitude of the sun, in radians: the sun Revit computed for the active frame (SunAndShadowSettings.GetFrameAltitude),
+        /// The altitude of the sun above the horizon, in radians: the sun Revit computed for the active frame (SunAndShadowSettings.GetFrameAltitude),
         /// or the fixed altitude for the Lighting type (SunAndShadowSettings.Altitude).
         /// </summary>
         public double Altitude;
 
         /// <summary>
-        /// The azimuth of the sun, in radians: clockwise from true north for the sun Revit computed for the active frame
-        /// (SunAndShadowSettings.GetFrameAzimuth), or the fixed azimuth for the Lighting type (SunAndShadowSettings.Azimuth).
+        /// The azimuth of the sun, in radians, clockwise from true north: the sun Revit computed for the active frame (SunAndShadowSettings.GetFrameAzimuth),
+        /// or the fixed azimuth for the Lighting type (SunAndShadowSettings.Azimuth).
+        /// To get a direction in model coordinates, subtract the angle to true north of the project location (BasePoint.AngleToTrueNorth).
         /// </summary>
         public double Azimuth;
 
@@ -4362,7 +4545,52 @@ namespace Vim.Format.ObjectModel
         public bool RelativeToView;
 
         /// <summary>
-        /// The 3D view which owns these settings.
+        /// The latitude the sun is computed for, in radians (SunAndShadowSettings.Latitude).
+        /// </summary>
+        public double Latitude;
+
+        /// <summary>
+        /// The longitude the sun is computed for, in radians (SunAndShadowSettings.Longitude).
+        /// </summary>
+        public double Longitude;
+
+        /// <summary>
+        /// The time zone the sun is computed for, in hours from GMT (SunAndShadowSettings.TimeZone).
+        /// </summary>
+        public double TimeZone;
+
+        /// <summary>
+        /// The name of the project location (the shared coordinates) the sun is computed for (SunAndShadowSettings.ProjectLocationName).
+        /// </summary>
+        public string ProjectLocationName;
+
+        /// <summary>
+        /// Whether shadows fall on a ground plane at a level (SunAndShadowSettings.UsesGroundPlane).
+        /// </summary>
+        public bool UsesGroundPlane;
+
+        /// <summary>
+        /// The level of the ground plane (SunAndShadowSettings.GroundPlaneLevelId), when UsesGroundPlane is true.
+        /// </summary>
+        public Relation<Level> _GroundPlaneLevel;
+
+        /// <summary>
+        /// Whether the view casts shadows (the view's Graphic Display Options > Shadows > Cast Shadows).
+        /// </summary>
+        public bool CastShadows;
+
+        /// <summary>
+        /// The intensity of the sunlight in the view, 0 to 100 (View.SunlightIntensity).
+        /// </summary>
+        public int SunlightIntensity;
+
+        /// <summary>
+        /// The intensity of the shadows in the view, 0 (no shadows) to 100 (black) (View.ShadowIntensity).
+        /// </summary>
+        public int ShadowIntensity;
+
+        /// <summary>
+        /// The 3D view whose sun this is.
         /// </summary>
         public Relation<View> _View;
     }

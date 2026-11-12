@@ -238,5 +238,64 @@
       "Vim.Element__int:LocationSource",
       "Vim.Shape__int:Kind"
     ]
+  },
+  "5.19.0 to 5.20.0": {
+    "Added": [
+      "Vim.SunAndShadowSettings__byte:CastShadows",
+      "Vim.SunAndShadowSettings__byte:UsesGroundPlane",
+      "Vim.SunAndShadowSettings__double:Latitude",
+      "Vim.SunAndShadowSettings__double:Longitude",
+      "Vim.SunAndShadowSettings__double:TimeZone",
+      "Vim.SunAndShadowSettings__index:Vim.Level:GroundPlaneLevel",
+      "Vim.SunAndShadowSettings__int:ShadowIntensity",
+      "Vim.SunAndShadowSettings__int:SunlightIntensity",
+      "Vim.SunAndShadowSettings__string:ProjectLocationName"
+    ]
+  },
+  "5.20.0 to 5.21.0": {
+    "Added": [
+      "Vim.ProceduralTexture__double:Amplitude",
+      "Vim.ProceduralTexture__double:Angle.X",
+      "Vim.ProceduralTexture__double:Angle.Y",
+      "Vim.ProceduralTexture__double:Angle.Z",
+      "Vim.ProceduralTexture__double:AxialNoise",
+      "Vim.ProceduralTexture__double:Color1.X",
+      "Vim.ProceduralTexture__double:Color1.Y",
+      "Vim.ProceduralTexture__double:Color1.Z",
+      "Vim.ProceduralTexture__double:Color2.X",
+      "Vim.ProceduralTexture__double:Color2.Y",
+      "Vim.ProceduralTexture__double:Color2.Z",
+      "Vim.ProceduralTexture__double:EarlywoodSharpness",
+      "Vim.ProceduralTexture__double:LateColorPower",
+      "Vim.ProceduralTexture__double:LatewoodRatio",
+      "Vim.ProceduralTexture__double:LatewoodSharpness",
+      "Vim.ProceduralTexture__double:Levels",
+      "Vim.ProceduralTexture__double:Offset.X",
+      "Vim.ProceduralTexture__double:Offset.Y",
+      "Vim.ProceduralTexture__double:Offset.Z",
+      "Vim.ProceduralTexture__double:Phase",
+      "Vim.ProceduralTexture__double:RadialNoise",
+      "Vim.ProceduralTexture__double:Size",
+      "Vim.ProceduralTexture__double:ThresholdHigh",
+      "Vim.ProceduralTexture__double:ThresholdLow",
+      "Vim.ProceduralTexture__double:Tiling.X",
+      "Vim.ProceduralTexture__double:Tiling.Y",
+      "Vim.ProceduralTexture__double:Tiling.Z",
+      "Vim.ProceduralTexture__double:WaveLengthMax",
+      "Vim.ProceduralTexture__double:WaveLengthMin",
+      "Vim.ProceduralTexture__double:Width",
+      "Vim.ProceduralTexture__index:Vim.Asset:Color1Texture",
+      "Vim.ProceduralTexture__index:Vim.Asset:Color2Texture",
+      "Vim.ProceduralTexture__index:Vim.Material:Material",
+      "Vim.ProceduralTexture__index:Vim.ProceduralTexture:Color1Map",
+      "Vim.ProceduralTexture__index:Vim.ProceduralTexture:Color2Map",
+      "Vim.ProceduralTexture__int:Distribution",
+      "Vim.ProceduralTexture__int:NoiseType",
+      "Vim.ProceduralTexture__int:Seed",
+      "Vim.ProceduralTexture__int:UseManualLateColor",
+      "Vim.ProceduralTexture__int:WaveSets",
+      "Vim.ProceduralTexture__string:Kind",
+      "Vim.ProceduralTexture__string:Slot"
+    ]
   }
 }

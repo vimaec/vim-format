@@ -1,4 +1,6 @@
-﻿namespace Vim.Format.ObjectModel
+﻿using System.Collections.Generic;
+
+namespace Vim.Format.ObjectModel
 {
     /// <summary>
     /// This class makes it easy to fill out the entity tables of a VIM, by allowing the user to specify a mapping
