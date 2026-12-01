@@ -6,15 +6,26 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+
+    permissions:
+      id-token: write # lets npm get a GitHub OIDC token for npm trusted publishing
+      contents: write # lets ts-tag-commit.sh push the release tag
+
     steps:
       - name: Checkout
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
+        with:
+          lfs: true # the tests read the .vim files in /data, which are stored in Git LFS
 
       - name: Setup Node
-        uses: actions/setup-node@v2
+        uses: actions/setup-node@v4
         with:
-          node-version: '14.x'
+          node-version: '24.x'
           registry-url: 'https://registry.npmjs.org'
+
+      - name: Update npm
+        # NOTE: npm trusted publishing requires npm CLI 11.5.1 or later
+        run: npm install -g npm@^11.5.1
 
       - name: Install dependencies and build 🔧
         run: npm ci && npm run build
@@ -25,10 +36,10 @@ jobs:
         working-directory: ./src/ts
 
       - name: Publish package on NPM 📦
+        # NOTE: authenticates with npm trusted publishing (OIDC), so no npm token is necessary.
+        # npm adds provenance automatically.
         run: npm publish
         working-directory: ./src/ts
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.VIM_NPM_PUSH }}
 
       - name: Tag commit
         run: ./devops/ts-tag-commit.sh ./src/ts/package.json
