@@ -15,7 +15,8 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/vimaec/vim-ts.git"
+    "url": "git+https://github.com/vimaec/vim-format.git",
+    "directory": "src/ts"
   },
   "declaration": true,
   "types": "dist/index.d.ts",

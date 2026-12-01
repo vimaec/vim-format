@@ -12,6 +12,10 @@ jobs:
 
     runs-on: ubuntu-latest
 
+    permissions:
+      id-token: write # lets npm get a GitHub OIDC token for npm trusted publishing
+      contents: read # the push of the version bump uses REPO_PUSH_PAT, not GITHUB_TOKEN
+
     steps:
 
       ###########################################
@@ -19,7 +23,7 @@ jobs:
       ###########################################
 
       - name: Checkout
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
         with:
           lfs: true
           token: ${{ secrets.REPO_PUSH_PAT }}
@@ -33,10 +37,14 @@ jobs:
         run: git pull origin develop
 
       - name: Setup Node
-        uses: actions/setup-node@v2
+        uses: actions/setup-node@v4
         with:
-          node-version: '14.x'
+          node-version: '24.x'
           registry-url: 'https://registry.npmjs.org'
+
+      - name: Update npm
+        # NOTE: npm trusted publishing requires npm CLI 11.5.1 or later
+        run: npm install -g npm@^11.5.1
 
       - name: Install dependencies and build
         run: npm ci && npm run build
@@ -62,7 +70,7 @@ jobs:
         run: git push
 
       - name: Publish dev package on NPM 📦
+        # NOTE: authenticates with npm trusted publishing (OIDC), so no npm token is necessary.
+        # npm adds provenance automatically.
         run: npm publish --tag=dev
         working-directory: ./src/ts
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.VIM_NPM_PUSH }}
