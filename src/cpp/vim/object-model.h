@@ -10389,6 +10389,7 @@ namespace Vim
     {
     public:
         int mIndex;
+        int mKind;
         
         int mElementIndex;
         Element* mElement;
@@ -10413,12 +10414,14 @@ namespace Vim
         {
             Shape* shape = new Shape();
             shape->mIndex = shapeIndex;
+            shape->mKind = GetKind(shapeIndex);
             shape->mElementIndex = GetElementIndex(shapeIndex);
             return shape;
         }
         
         std::vector<Shape>* GetAll()
         {
+            bool existsKind = mEntityTable.column_exists("int:Kind");
             bool existsElement = mEntityTable.column_exists("index:Vim.Element:Element");
             
             const auto count = GetCount();
@@ -10426,17 +10429,54 @@ namespace Vim
             std::vector<Shape>* shape = new std::vector<Shape>();
             shape->reserve(count);
             
+            int* kindData = new int[count];
+            if (mEntityTable.column_exists("int:Kind")) {
+                memcpy(kindData, mEntityTable.mDataColumns["int:Kind"].begin(), count * sizeof(int));
+            }
+            
             const std::vector<int>& elementData = mEntityTable.column_exists("index:Vim.Element:Element") ? mEntityTable.mIndexColumns["index:Vim.Element:Element"] : std::vector<int>();
             
             for (int i = 0; i < count; ++i)
             {
                 Shape entity;
                 entity.mIndex = i;
+                if (existsKind)
+                    entity.mKind = kindData[i];
                 entity.mElementIndex = existsElement ? elementData[i] : -1;
                 shape->push_back(entity);
             }
             
+            delete[] kindData;
+            
             return shape;
+        }
+        
+        int GetKind(int shapeIndex)
+        {
+            if (shapeIndex < 0 || shapeIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("int:Kind")) {
+                return *reinterpret_cast<int*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["int:Kind"].begin() + shapeIndex * sizeof(int)));
+            }
+            
+            return {};
+        }
+        
+        std::vector<int>* GetAllKind()
+        {
+            const auto count = GetCount();
+            
+            int* kindData = new int[count];
+            if (mEntityTable.column_exists("int:Kind")) {
+                memcpy(kindData, mEntityTable.mDataColumns["int:Kind"].begin(), count * sizeof(int));
+            }
+            
+            std::vector<int>* result = new std::vector<int>(kindData, kindData + count);
+            
+            delete[] kindData;
+            
+            return result;
         }
         
         int GetElementIndex(int shapeIndex)

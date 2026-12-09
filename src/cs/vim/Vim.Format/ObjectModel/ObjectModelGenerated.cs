@@ -1279,6 +1279,7 @@ namespace Vim.Format.ObjectModel {
             {
                 var fieldsAreEqual =
                     (Index == other.Index) &&
+                    (Kind == other.Kind) &&
                     (_Element?.Index == other._Element?.Index);
                 if (!fieldsAreEqual)
                 {
@@ -3275,6 +3276,8 @@ namespace Vim.Format.ObjectModel {
         
         public EntityTable ShapeEntityTable { get; }
         
+        public IArray<Int32> ShapeKind { get; }
+        public Int32 GetShapeKind(int index, Int32 defaultValue = default) => ShapeKind?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
         public IArray<int> ShapeElementIndex { get; }
         public int GetShapeElementIndex(int index) => ShapeElementIndex?.ElementAtOrDefault(index, EntityRelation.None) ?? EntityRelation.None;
         public int NumShape => ShapeEntityTable?.NumRows ?? 0;
@@ -3285,6 +3288,7 @@ namespace Vim.Format.ObjectModel {
             var r = new Shape();
             r.Document = Document;
             r.Index = n;
+            r.Kind = ShapeKind.ElementAtOrDefault(n);
             r._Element = new Relation<Vim.Format.ObjectModel.Element>(GetShapeElementIndex(n), GetElement);
             return r;
         }
@@ -4236,6 +4240,7 @@ namespace Vim.Format.ObjectModel {
             GeometryBox_Max_Z = GeometryEntityTable?.GetDataColumnValues<Single>("float:Box.Max.Z") ?? Array.Empty<Single>().ToIArray();
             GeometryVertexCount = GeometryEntityTable?.GetDataColumnValues<Int32>("int:VertexCount") ?? Array.Empty<Int32>().ToIArray();
             GeometryFaceCount = GeometryEntityTable?.GetDataColumnValues<Int32>("int:FaceCount") ?? Array.Empty<Int32>().ToIArray();
+            ShapeKind = ShapeEntityTable?.GetDataColumnValues<Int32>("int:Kind") ?? Array.Empty<Int32>().ToIArray();
             SystemSystemType = SystemEntityTable?.GetDataColumnValues<Int32>("int:SystemType") ?? Array.Empty<Int32>().ToIArray();
             ElementInSystemRoles = ElementInSystemEntityTable?.GetDataColumnValues<Int32>("int:Roles") ?? Array.Empty<Int32>().ToIArray();
             WarningGuid = WarningEntityTable?.GetStringColumnValues("string:Guid") ?? Array.Empty<String>().ToIArray();
@@ -7090,9 +7095,12 @@ namespace Vim.Format.ObjectModel {
         public ShapeTable(SerializableEntityTable rawTable, string[] stringTable, EntityTableSet parentTableSet = null) : base(rawTable, stringTable)
         {
             ParentTableSet = parentTableSet;
+            Column_Kind = GetDataColumnValues<Int32>("int:Kind") ?? Array.Empty<Int32>();
             Column_ElementIndex = GetIndexColumnValues("index:Vim.Element:Element") ?? Array.Empty<int>();
         }
         
+        public Int32[] Column_Kind { get; }
+        public Int32 GetKind(int index, Int32 @default = default) => Column_Kind.ElementAtOrDefault(index, @default);
         public int[] Column_ElementIndex { get; }
         public int GetElementIndex(int index) => Column_ElementIndex.ElementAtOrDefault(index, EntityRelation.None);
         public Element GetElement(int index) => _GetReferencedElement(GetElementIndex(index));
@@ -7103,6 +7111,7 @@ namespace Vim.Format.ObjectModel {
             if (index < 0) return null;
             var r = new Shape();
             r.Index = index;
+            r.Kind = GetKind(index);
             r._Element = new Relation<Vim.Format.ObjectModel.Element>(GetElementIndex(index), _GetReferencedElement);
             return r;
         }
@@ -9616,6 +9625,11 @@ namespace Vim.Format.ObjectModel {
             var tb = new EntityTableBuilder(TableNames.Shape);
             var entities = entitySet.Entities;
             var entityCount = entities.Count;
+            {
+                var columnData = new Int32[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].Kind; }
+                tb.AddDataColumn("int:Kind", columnData);
+            }
             {
                 var columnData = new int[entityCount];
                 for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i]._Element?.Index ?? EntityRelation.None; }

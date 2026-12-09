@@ -14,6 +14,10 @@ namespace Vim.Format.ObjectModel
         // ReSharper disable MemberHidesStaticFromOuterClass
         public static class History
         {
+            // Schema additions (model lines: Shapes which Revit draws in 3D, tagged with what they draw)
+            //   Vim.Shape__int:Kind
+            public const string v5_8_0 = "5.8.0";
+
             // Schema additions
             //   Vim.Element__string:Creator
             //   Vim.Element__string:LastChangedBy
@@ -186,7 +190,8 @@ namespace Vim.Format.ObjectModel
         // ReSharper enable MemberHidesStaticFromOuterClass
 
         // [MAINTAIN] Add more object model SerializableVersions below and update the current one.
-        public static SerializableVersion Current => v5_7_0;
+        public static SerializableVersion Current => v5_8_0;
+        public static SerializableVersion v5_8_0 => SerializableVersion.Parse(History.v5_8_0);
         public static SerializableVersion v5_7_0 => SerializableVersion.Parse(History.v5_7_0);
         public static SerializableVersion v5_6_0 => SerializableVersion.Parse(History.v5_6_0);
         public static SerializableVersion v5_5_0 => SerializableVersion.Parse(History.v5_5_0);
@@ -1563,6 +1568,20 @@ namespace Vim.Format.ObjectModel
     }
 
     /// <summary>
+    /// What a Shape draws (Shape.Kind).
+    /// </summary>
+    public enum ShapeKind
+    {
+        /// <summary>Not recorded: files written before object model 5.8.0.</summary>
+        Unknown = 0,
+        /// <summary>A line of a 2D view's drawing, or a face outline, bound to its view.</summary>
+        ViewLinework = 1,
+        /// <summary>A model curve: a line which Revit draws in 3D (a model line element, or a curve inside a family instance's 3D geometry).
+        /// In world space and in feet; drawn and picked as its Element.</summary>
+        ModelCurve = 2,
+    }
+
+    /// <summary>
     /// Represents a sequence of Vector3 points in world space.
     /// The ordering and number of Shapes matches the ordering and number of shapes in the G3D buffer.
     /// </summary>
@@ -1572,6 +1591,13 @@ namespace Vim.Format.ObjectModel
     [G3dAttributeReference("g3d:shape:width:0:float32:1", G3dAttributeReferenceMultiplicity.OneToOne, true)]
     public partial class Shape : EntityWithElement
     {
+        /// <summary>
+        /// The integer representation of the ShapeKind enum: what the shape draws. 0 (Unknown) in files written before 5.8.0.
+        /// </summary>
+        public int Kind;
+
+        public ShapeKind GetKind()
+            => (ShapeKind) Kind;
     }
 
     /// <summary>

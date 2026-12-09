@@ -1,6 +1,6 @@
 {
   "VimFormatVersion": "1.0.0",
-  "SchemaVersion": "5.7.0",
+  "SchemaVersion": "5.8.0",
   "Tables": {
     "Vim.Area": [
       "byte:IsGrossInterior",
@@ -358,7 +358,8 @@
       "string:Name"
     ],
     "Vim.Shape": [
-      "index:Vim.Element:Element"
+      "index:Vim.Element:Element",
+      "int:Kind"
     ],
     "Vim.ShapeCollection": [
       "index:Vim.Element:Element"

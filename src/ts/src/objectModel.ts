@@ -7302,6 +7302,7 @@ export class GeometryTable implements IGeometryTable {
 
 export interface IShape {
     index: number
+    kind?: number
     
     elementIndex?: number
     element?: IElement
@@ -7312,6 +7313,9 @@ export interface IShapeTable {
     get(shapeIndex: number): Promise<IShape>
     getAll(): Promise<IShape[]>
     
+    getKind(shapeIndex: number): Promise<number | undefined>
+    getAllKind(): Promise<number[] | undefined>
+    
     getElementIndex(shapeIndex: number): Promise<number | undefined>
     getAllElementIndex(): Promise<number[] | undefined>
     getElement(shapeIndex: number): Promise<IElement | undefined>
@@ -7319,6 +7323,7 @@ export interface IShapeTable {
 
 export class Shape implements IShape {
     index: number
+    kind?: number
     
     elementIndex?: number
     element?: IElement
@@ -7328,6 +7333,7 @@ export class Shape implements IShape {
         result.index = index
         
         await Promise.all([
+            table.getKind(index).then(v => result.kind = v),
             table.getElementIndex(index).then(v => result.elementIndex = v),
         ])
         
@@ -7364,9 +7370,11 @@ export class ShapeTable implements IShapeTable {
     async getAll(): Promise<IShape[]> {
         const localTable = await this.entityTable.getLocal()
         
+        let kind: number[] | undefined
         let elementIndex: number[] | undefined
         
         await Promise.all([
+            (async () => { kind = (await localTable.getNumberArray("int:Kind")) })(),
             (async () => { elementIndex = (await localTable.getNumberArray("index:Vim.Element:Element")) })(),
         ])
         
@@ -7376,11 +7384,20 @@ export class ShapeTable implements IShapeTable {
         for (let i = 0; i < rowCount; i++) {
             shape.push({
                 index: i,
+                kind: kind ? kind[i] : undefined,
                 elementIndex: elementIndex ? elementIndex[i] : undefined
             })
         }
         
         return shape
+    }
+    
+    async getKind(shapeIndex: number): Promise<number | undefined> {
+        return (await this.entityTable.getNumber(shapeIndex, "int:Kind"))
+    }
+    
+    async getAllKind(): Promise<number[] | undefined> {
+        return (await this.entityTable.getNumberArray("int:Kind"))
     }
     
     async getElementIndex(shapeIndex: number): Promise<number | undefined> {
