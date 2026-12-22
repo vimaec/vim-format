@@ -19563,6 +19563,12 @@ namespace Vim
         int mInstanceCount;
         int mViewSpecificInstanceCount;
         int mPurgeState;
+        bool mIsExploded;
+        int mExplodedPieceCount;
+        int mExplodedModelPieceCount;
+        int mExplodedViewCount;
+        int mExplodedModelViewCount;
+        int mExplodedSeverity;
         
         int mFamilyTypeIndex;
         FamilyType* mFamilyType;
@@ -19601,6 +19607,12 @@ namespace Vim
             cadFile->mInstanceCount = GetInstanceCount(cadFileIndex);
             cadFile->mViewSpecificInstanceCount = GetViewSpecificInstanceCount(cadFileIndex);
             cadFile->mPurgeState = GetPurgeState(cadFileIndex);
+            cadFile->mIsExploded = GetIsExploded(cadFileIndex);
+            cadFile->mExplodedPieceCount = GetExplodedPieceCount(cadFileIndex);
+            cadFile->mExplodedModelPieceCount = GetExplodedModelPieceCount(cadFileIndex);
+            cadFile->mExplodedViewCount = GetExplodedViewCount(cadFileIndex);
+            cadFile->mExplodedModelViewCount = GetExplodedModelViewCount(cadFileIndex);
+            cadFile->mExplodedSeverity = GetExplodedSeverity(cadFileIndex);
             cadFile->mFamilyTypeIndex = GetFamilyTypeIndex(cadFileIndex);
             cadFile->mCategoryIndex = GetCategoryIndex(cadFileIndex);
             cadFile->mElementIndex = GetElementIndex(cadFileIndex);
@@ -19619,6 +19631,12 @@ namespace Vim
             bool existsInstanceCount = mEntityTable.column_exists("int:InstanceCount");
             bool existsViewSpecificInstanceCount = mEntityTable.column_exists("int:ViewSpecificInstanceCount");
             bool existsPurgeState = mEntityTable.column_exists("int:PurgeState");
+            bool existsIsExploded = mEntityTable.column_exists("byte:IsExploded");
+            bool existsExplodedPieceCount = mEntityTable.column_exists("int:ExplodedPieceCount");
+            bool existsExplodedModelPieceCount = mEntityTable.column_exists("int:ExplodedModelPieceCount");
+            bool existsExplodedViewCount = mEntityTable.column_exists("int:ExplodedViewCount");
+            bool existsExplodedModelViewCount = mEntityTable.column_exists("int:ExplodedModelViewCount");
+            bool existsExplodedSeverity = mEntityTable.column_exists("int:ExplodedSeverity");
             bool existsFamilyType = mEntityTable.column_exists("index:Vim.FamilyType:FamilyType");
             bool existsCategory = mEntityTable.column_exists("index:Vim.Category:Category");
             bool existsElement = mEntityTable.column_exists("index:Vim.Element:Element");
@@ -19660,6 +19678,36 @@ namespace Vim
                 memcpy(purgeStateData, mEntityTable.mDataColumns["int:PurgeState"].begin(), count * sizeof(int));
             }
             
+            bfast::byte* isExplodedData = new bfast::byte[count];
+            if (mEntityTable.column_exists("byte:IsExploded")) {
+                memcpy(isExplodedData, mEntityTable.mDataColumns["byte:IsExploded"].begin(), count * sizeof(bfast::byte));
+            }
+            
+            int* explodedPieceCountData = new int[count];
+            if (mEntityTable.column_exists("int:ExplodedPieceCount")) {
+                memcpy(explodedPieceCountData, mEntityTable.mDataColumns["int:ExplodedPieceCount"].begin(), count * sizeof(int));
+            }
+            
+            int* explodedModelPieceCountData = new int[count];
+            if (mEntityTable.column_exists("int:ExplodedModelPieceCount")) {
+                memcpy(explodedModelPieceCountData, mEntityTable.mDataColumns["int:ExplodedModelPieceCount"].begin(), count * sizeof(int));
+            }
+            
+            int* explodedViewCountData = new int[count];
+            if (mEntityTable.column_exists("int:ExplodedViewCount")) {
+                memcpy(explodedViewCountData, mEntityTable.mDataColumns["int:ExplodedViewCount"].begin(), count * sizeof(int));
+            }
+            
+            int* explodedModelViewCountData = new int[count];
+            if (mEntityTable.column_exists("int:ExplodedModelViewCount")) {
+                memcpy(explodedModelViewCountData, mEntityTable.mDataColumns["int:ExplodedModelViewCount"].begin(), count * sizeof(int));
+            }
+            
+            int* explodedSeverityData = new int[count];
+            if (mEntityTable.column_exists("int:ExplodedSeverity")) {
+                memcpy(explodedSeverityData, mEntityTable.mDataColumns["int:ExplodedSeverity"].begin(), count * sizeof(int));
+            }
+            
             const std::vector<int>& familyTypeData = mEntityTable.column_exists("index:Vim.FamilyType:FamilyType") ? mEntityTable.mIndexColumns["index:Vim.FamilyType:FamilyType"] : std::vector<int>();
             const std::vector<int>& categoryData = mEntityTable.column_exists("index:Vim.Category:Category") ? mEntityTable.mIndexColumns["index:Vim.Category:Category"] : std::vector<int>();
             const std::vector<int>& elementData = mEntityTable.column_exists("index:Vim.Element:Element") ? mEntityTable.mIndexColumns["index:Vim.Element:Element"] : std::vector<int>();
@@ -19688,6 +19736,18 @@ namespace Vim
                     entity.mViewSpecificInstanceCount = viewSpecificInstanceCountData[i];
                 if (existsPurgeState)
                     entity.mPurgeState = purgeStateData[i];
+                if (existsIsExploded)
+                    entity.mIsExploded = isExplodedData[i];
+                if (existsExplodedPieceCount)
+                    entity.mExplodedPieceCount = explodedPieceCountData[i];
+                if (existsExplodedModelPieceCount)
+                    entity.mExplodedModelPieceCount = explodedModelPieceCountData[i];
+                if (existsExplodedViewCount)
+                    entity.mExplodedViewCount = explodedViewCountData[i];
+                if (existsExplodedModelViewCount)
+                    entity.mExplodedModelViewCount = explodedModelViewCountData[i];
+                if (existsExplodedSeverity)
+                    entity.mExplodedSeverity = explodedSeverityData[i];
                 entity.mFamilyTypeIndex = existsFamilyType ? familyTypeData[i] : -1;
                 entity.mCategoryIndex = existsCategory ? categoryData[i] : -1;
                 entity.mElementIndex = existsElement ? elementData[i] : -1;
@@ -19698,6 +19758,12 @@ namespace Vim
             delete[] instanceCountData;
             delete[] viewSpecificInstanceCountData;
             delete[] purgeStateData;
+            delete[] isExplodedData;
+            delete[] explodedPieceCountData;
+            delete[] explodedModelPieceCountData;
+            delete[] explodedViewCountData;
+            delete[] explodedModelViewCountData;
+            delete[] explodedSeverityData;
             
             return cadFile;
         }
@@ -19988,6 +20054,174 @@ namespace Vim
             return result;
         }
         
+        bool GetIsExploded(int cadFileIndex)
+        {
+            if (cadFileIndex < 0 || cadFileIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("byte:IsExploded")) {
+                return static_cast<bool>(*reinterpret_cast<bfast::byte*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["byte:IsExploded"].begin() + cadFileIndex * sizeof(bfast::byte))));
+            }
+            
+            return {};
+        }
+        
+        std::vector<bool>* GetAllIsExploded()
+        {
+            const auto count = GetCount();
+            
+            bfast::byte* isExplodedData = new bfast::byte[count];
+            if (mEntityTable.column_exists("byte:IsExploded")) {
+                memcpy(isExplodedData, mEntityTable.mDataColumns["byte:IsExploded"].begin(), count * sizeof(bfast::byte));
+            }
+            
+            std::vector<bool>* result = new std::vector<bool>(isExplodedData, isExplodedData + count);
+            
+            delete[] isExplodedData;
+            
+            return result;
+        }
+        
+        int GetExplodedPieceCount(int cadFileIndex)
+        {
+            if (cadFileIndex < 0 || cadFileIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("int:ExplodedPieceCount")) {
+                return *reinterpret_cast<int*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["int:ExplodedPieceCount"].begin() + cadFileIndex * sizeof(int)));
+            }
+            
+            return {};
+        }
+        
+        std::vector<int>* GetAllExplodedPieceCount()
+        {
+            const auto count = GetCount();
+            
+            int* explodedPieceCountData = new int[count];
+            if (mEntityTable.column_exists("int:ExplodedPieceCount")) {
+                memcpy(explodedPieceCountData, mEntityTable.mDataColumns["int:ExplodedPieceCount"].begin(), count * sizeof(int));
+            }
+            
+            std::vector<int>* result = new std::vector<int>(explodedPieceCountData, explodedPieceCountData + count);
+            
+            delete[] explodedPieceCountData;
+            
+            return result;
+        }
+        
+        int GetExplodedModelPieceCount(int cadFileIndex)
+        {
+            if (cadFileIndex < 0 || cadFileIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("int:ExplodedModelPieceCount")) {
+                return *reinterpret_cast<int*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["int:ExplodedModelPieceCount"].begin() + cadFileIndex * sizeof(int)));
+            }
+            
+            return {};
+        }
+        
+        std::vector<int>* GetAllExplodedModelPieceCount()
+        {
+            const auto count = GetCount();
+            
+            int* explodedModelPieceCountData = new int[count];
+            if (mEntityTable.column_exists("int:ExplodedModelPieceCount")) {
+                memcpy(explodedModelPieceCountData, mEntityTable.mDataColumns["int:ExplodedModelPieceCount"].begin(), count * sizeof(int));
+            }
+            
+            std::vector<int>* result = new std::vector<int>(explodedModelPieceCountData, explodedModelPieceCountData + count);
+            
+            delete[] explodedModelPieceCountData;
+            
+            return result;
+        }
+        
+        int GetExplodedViewCount(int cadFileIndex)
+        {
+            if (cadFileIndex < 0 || cadFileIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("int:ExplodedViewCount")) {
+                return *reinterpret_cast<int*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["int:ExplodedViewCount"].begin() + cadFileIndex * sizeof(int)));
+            }
+            
+            return {};
+        }
+        
+        std::vector<int>* GetAllExplodedViewCount()
+        {
+            const auto count = GetCount();
+            
+            int* explodedViewCountData = new int[count];
+            if (mEntityTable.column_exists("int:ExplodedViewCount")) {
+                memcpy(explodedViewCountData, mEntityTable.mDataColumns["int:ExplodedViewCount"].begin(), count * sizeof(int));
+            }
+            
+            std::vector<int>* result = new std::vector<int>(explodedViewCountData, explodedViewCountData + count);
+            
+            delete[] explodedViewCountData;
+            
+            return result;
+        }
+        
+        int GetExplodedModelViewCount(int cadFileIndex)
+        {
+            if (cadFileIndex < 0 || cadFileIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("int:ExplodedModelViewCount")) {
+                return *reinterpret_cast<int*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["int:ExplodedModelViewCount"].begin() + cadFileIndex * sizeof(int)));
+            }
+            
+            return {};
+        }
+        
+        std::vector<int>* GetAllExplodedModelViewCount()
+        {
+            const auto count = GetCount();
+            
+            int* explodedModelViewCountData = new int[count];
+            if (mEntityTable.column_exists("int:ExplodedModelViewCount")) {
+                memcpy(explodedModelViewCountData, mEntityTable.mDataColumns["int:ExplodedModelViewCount"].begin(), count * sizeof(int));
+            }
+            
+            std::vector<int>* result = new std::vector<int>(explodedModelViewCountData, explodedModelViewCountData + count);
+            
+            delete[] explodedModelViewCountData;
+            
+            return result;
+        }
+        
+        int GetExplodedSeverity(int cadFileIndex)
+        {
+            if (cadFileIndex < 0 || cadFileIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("int:ExplodedSeverity")) {
+                return *reinterpret_cast<int*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["int:ExplodedSeverity"].begin() + cadFileIndex * sizeof(int)));
+            }
+            
+            return {};
+        }
+        
+        std::vector<int>* GetAllExplodedSeverity()
+        {
+            const auto count = GetCount();
+            
+            int* explodedSeverityData = new int[count];
+            if (mEntityTable.column_exists("int:ExplodedSeverity")) {
+                memcpy(explodedSeverityData, mEntityTable.mDataColumns["int:ExplodedSeverity"].begin(), count * sizeof(int));
+            }
+            
+            std::vector<int>* result = new std::vector<int>(explodedSeverityData, explodedSeverityData + count);
+            
+            delete[] explodedSeverityData;
+            
+            return result;
+        }
+        
         int GetFamilyTypeIndex(int cadFileIndex)
         {
             if (!mEntityTable.column_exists("index:Vim.FamilyType:FamilyType")) {
@@ -20041,6 +20275,7 @@ namespace Vim
         std::string mFileName;
         bool mIsLinked;
         bool mIsViewSpecific;
+        bool mIsExplodedPiece;
         
         int mCadFileIndex;
         CadFile* mCadFile;
@@ -20072,6 +20307,7 @@ namespace Vim
             cadInstance->mFileName = GetFileName(cadInstanceIndex);
             cadInstance->mIsLinked = GetIsLinked(cadInstanceIndex);
             cadInstance->mIsViewSpecific = GetIsViewSpecific(cadInstanceIndex);
+            cadInstance->mIsExplodedPiece = GetIsExplodedPiece(cadInstanceIndex);
             cadInstance->mCadFileIndex = GetCadFileIndex(cadInstanceIndex);
             cadInstance->mOwnerViewIndex = GetOwnerViewIndex(cadInstanceIndex);
             cadInstance->mElementIndex = GetElementIndex(cadInstanceIndex);
@@ -20083,6 +20319,7 @@ namespace Vim
             bool existsFileName = mEntityTable.column_exists("string:FileName");
             bool existsIsLinked = mEntityTable.column_exists("byte:IsLinked");
             bool existsIsViewSpecific = mEntityTable.column_exists("byte:IsViewSpecific");
+            bool existsIsExplodedPiece = mEntityTable.column_exists("byte:IsExplodedPiece");
             bool existsCadFile = mEntityTable.column_exists("index:Vim.CadFile:CadFile");
             bool existsOwnerView = mEntityTable.column_exists("index:Vim.View:OwnerView");
             bool existsElement = mEntityTable.column_exists("index:Vim.Element:Element");
@@ -20104,6 +20341,11 @@ namespace Vim
                 memcpy(isViewSpecificData, mEntityTable.mDataColumns["byte:IsViewSpecific"].begin(), count * sizeof(bfast::byte));
             }
             
+            bfast::byte* isExplodedPieceData = new bfast::byte[count];
+            if (mEntityTable.column_exists("byte:IsExplodedPiece")) {
+                memcpy(isExplodedPieceData, mEntityTable.mDataColumns["byte:IsExplodedPiece"].begin(), count * sizeof(bfast::byte));
+            }
+            
             const std::vector<int>& cadFileData = mEntityTable.column_exists("index:Vim.CadFile:CadFile") ? mEntityTable.mIndexColumns["index:Vim.CadFile:CadFile"] : std::vector<int>();
             const std::vector<int>& ownerViewData = mEntityTable.column_exists("index:Vim.View:OwnerView") ? mEntityTable.mIndexColumns["index:Vim.View:OwnerView"] : std::vector<int>();
             const std::vector<int>& elementData = mEntityTable.column_exists("index:Vim.Element:Element") ? mEntityTable.mIndexColumns["index:Vim.Element:Element"] : std::vector<int>();
@@ -20118,6 +20360,8 @@ namespace Vim
                     entity.mIsLinked = isLinkedData[i];
                 if (existsIsViewSpecific)
                     entity.mIsViewSpecific = isViewSpecificData[i];
+                if (existsIsExplodedPiece)
+                    entity.mIsExplodedPiece = isExplodedPieceData[i];
                 entity.mCadFileIndex = existsCadFile ? cadFileData[i] : -1;
                 entity.mOwnerViewIndex = existsOwnerView ? ownerViewData[i] : -1;
                 entity.mElementIndex = existsElement ? elementData[i] : -1;
@@ -20126,6 +20370,7 @@ namespace Vim
             
             delete[] isLinkedData;
             delete[] isViewSpecificData;
+            delete[] isExplodedPieceData;
             
             return cadInstance;
         }
@@ -20211,6 +20456,34 @@ namespace Vim
             std::vector<bool>* result = new std::vector<bool>(isViewSpecificData, isViewSpecificData + count);
             
             delete[] isViewSpecificData;
+            
+            return result;
+        }
+        
+        bool GetIsExplodedPiece(int cadInstanceIndex)
+        {
+            if (cadInstanceIndex < 0 || cadInstanceIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("byte:IsExplodedPiece")) {
+                return static_cast<bool>(*reinterpret_cast<bfast::byte*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["byte:IsExplodedPiece"].begin() + cadInstanceIndex * sizeof(bfast::byte))));
+            }
+            
+            return {};
+        }
+        
+        std::vector<bool>* GetAllIsExplodedPiece()
+        {
+            const auto count = GetCount();
+            
+            bfast::byte* isExplodedPieceData = new bfast::byte[count];
+            if (mEntityTable.column_exists("byte:IsExplodedPiece")) {
+                memcpy(isExplodedPieceData, mEntityTable.mDataColumns["byte:IsExplodedPiece"].begin(), count * sizeof(bfast::byte));
+            }
+            
+            std::vector<bool>* result = new std::vector<bool>(isExplodedPieceData, isExplodedPieceData + count);
+            
+            delete[] isExplodedPieceData;
             
             return result;
         }

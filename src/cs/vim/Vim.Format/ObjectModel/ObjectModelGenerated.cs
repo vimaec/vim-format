@@ -2513,6 +2513,12 @@ namespace Vim.Format.ObjectModel {
                     (InstanceCount == other.InstanceCount) &&
                     (ViewSpecificInstanceCount == other.ViewSpecificInstanceCount) &&
                     (PurgeState == other.PurgeState) &&
+                    (IsExploded == other.IsExploded) &&
+                    (ExplodedPieceCount == other.ExplodedPieceCount) &&
+                    (ExplodedModelPieceCount == other.ExplodedModelPieceCount) &&
+                    (ExplodedViewCount == other.ExplodedViewCount) &&
+                    (ExplodedModelViewCount == other.ExplodedModelViewCount) &&
+                    (ExplodedSeverity == other.ExplodedSeverity) &&
                     (_FamilyType?.Index == other._FamilyType?.Index) &&
                     (_Category?.Index == other._Category?.Index) &&
                     (_Element?.Index == other._Element?.Index);
@@ -2553,6 +2559,7 @@ namespace Vim.Format.ObjectModel {
                     (FileName == other.FileName) &&
                     (IsLinked == other.IsLinked) &&
                     (IsViewSpecific == other.IsViewSpecific) &&
+                    (IsExplodedPiece == other.IsExplodedPiece) &&
                     (_CadFile?.Index == other._CadFile?.Index) &&
                     (_OwnerView?.Index == other._OwnerView?.Index) &&
                     (_Element?.Index == other._Element?.Index);
@@ -5052,6 +5059,18 @@ namespace Vim.Format.ObjectModel {
         public Int32 GetCadFileViewSpecificInstanceCount(int index, Int32 defaultValue = default) => CadFileViewSpecificInstanceCount?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
         public IArray<Int32> CadFilePurgeState { get; }
         public Int32 GetCadFilePurgeState(int index, Int32 defaultValue = default) => CadFilePurgeState?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Boolean> CadFileIsExploded { get; }
+        public Boolean GetCadFileIsExploded(int index, Boolean defaultValue = default) => CadFileIsExploded?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Int32> CadFileExplodedPieceCount { get; }
+        public Int32 GetCadFileExplodedPieceCount(int index, Int32 defaultValue = default) => CadFileExplodedPieceCount?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Int32> CadFileExplodedModelPieceCount { get; }
+        public Int32 GetCadFileExplodedModelPieceCount(int index, Int32 defaultValue = default) => CadFileExplodedModelPieceCount?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Int32> CadFileExplodedViewCount { get; }
+        public Int32 GetCadFileExplodedViewCount(int index, Int32 defaultValue = default) => CadFileExplodedViewCount?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Int32> CadFileExplodedModelViewCount { get; }
+        public Int32 GetCadFileExplodedModelViewCount(int index, Int32 defaultValue = default) => CadFileExplodedModelViewCount?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Int32> CadFileExplodedSeverity { get; }
+        public Int32 GetCadFileExplodedSeverity(int index, Int32 defaultValue = default) => CadFileExplodedSeverity?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
         public IArray<int> CadFileFamilyTypeIndex { get; }
         public int GetCadFileFamilyTypeIndex(int index) => CadFileFamilyTypeIndex?.ElementAtOrDefault(index, EntityRelation.None) ?? EntityRelation.None;
         public IArray<int> CadFileCategoryIndex { get; }
@@ -5076,6 +5095,12 @@ namespace Vim.Format.ObjectModel {
             r.InstanceCount = CadFileInstanceCount.ElementAtOrDefault(n);
             r.ViewSpecificInstanceCount = CadFileViewSpecificInstanceCount.ElementAtOrDefault(n);
             r.PurgeState = CadFilePurgeState.ElementAtOrDefault(n);
+            r.IsExploded = CadFileIsExploded.ElementAtOrDefault(n);
+            r.ExplodedPieceCount = CadFileExplodedPieceCount.ElementAtOrDefault(n);
+            r.ExplodedModelPieceCount = CadFileExplodedModelPieceCount.ElementAtOrDefault(n);
+            r.ExplodedViewCount = CadFileExplodedViewCount.ElementAtOrDefault(n);
+            r.ExplodedModelViewCount = CadFileExplodedModelViewCount.ElementAtOrDefault(n);
+            r.ExplodedSeverity = CadFileExplodedSeverity.ElementAtOrDefault(n);
             r._FamilyType = new Relation<Vim.Format.ObjectModel.FamilyType>(GetCadFileFamilyTypeIndex(n), GetFamilyType);
             r._Category = new Relation<Vim.Format.ObjectModel.Category>(GetCadFileCategoryIndex(n), GetCategory);
             r._Element = new Relation<Vim.Format.ObjectModel.Element>(GetCadFileElementIndex(n), GetElement);
@@ -5093,6 +5118,8 @@ namespace Vim.Format.ObjectModel {
         public Boolean GetCadInstanceIsLinked(int index, Boolean defaultValue = default) => CadInstanceIsLinked?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
         public IArray<Boolean> CadInstanceIsViewSpecific { get; }
         public Boolean GetCadInstanceIsViewSpecific(int index, Boolean defaultValue = default) => CadInstanceIsViewSpecific?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Boolean> CadInstanceIsExplodedPiece { get; }
+        public Boolean GetCadInstanceIsExplodedPiece(int index, Boolean defaultValue = default) => CadInstanceIsExplodedPiece?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
         public IArray<int> CadInstanceCadFileIndex { get; }
         public int GetCadInstanceCadFileIndex(int index) => CadInstanceCadFileIndex?.ElementAtOrDefault(index, EntityRelation.None) ?? EntityRelation.None;
         public IArray<int> CadInstanceOwnerViewIndex { get; }
@@ -5110,6 +5137,7 @@ namespace Vim.Format.ObjectModel {
             r.FileName = CadInstanceFileName.ElementAtOrDefault(n);
             r.IsLinked = CadInstanceIsLinked.ElementAtOrDefault(n);
             r.IsViewSpecific = CadInstanceIsViewSpecific.ElementAtOrDefault(n);
+            r.IsExplodedPiece = CadInstanceIsExplodedPiece.ElementAtOrDefault(n);
             r._CadFile = new Relation<Vim.Format.ObjectModel.CadFile>(GetCadInstanceCadFileIndex(n), GetCadFile);
             r._OwnerView = new Relation<Vim.Format.ObjectModel.View>(GetCadInstanceOwnerViewIndex(n), GetView);
             r._Element = new Relation<Vim.Format.ObjectModel.Element>(GetCadInstanceElementIndex(n), GetElement);
@@ -5688,9 +5716,16 @@ namespace Vim.Format.ObjectModel {
             CadFileInstanceCount = CadFileEntityTable?.GetDataColumnValues<Int32>("int:InstanceCount") ?? Array.Empty<Int32>().ToIArray();
             CadFileViewSpecificInstanceCount = CadFileEntityTable?.GetDataColumnValues<Int32>("int:ViewSpecificInstanceCount") ?? Array.Empty<Int32>().ToIArray();
             CadFilePurgeState = CadFileEntityTable?.GetDataColumnValues<Int32>("int:PurgeState") ?? Array.Empty<Int32>().ToIArray();
+            CadFileIsExploded = CadFileEntityTable?.GetDataColumnValues<Boolean>("byte:IsExploded") ?? Array.Empty<Boolean>().ToIArray();
+            CadFileExplodedPieceCount = CadFileEntityTable?.GetDataColumnValues<Int32>("int:ExplodedPieceCount") ?? Array.Empty<Int32>().ToIArray();
+            CadFileExplodedModelPieceCount = CadFileEntityTable?.GetDataColumnValues<Int32>("int:ExplodedModelPieceCount") ?? Array.Empty<Int32>().ToIArray();
+            CadFileExplodedViewCount = CadFileEntityTable?.GetDataColumnValues<Int32>("int:ExplodedViewCount") ?? Array.Empty<Int32>().ToIArray();
+            CadFileExplodedModelViewCount = CadFileEntityTable?.GetDataColumnValues<Int32>("int:ExplodedModelViewCount") ?? Array.Empty<Int32>().ToIArray();
+            CadFileExplodedSeverity = CadFileEntityTable?.GetDataColumnValues<Int32>("int:ExplodedSeverity") ?? Array.Empty<Int32>().ToIArray();
             CadInstanceFileName = CadInstanceEntityTable?.GetStringColumnValues("string:FileName") ?? Array.Empty<String>().ToIArray();
             CadInstanceIsLinked = CadInstanceEntityTable?.GetDataColumnValues<Boolean>("byte:IsLinked") ?? Array.Empty<Boolean>().ToIArray();
             CadInstanceIsViewSpecific = CadInstanceEntityTable?.GetDataColumnValues<Boolean>("byte:IsViewSpecific") ?? Array.Empty<Boolean>().ToIArray();
+            CadInstanceIsExplodedPiece = CadInstanceEntityTable?.GetDataColumnValues<Boolean>("byte:IsExplodedPiece") ?? Array.Empty<Boolean>().ToIArray();
             
             // Initialize entity relational columns
             ParameterDescriptorDisplayUnitIndex = ParameterDescriptorEntityTable?.GetIndexColumnValues("index:Vim.DisplayUnit:DisplayUnit") ?? Array.Empty<int>().ToIArray();
@@ -10536,6 +10571,12 @@ namespace Vim.Format.ObjectModel {
             Column_InstanceCount = GetDataColumnValues<Int32>("int:InstanceCount") ?? Array.Empty<Int32>();
             Column_ViewSpecificInstanceCount = GetDataColumnValues<Int32>("int:ViewSpecificInstanceCount") ?? Array.Empty<Int32>();
             Column_PurgeState = GetDataColumnValues<Int32>("int:PurgeState") ?? Array.Empty<Int32>();
+            Column_IsExploded = GetDataColumnValues<Boolean>("byte:IsExploded") ?? Array.Empty<Boolean>();
+            Column_ExplodedPieceCount = GetDataColumnValues<Int32>("int:ExplodedPieceCount") ?? Array.Empty<Int32>();
+            Column_ExplodedModelPieceCount = GetDataColumnValues<Int32>("int:ExplodedModelPieceCount") ?? Array.Empty<Int32>();
+            Column_ExplodedViewCount = GetDataColumnValues<Int32>("int:ExplodedViewCount") ?? Array.Empty<Int32>();
+            Column_ExplodedModelViewCount = GetDataColumnValues<Int32>("int:ExplodedModelViewCount") ?? Array.Empty<Int32>();
+            Column_ExplodedSeverity = GetDataColumnValues<Int32>("int:ExplodedSeverity") ?? Array.Empty<Int32>();
             Column_FamilyTypeIndex = GetIndexColumnValues("index:Vim.FamilyType:FamilyType") ?? Array.Empty<int>();
             Column_CategoryIndex = GetIndexColumnValues("index:Vim.Category:Category") ?? Array.Empty<int>();
             Column_ElementIndex = GetIndexColumnValues("index:Vim.Element:Element") ?? Array.Empty<int>();
@@ -10561,6 +10602,18 @@ namespace Vim.Format.ObjectModel {
         public Int32 GetViewSpecificInstanceCount(int index, Int32 @default = default) => Column_ViewSpecificInstanceCount.ElementAtOrDefault(index, @default);
         public Int32[] Column_PurgeState { get; }
         public Int32 GetPurgeState(int index, Int32 @default = default) => Column_PurgeState.ElementAtOrDefault(index, @default);
+        public Boolean[] Column_IsExploded { get; }
+        public Boolean GetIsExploded(int index, Boolean @default = default) => Column_IsExploded.ElementAtOrDefault(index, @default);
+        public Int32[] Column_ExplodedPieceCount { get; }
+        public Int32 GetExplodedPieceCount(int index, Int32 @default = default) => Column_ExplodedPieceCount.ElementAtOrDefault(index, @default);
+        public Int32[] Column_ExplodedModelPieceCount { get; }
+        public Int32 GetExplodedModelPieceCount(int index, Int32 @default = default) => Column_ExplodedModelPieceCount.ElementAtOrDefault(index, @default);
+        public Int32[] Column_ExplodedViewCount { get; }
+        public Int32 GetExplodedViewCount(int index, Int32 @default = default) => Column_ExplodedViewCount.ElementAtOrDefault(index, @default);
+        public Int32[] Column_ExplodedModelViewCount { get; }
+        public Int32 GetExplodedModelViewCount(int index, Int32 @default = default) => Column_ExplodedModelViewCount.ElementAtOrDefault(index, @default);
+        public Int32[] Column_ExplodedSeverity { get; }
+        public Int32 GetExplodedSeverity(int index, Int32 @default = default) => Column_ExplodedSeverity.ElementAtOrDefault(index, @default);
         public int[] Column_FamilyTypeIndex { get; }
         public int GetFamilyTypeIndex(int index) => Column_FamilyTypeIndex.ElementAtOrDefault(index, EntityRelation.None);
         public FamilyType GetFamilyType(int index) => _GetReferencedFamilyType(GetFamilyTypeIndex(index));
@@ -10589,6 +10642,12 @@ namespace Vim.Format.ObjectModel {
             r.InstanceCount = GetInstanceCount(index);
             r.ViewSpecificInstanceCount = GetViewSpecificInstanceCount(index);
             r.PurgeState = GetPurgeState(index);
+            r.IsExploded = GetIsExploded(index);
+            r.ExplodedPieceCount = GetExplodedPieceCount(index);
+            r.ExplodedModelPieceCount = GetExplodedModelPieceCount(index);
+            r.ExplodedViewCount = GetExplodedViewCount(index);
+            r.ExplodedModelViewCount = GetExplodedModelViewCount(index);
+            r.ExplodedSeverity = GetExplodedSeverity(index);
             r._FamilyType = new Relation<Vim.Format.ObjectModel.FamilyType>(GetFamilyTypeIndex(index), _GetReferencedFamilyType);
             r._Category = new Relation<Vim.Format.ObjectModel.Category>(GetCategoryIndex(index), _GetReferencedCategory);
             r._Element = new Relation<Vim.Format.ObjectModel.Element>(GetElementIndex(index), _GetReferencedElement);
@@ -10616,6 +10675,7 @@ namespace Vim.Format.ObjectModel {
             Column_FileName = GetStringColumnValues("string:FileName") ?? Array.Empty<String>();
             Column_IsLinked = GetDataColumnValues<Boolean>("byte:IsLinked") ?? Array.Empty<Boolean>();
             Column_IsViewSpecific = GetDataColumnValues<Boolean>("byte:IsViewSpecific") ?? Array.Empty<Boolean>();
+            Column_IsExplodedPiece = GetDataColumnValues<Boolean>("byte:IsExplodedPiece") ?? Array.Empty<Boolean>();
             Column_CadFileIndex = GetIndexColumnValues("index:Vim.CadFile:CadFile") ?? Array.Empty<int>();
             Column_OwnerViewIndex = GetIndexColumnValues("index:Vim.View:OwnerView") ?? Array.Empty<int>();
             Column_ElementIndex = GetIndexColumnValues("index:Vim.Element:Element") ?? Array.Empty<int>();
@@ -10627,6 +10687,8 @@ namespace Vim.Format.ObjectModel {
         public Boolean GetIsLinked(int index, Boolean @default = default) => Column_IsLinked.ElementAtOrDefault(index, @default);
         public Boolean[] Column_IsViewSpecific { get; }
         public Boolean GetIsViewSpecific(int index, Boolean @default = default) => Column_IsViewSpecific.ElementAtOrDefault(index, @default);
+        public Boolean[] Column_IsExplodedPiece { get; }
+        public Boolean GetIsExplodedPiece(int index, Boolean @default = default) => Column_IsExplodedPiece.ElementAtOrDefault(index, @default);
         public int[] Column_CadFileIndex { get; }
         public int GetCadFileIndex(int index) => Column_CadFileIndex.ElementAtOrDefault(index, EntityRelation.None);
         public CadFile GetCadFile(int index) => _GetReferencedCadFile(GetCadFileIndex(index));
@@ -10648,6 +10710,7 @@ namespace Vim.Format.ObjectModel {
             r.FileName = GetFileName(index);
             r.IsLinked = GetIsLinked(index);
             r.IsViewSpecific = GetIsViewSpecific(index);
+            r.IsExplodedPiece = GetIsExplodedPiece(index);
             r._CadFile = new Relation<Vim.Format.ObjectModel.CadFile>(GetCadFileIndex(index), _GetReferencedCadFile);
             r._OwnerView = new Relation<Vim.Format.ObjectModel.View>(GetOwnerViewIndex(index), _GetReferencedOwnerView);
             r._Element = new Relation<Vim.Format.ObjectModel.Element>(GetElementIndex(index), _GetReferencedElement);
@@ -13535,6 +13598,36 @@ namespace Vim.Format.ObjectModel {
                 tb.AddDataColumn("int:PurgeState", columnData);
             }
             {
+                var columnData = new Boolean[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].IsExploded; }
+                tb.AddDataColumn("byte:IsExploded", columnData);
+            }
+            {
+                var columnData = new Int32[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].ExplodedPieceCount; }
+                tb.AddDataColumn("int:ExplodedPieceCount", columnData);
+            }
+            {
+                var columnData = new Int32[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].ExplodedModelPieceCount; }
+                tb.AddDataColumn("int:ExplodedModelPieceCount", columnData);
+            }
+            {
+                var columnData = new Int32[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].ExplodedViewCount; }
+                tb.AddDataColumn("int:ExplodedViewCount", columnData);
+            }
+            {
+                var columnData = new Int32[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].ExplodedModelViewCount; }
+                tb.AddDataColumn("int:ExplodedModelViewCount", columnData);
+            }
+            {
+                var columnData = new Int32[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].ExplodedSeverity; }
+                tb.AddDataColumn("int:ExplodedSeverity", columnData);
+            }
+            {
                 var columnData = new int[entityCount];
                 for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i]._FamilyType?.Index ?? EntityRelation.None; }
                 tb.AddIndexColumn("index:Vim.FamilyType:FamilyType", columnData);
@@ -13570,6 +13663,11 @@ namespace Vim.Format.ObjectModel {
                 var columnData = new Boolean[entityCount];
                 for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].IsViewSpecific; }
                 tb.AddDataColumn("byte:IsViewSpecific", columnData);
+            }
+            {
+                var columnData = new Boolean[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].IsExplodedPiece; }
+                tb.AddDataColumn("byte:IsExplodedPiece", columnData);
             }
             {
                 var columnData = new int[entityCount];

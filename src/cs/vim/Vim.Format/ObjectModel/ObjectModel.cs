@@ -45,6 +45,14 @@ namespace Vim.Format.ObjectModel
             //   Vim.CadInstance__index:Vim.CadFile:CadFile
             //   Vim.CadInstance__index:Vim.View:OwnerView
             //   Vim.CadInstance__index:Vim.Element:Element
+            //   (added 2026-10-21 while 5.13.0 was still unreleased: exploded drawings)
+            //   Vim.CadFile__byte:IsExploded
+            //   Vim.CadFile__int:ExplodedPieceCount
+            //   Vim.CadFile__int:ExplodedModelPieceCount
+            //   Vim.CadFile__int:ExplodedViewCount
+            //   Vim.CadFile__int:ExplodedModelViewCount
+            //   Vim.CadFile__int:ExplodedSeverity
+            //   Vim.CadInstance__byte:IsExplodedPiece
             public const string v5_13_0 = "5.13.0";
 
             // Schema additions (the view audit: what each view does to the model - template, overrides, filters, hidden
@@ -1177,6 +1185,27 @@ namespace Vim.Format.ObjectModel
         /// <summary>Revit gave no purge list (Revit 2023 or earlier, whose API has none, or the call failed: see the export log).
         /// InstanceCount was counted: 0 = nothing placed, which is "probably purgeable".</summary>
         NoRevitVerdict = 3,
+    }
+
+    /// <summary>
+    /// How bad an exploded CAD drawing is, by where its pieces sit (CadFile.ExplodedSeverity, 5.13.0). Worst = highest.
+    /// Exploding an imported drawing leaves its blocks as many separate imports ("Import Symbol" types), which slows the
+    /// model; pieces that show with the model (3D, plans, sections) cost more than pieces kept in one drafting view.
+    /// </summary>
+    public enum CadExplodedSeverity
+    {
+        /// <summary>Not exploded (or not checked: a file written before this field).</summary>
+        NotExploded = 0,
+        /// <summary>All pieces in one isolated view (drafting view, legend, sheet, schedule). Least bad, still flagged.</summary>
+        OneIsolatedView = 1,
+        /// <summary>All pieces in isolated views, more than one of them.</summary>
+        SeveralIsolatedViews = 2,
+        /// <summary>Pieces in one view that shows the model (plan, ceiling plan, section, elevation, detail, 3D view...).</summary>
+        OneModelView = 3,
+        /// <summary>Pieces in several views that show the model.</summary>
+        SeveralModelViews = 4,
+        /// <summary>Pieces placed in the model itself (not view-specific): they show in 3D and in every view that sees them.</summary>
+        InModel = 5,
     }
 
     /// <summary>
@@ -3285,6 +3314,33 @@ namespace Vim.Format.ObjectModel
         public ElementPurgeState GetPurgeState()
             => (ElementPurgeState) PurgeState;
 
+        /// <summary>
+        /// True when the drawing was exploded: the model holds pieces of it, each a separate import of one of its blocks
+        /// (Revit: an ImportInstance whose type is not the CADLinkType but an "Import Symbol" type named
+        /// "[file name].[block name]", in the file's import category). The pieces are CadInstance rows with IsExplodedPiece;
+        /// they are not counted in InstanceCount.
+        /// </summary>
+        public bool IsExploded;
+
+        /// <summary>How many exploded pieces of this drawing the document has (0 when not exploded). Line work the explode
+        /// turned into Revit lines and text is not counted.</summary>
+        public int ExplodedPieceCount;
+
+        /// <summary>How many of those pieces are placed in the model (not view-specific): they show in 3D.</summary>
+        public int ExplodedModelPieceCount;
+
+        /// <summary>How many views hold view-specific pieces of this drawing.</summary>
+        public int ExplodedViewCount;
+
+        /// <summary>How many of those views show the model (not a drafting view, legend, sheet or schedule).</summary>
+        public int ExplodedModelViewCount;
+
+        /// <summary>The integer representation of the CadExplodedSeverity enum: where the pieces sit, worst = highest.</summary>
+        public int ExplodedSeverity;
+
+        public CadExplodedSeverity GetExplodedSeverity()
+            => (CadExplodedSeverity) ExplodedSeverity;
+
         /// <summary>The FamilyType row of the same CADLinkType element.</summary>
         public Relation<FamilyType> _FamilyType;
 
@@ -3310,6 +3366,10 @@ namespace Vim.Format.ObjectModel
 
         /// <summary>True when the placement belongs to one view only ("Current view only"; Revit Element.ViewSpecific). OwnerView is that view.</summary>
         public bool IsViewSpecific;
+
+        /// <summary>True when this is not a placement of the drawing but a piece left by exploding it (its CadFile has
+        /// IsExploded). Not counted in CadFile.InstanceCount; not a drawing of its own.</summary>
+        public bool IsExplodedPiece;
 
         public Relation<CadFile> _CadFile;
 

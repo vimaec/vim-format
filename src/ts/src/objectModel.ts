@@ -14030,6 +14030,12 @@ export interface ICadFile {
     instanceCount?: number
     viewSpecificInstanceCount?: number
     purgeState?: number
+    isExploded?: boolean
+    explodedPieceCount?: number
+    explodedModelPieceCount?: number
+    explodedViewCount?: number
+    explodedModelViewCount?: number
+    explodedSeverity?: number
     
     familyTypeIndex?: number
     familyType?: IFamilyType
@@ -14064,6 +14070,18 @@ export interface ICadFileTable {
     getAllViewSpecificInstanceCount(): Promise<number[] | undefined>
     getPurgeState(cadFileIndex: number): Promise<number | undefined>
     getAllPurgeState(): Promise<number[] | undefined>
+    getIsExploded(cadFileIndex: number): Promise<boolean | undefined>
+    getAllIsExploded(): Promise<boolean[] | undefined>
+    getExplodedPieceCount(cadFileIndex: number): Promise<number | undefined>
+    getAllExplodedPieceCount(): Promise<number[] | undefined>
+    getExplodedModelPieceCount(cadFileIndex: number): Promise<number | undefined>
+    getAllExplodedModelPieceCount(): Promise<number[] | undefined>
+    getExplodedViewCount(cadFileIndex: number): Promise<number | undefined>
+    getAllExplodedViewCount(): Promise<number[] | undefined>
+    getExplodedModelViewCount(cadFileIndex: number): Promise<number | undefined>
+    getAllExplodedModelViewCount(): Promise<number[] | undefined>
+    getExplodedSeverity(cadFileIndex: number): Promise<number | undefined>
+    getAllExplodedSeverity(): Promise<number[] | undefined>
     
     getFamilyTypeIndex(cadFileIndex: number): Promise<number | undefined>
     getAllFamilyTypeIndex(): Promise<number[] | undefined>
@@ -14088,6 +14106,12 @@ export class CadFile implements ICadFile {
     instanceCount?: number
     viewSpecificInstanceCount?: number
     purgeState?: number
+    isExploded?: boolean
+    explodedPieceCount?: number
+    explodedModelPieceCount?: number
+    explodedViewCount?: number
+    explodedModelViewCount?: number
+    explodedSeverity?: number
     
     familyTypeIndex?: number
     familyType?: IFamilyType
@@ -14111,6 +14135,12 @@ export class CadFile implements ICadFile {
             table.getInstanceCount(index).then(v => result.instanceCount = v),
             table.getViewSpecificInstanceCount(index).then(v => result.viewSpecificInstanceCount = v),
             table.getPurgeState(index).then(v => result.purgeState = v),
+            table.getIsExploded(index).then(v => result.isExploded = v),
+            table.getExplodedPieceCount(index).then(v => result.explodedPieceCount = v),
+            table.getExplodedModelPieceCount(index).then(v => result.explodedModelPieceCount = v),
+            table.getExplodedViewCount(index).then(v => result.explodedViewCount = v),
+            table.getExplodedModelViewCount(index).then(v => result.explodedModelViewCount = v),
+            table.getExplodedSeverity(index).then(v => result.explodedSeverity = v),
             table.getFamilyTypeIndex(index).then(v => result.familyTypeIndex = v),
             table.getCategoryIndex(index).then(v => result.categoryIndex = v),
             table.getElementIndex(index).then(v => result.elementIndex = v),
@@ -14159,6 +14189,12 @@ export class CadFileTable implements ICadFileTable {
         let instanceCount: number[] | undefined
         let viewSpecificInstanceCount: number[] | undefined
         let purgeState: number[] | undefined
+        let isExploded: boolean[] | undefined
+        let explodedPieceCount: number[] | undefined
+        let explodedModelPieceCount: number[] | undefined
+        let explodedViewCount: number[] | undefined
+        let explodedModelViewCount: number[] | undefined
+        let explodedSeverity: number[] | undefined
         let familyTypeIndex: number[] | undefined
         let categoryIndex: number[] | undefined
         let elementIndex: number[] | undefined
@@ -14174,6 +14210,12 @@ export class CadFileTable implements ICadFileTable {
             (async () => { instanceCount = (await localTable.getNumberArray("int:InstanceCount")) })(),
             (async () => { viewSpecificInstanceCount = (await localTable.getNumberArray("int:ViewSpecificInstanceCount")) })(),
             (async () => { purgeState = (await localTable.getNumberArray("int:PurgeState")) })(),
+            (async () => { isExploded = (await localTable.getBooleanArray("byte:IsExploded")) })(),
+            (async () => { explodedPieceCount = (await localTable.getNumberArray("int:ExplodedPieceCount")) })(),
+            (async () => { explodedModelPieceCount = (await localTable.getNumberArray("int:ExplodedModelPieceCount")) })(),
+            (async () => { explodedViewCount = (await localTable.getNumberArray("int:ExplodedViewCount")) })(),
+            (async () => { explodedModelViewCount = (await localTable.getNumberArray("int:ExplodedModelViewCount")) })(),
+            (async () => { explodedSeverity = (await localTable.getNumberArray("int:ExplodedSeverity")) })(),
             (async () => { familyTypeIndex = (await localTable.getNumberArray("index:Vim.FamilyType:FamilyType")) })(),
             (async () => { categoryIndex = (await localTable.getNumberArray("index:Vim.Category:Category")) })(),
             (async () => { elementIndex = (await localTable.getNumberArray("index:Vim.Element:Element")) })(),
@@ -14195,6 +14237,12 @@ export class CadFileTable implements ICadFileTable {
                 instanceCount: instanceCount ? instanceCount[i] : undefined,
                 viewSpecificInstanceCount: viewSpecificInstanceCount ? viewSpecificInstanceCount[i] : undefined,
                 purgeState: purgeState ? purgeState[i] : undefined,
+                isExploded: isExploded ? isExploded[i] : undefined,
+                explodedPieceCount: explodedPieceCount ? explodedPieceCount[i] : undefined,
+                explodedModelPieceCount: explodedModelPieceCount ? explodedModelPieceCount[i] : undefined,
+                explodedViewCount: explodedViewCount ? explodedViewCount[i] : undefined,
+                explodedModelViewCount: explodedModelViewCount ? explodedModelViewCount[i] : undefined,
+                explodedSeverity: explodedSeverity ? explodedSeverity[i] : undefined,
                 familyTypeIndex: familyTypeIndex ? familyTypeIndex[i] : undefined,
                 categoryIndex: categoryIndex ? categoryIndex[i] : undefined,
                 elementIndex: elementIndex ? elementIndex[i] : undefined
@@ -14284,6 +14332,54 @@ export class CadFileTable implements ICadFileTable {
         return (await this.entityTable.getNumberArray("int:PurgeState"))
     }
     
+    async getIsExploded(cadFileIndex: number): Promise<boolean | undefined> {
+        return (await this.entityTable.getBoolean(cadFileIndex, "byte:IsExploded"))
+    }
+    
+    async getAllIsExploded(): Promise<boolean[] | undefined> {
+        return (await this.entityTable.getBooleanArray("byte:IsExploded"))
+    }
+    
+    async getExplodedPieceCount(cadFileIndex: number): Promise<number | undefined> {
+        return (await this.entityTable.getNumber(cadFileIndex, "int:ExplodedPieceCount"))
+    }
+    
+    async getAllExplodedPieceCount(): Promise<number[] | undefined> {
+        return (await this.entityTable.getNumberArray("int:ExplodedPieceCount"))
+    }
+    
+    async getExplodedModelPieceCount(cadFileIndex: number): Promise<number | undefined> {
+        return (await this.entityTable.getNumber(cadFileIndex, "int:ExplodedModelPieceCount"))
+    }
+    
+    async getAllExplodedModelPieceCount(): Promise<number[] | undefined> {
+        return (await this.entityTable.getNumberArray("int:ExplodedModelPieceCount"))
+    }
+    
+    async getExplodedViewCount(cadFileIndex: number): Promise<number | undefined> {
+        return (await this.entityTable.getNumber(cadFileIndex, "int:ExplodedViewCount"))
+    }
+    
+    async getAllExplodedViewCount(): Promise<number[] | undefined> {
+        return (await this.entityTable.getNumberArray("int:ExplodedViewCount"))
+    }
+    
+    async getExplodedModelViewCount(cadFileIndex: number): Promise<number | undefined> {
+        return (await this.entityTable.getNumber(cadFileIndex, "int:ExplodedModelViewCount"))
+    }
+    
+    async getAllExplodedModelViewCount(): Promise<number[] | undefined> {
+        return (await this.entityTable.getNumberArray("int:ExplodedModelViewCount"))
+    }
+    
+    async getExplodedSeverity(cadFileIndex: number): Promise<number | undefined> {
+        return (await this.entityTable.getNumber(cadFileIndex, "int:ExplodedSeverity"))
+    }
+    
+    async getAllExplodedSeverity(): Promise<number[] | undefined> {
+        return (await this.entityTable.getNumberArray("int:ExplodedSeverity"))
+    }
+    
     async getFamilyTypeIndex(cadFileIndex: number): Promise<number | undefined> {
         return await this.entityTable.getNumber(cadFileIndex, "index:Vim.FamilyType:FamilyType")
     }
@@ -14345,6 +14441,7 @@ export interface ICadInstance {
     fileName?: string
     isLinked?: boolean
     isViewSpecific?: boolean
+    isExplodedPiece?: boolean
     
     cadFileIndex?: number
     cadFile?: ICadFile
@@ -14365,6 +14462,8 @@ export interface ICadInstanceTable {
     getAllIsLinked(): Promise<boolean[] | undefined>
     getIsViewSpecific(cadInstanceIndex: number): Promise<boolean | undefined>
     getAllIsViewSpecific(): Promise<boolean[] | undefined>
+    getIsExplodedPiece(cadInstanceIndex: number): Promise<boolean | undefined>
+    getAllIsExplodedPiece(): Promise<boolean[] | undefined>
     
     getCadFileIndex(cadInstanceIndex: number): Promise<number | undefined>
     getAllCadFileIndex(): Promise<number[] | undefined>
@@ -14382,6 +14481,7 @@ export class CadInstance implements ICadInstance {
     fileName?: string
     isLinked?: boolean
     isViewSpecific?: boolean
+    isExplodedPiece?: boolean
     
     cadFileIndex?: number
     cadFile?: ICadFile
@@ -14398,6 +14498,7 @@ export class CadInstance implements ICadInstance {
             table.getFileName(index).then(v => result.fileName = v),
             table.getIsLinked(index).then(v => result.isLinked = v),
             table.getIsViewSpecific(index).then(v => result.isViewSpecific = v),
+            table.getIsExplodedPiece(index).then(v => result.isExplodedPiece = v),
             table.getCadFileIndex(index).then(v => result.cadFileIndex = v),
             table.getOwnerViewIndex(index).then(v => result.ownerViewIndex = v),
             table.getElementIndex(index).then(v => result.elementIndex = v),
@@ -14439,6 +14540,7 @@ export class CadInstanceTable implements ICadInstanceTable {
         let fileName: string[] | undefined
         let isLinked: boolean[] | undefined
         let isViewSpecific: boolean[] | undefined
+        let isExplodedPiece: boolean[] | undefined
         let cadFileIndex: number[] | undefined
         let ownerViewIndex: number[] | undefined
         let elementIndex: number[] | undefined
@@ -14447,6 +14549,7 @@ export class CadInstanceTable implements ICadInstanceTable {
             (async () => { fileName = (await localTable.getStringArray("string:FileName")) })(),
             (async () => { isLinked = (await localTable.getBooleanArray("byte:IsLinked")) })(),
             (async () => { isViewSpecific = (await localTable.getBooleanArray("byte:IsViewSpecific")) })(),
+            (async () => { isExplodedPiece = (await localTable.getBooleanArray("byte:IsExplodedPiece")) })(),
             (async () => { cadFileIndex = (await localTable.getNumberArray("index:Vim.CadFile:CadFile")) })(),
             (async () => { ownerViewIndex = (await localTable.getNumberArray("index:Vim.View:OwnerView")) })(),
             (async () => { elementIndex = (await localTable.getNumberArray("index:Vim.Element:Element")) })(),
@@ -14461,6 +14564,7 @@ export class CadInstanceTable implements ICadInstanceTable {
                 fileName: fileName ? fileName[i] : undefined,
                 isLinked: isLinked ? isLinked[i] : undefined,
                 isViewSpecific: isViewSpecific ? isViewSpecific[i] : undefined,
+                isExplodedPiece: isExplodedPiece ? isExplodedPiece[i] : undefined,
                 cadFileIndex: cadFileIndex ? cadFileIndex[i] : undefined,
                 ownerViewIndex: ownerViewIndex ? ownerViewIndex[i] : undefined,
                 elementIndex: elementIndex ? elementIndex[i] : undefined
@@ -14492,6 +14596,14 @@ export class CadInstanceTable implements ICadInstanceTable {
     
     async getAllIsViewSpecific(): Promise<boolean[] | undefined> {
         return (await this.entityTable.getBooleanArray("byte:IsViewSpecific"))
+    }
+    
+    async getIsExplodedPiece(cadInstanceIndex: number): Promise<boolean | undefined> {
+        return (await this.entityTable.getBoolean(cadInstanceIndex, "byte:IsExplodedPiece"))
+    }
+    
+    async getAllIsExplodedPiece(): Promise<boolean[] | undefined> {
+        return (await this.entityTable.getBooleanArray("byte:IsExplodedPiece"))
     }
     
     async getCadFileIndex(cadInstanceIndex: number): Promise<number | undefined> {
