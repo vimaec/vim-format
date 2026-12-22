@@ -2794,7 +2794,8 @@ namespace Vim.Format.ObjectModel
         public Relation<FamilyForm> _FamilyForm;
         public Relation<FamilyRecipeParameter> _FamilyParameter;
 
-        /// <summary>0 lock chain, 1 label on the form's face or sketch curve, 2 associated form parameter, 3 visibility, 4 material.</summary>
+        /// <summary>0 lock chain, 1 label on the form's face or sketch curve, 2 associated form parameter, 3 visibility, 4 material,
+        /// 5 a face held by Revit's automatic sketch dimension to a moving plane (any offset; not locked, not labelled).</summary>
         public int Via;
     }
 
