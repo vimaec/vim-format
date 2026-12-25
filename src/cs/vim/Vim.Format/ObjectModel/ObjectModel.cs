@@ -14,14 +14,68 @@ namespace Vim.Format.ObjectModel
         // ReSharper disable MemberHidesStaticFromOuterClass
         public static class History
         {
-            // Schema 5.24.0 = 5.23.0 + the option set of each design option, and the shapes of the options the 3D view does not show.
+            // Schema 5.26.0 = 5.25.0 + the option set of each design option, and the shapes of the options the 3D view does not show.
             // Schema additions
             //   Vim.DesignOption__index:Vim.DesignOptionSet:DesignOptionSet
             //   Vim.DesignOptionSet__index:Vim.Element:Element
             //   Vim.DesignOptionShape__index:Vim.DesignOption:DesignOption
             //   Vim.DesignOptionShape__index:Vim.Node:Node
             //   Vim.DesignOptionShape__int:MeshIndex
-            public const string v5_24_0 = "5.24.0";
+            public const string v5_26_0 = "5.26.0";
+
+            // Schema 5.25.0 = 5.23.0 + the rules of the Revit schedules: fields, filters, sorting and grouping. (5.24.0 is not used.)
+            // Schema additions
+            //   Vim.ScheduleField__byte:IsHidden
+            //   Vim.ScheduleField__byte:SuppressesLeadingZeros
+            //   Vim.ScheduleField__byte:SuppressesSpaces
+            //   Vim.ScheduleField__byte:SuppressesTrailingZeros
+            //   Vim.ScheduleField__byte:UsesDigitGrouping
+            //   Vim.ScheduleField__byte:UsesPlusPrefix
+            //   Vim.ScheduleField__double:Accuracy
+            //   Vim.ScheduleField__index:Vim.Schedule:Schedule
+            //   Vim.ScheduleField__int:Display
+            //   Vim.ScheduleField__int:FieldId
+            //   Vim.ScheduleField__int:Kind
+            //   Vim.ScheduleField__int:OrderIndex
+            //   Vim.ScheduleField__int:PercentageByFieldId
+            //   Vim.ScheduleField__int:PercentageOfFieldId
+            //   Vim.ScheduleField__string:Heading
+            //   Vim.ScheduleField__string:Name
+            //   Vim.ScheduleField__string:ParameterGuid
+            //   Vim.ScheduleField__string:Rounding
+            //   Vim.ScheduleField__string:SeveralValuesText
+            //   Vim.ScheduleField__string:Spec
+            //   Vim.ScheduleField__string:Symbol
+            //   Vim.ScheduleField__string:Unit
+            //   Vim.ScheduleFilter__double:NumberValue
+            //   Vim.ScheduleFilter__index:Vim.Schedule:Schedule
+            //   Vim.ScheduleFilter__int:Condition
+            //   Vim.ScheduleFilter__int:FieldId
+            //   Vim.ScheduleFilter__int:OrderIndex
+            //   Vim.ScheduleFilter__int:ValueKind
+            //   Vim.ScheduleFilter__long:ElementIdValue
+            //   Vim.ScheduleFilter__string:TextValue
+            //   Vim.ScheduleSortGroup__byte:IsDescending
+            //   Vim.ScheduleSortGroup__byte:ShowsBlankLine
+            //   Vim.ScheduleSortGroup__byte:ShowsFooter
+            //   Vim.ScheduleSortGroup__byte:ShowsFooterCount
+            //   Vim.ScheduleSortGroup__byte:ShowsFooterTitle
+            //   Vim.ScheduleSortGroup__byte:ShowsHeader
+            //   Vim.ScheduleSortGroup__index:Vim.Schedule:Schedule
+            //   Vim.ScheduleSortGroup__int:FieldId
+            //   Vim.ScheduleSortGroup__int:OrderIndex
+            //   Vim.Schedule__byte:IsFilteredBySheet
+            //   Vim.Schedule__byte:RulesAreKnown
+            //   Vim.Schedule__byte:ShowsGrandTotal
+            //   Vim.Schedule__byte:ShowsGrandTotalCount
+            //   Vim.Schedule__byte:ShowsGrandTotalTitle
+            //   Vim.Schedule__byte:ShowsHeadings
+            //   Vim.Schedule__byte:ShowsTitle
+            //   Vim.Schedule__index:Vim.AreaScheme:AreaScheme
+            //   Vim.Schedule__index:Vim.Phase:Phase
+            //   Vim.Schedule__index:Vim.PhaseFilter:PhaseFilter
+            //   Vim.Schedule__string:GrandTotalTitle
+            public const string v5_25_0 = "5.25.0";
 
             // Schema 5.23.0 = 5.22.0 + Revit schedules as Revit shows them: title and headings, which elements a schedule lists.
             // Schema additions
@@ -544,8 +598,9 @@ namespace Vim.Format.ObjectModel
         // ReSharper enable MemberHidesStaticFromOuterClass
 
         // [MAINTAIN] Add more object model SerializableVersions below and update the current one.
-        public static SerializableVersion Current => v5_24_0;
-        public static SerializableVersion v5_24_0 => SerializableVersion.Parse(History.v5_24_0);
+        public static SerializableVersion Current => v5_26_0;
+        public static SerializableVersion v5_26_0 => SerializableVersion.Parse(History.v5_26_0);
+        public static SerializableVersion v5_25_0 => SerializableVersion.Parse(History.v5_25_0);
         public static SerializableVersion v5_23_0 => SerializableVersion.Parse(History.v5_23_0);
         public static SerializableVersion v5_22_0 => SerializableVersion.Parse(History.v5_22_0);
         public static SerializableVersion v5_21_0 => SerializableVersion.Parse(History.v5_21_0);
@@ -1283,20 +1338,20 @@ namespace Vim.Format.ObjectModel
         public bool IsPrimary;
 
         /// <summary>
-        /// The set to which the option belongs (5.24.0). One option of each set is shown at a time.
+        /// The set to which the option belongs (5.26.0). One option of each set is shown at a time.
         /// </summary>
         public Relation<DesignOptionSet> _DesignOptionSet;
     }
 
     /// <summary>
-    /// A set of design options which are alternatives to each other (5.24.0). Its Element carries the name.
+    /// A set of design options which are alternatives to each other (5.26.0). Its Element carries the name.
     /// </summary>
     [TableName(TableNames.DesignOptionSet)]
     public partial class DesignOptionSet : EntityWithElement
     { }
 
     /// <summary>
-    /// A shape of a design option which the exported 3D view does not show (5.24.0). Written only by the exporter's "all design
+    /// A shape of a design option which the exported 3D view does not show (5.26.0). Written only by the exporter's "all design
     /// options" option (otherwise the table is empty).
     /// <para>
     /// The g3d instance of the Node has no mesh (<c>g3d:instance:mesh</c> is -1), so a reader which does not know this table
@@ -4224,7 +4279,8 @@ namespace Vim.Format.ObjectModel
 
         /// <summary>
         /// True if the ElementInSchedule rows are the elements the schedule lists. False if Revit does not say which:
-        /// a schedule of several categories with a filter, or a schedule whose elements could not be read.
+        /// a schedule of several categories with a filter, or a schedule whose elements could not be read. For the former the rows
+        /// are the elements before its filters (since 5.25.0; before, there were none).
         /// Elements in linked files are never among them.
         /// </summary>
         public bool ElementsAreKnown;
@@ -4249,6 +4305,61 @@ namespace Vim.Format.ObjectModel
         /// The category of the schedule. None for a schedule of several categories.
         /// </summary>
         public Relation<Category> _Category;
+
+        /// <summary>
+        /// True if the fields, filters and sorting of the schedule were read (5.25.0). False in a file from before, and when Revit could not give them.
+        /// </summary>
+        public bool RulesAreKnown;
+
+        /// <summary>
+        /// True if the schedule shows its title (5.25.0).
+        /// </summary>
+        public bool ShowsTitle;
+
+        /// <summary>
+        /// True if the schedule shows the headings of its columns (5.25.0).
+        /// </summary>
+        public bool ShowsHeadings;
+
+        /// <summary>
+        /// True if a row of grand totals ends the schedule (5.25.0).
+        /// </summary>
+        public bool ShowsGrandTotal;
+
+        /// <summary>
+        /// True if the row of grand totals starts with GrandTotalTitle (5.25.0).
+        /// </summary>
+        public bool ShowsGrandTotalTitle;
+
+        /// <summary>
+        /// True if the row of grand totals says how many elements the schedule lists (5.25.0).
+        /// </summary>
+        public bool ShowsGrandTotalCount;
+
+        /// <summary>
+        /// The title of the row of grand totals (5.25.0).
+        /// </summary>
+        public string GrandTotalTitle;
+
+        /// <summary>
+        /// True if the schedule lists only what is seen on the sheet it is on (5.25.0).
+        /// </summary>
+        public bool IsFilteredBySheet;
+
+        /// <summary>
+        /// The phase of the schedule (5.25.0).
+        /// </summary>
+        public Relation<Phase> _Phase;
+
+        /// <summary>
+        /// The phase filter of the schedule. None if it has none (5.25.0).
+        /// </summary>
+        public Relation<PhaseFilter> _PhaseFilter;
+
+        /// <summary>
+        /// The area scheme of a schedule of areas (5.25.0).
+        /// </summary>
+        public Relation<AreaScheme> _AreaScheme;
 
         public ScheduleKind GetKind()
             => (ScheduleKind) Kind;
@@ -4363,6 +4474,300 @@ namespace Vim.Format.ObjectModel
 
         /// <summary>
         /// The Schedule to which the heading belongs.
+        /// </summary>
+        public Relation<Schedule> _Schedule;
+    }
+
+    /// <summary>
+    /// Where the value of a ScheduleField comes from. The names are Revit's (ScheduleFieldType); Unknown is a kind Revit added later.
+    /// </summary>
+    public enum ScheduleFieldKind
+    {
+        Unknown = 0,
+        Instance = 1,
+        ElementType = 2,
+        Count = 3,
+        ViewBased = 4,
+        Formula = 5,
+        Percentage = 6,
+        Room = 7,
+        FromRoom = 8,
+        ToRoom = 9,
+        Space = 10,
+        ProjectInfo = 11,
+        Material = 12,
+        MaterialQuantity = 13,
+        RevitLinkInstance = 14,
+        RevitLinkType = 15,
+        StructuralMaterial = 16,
+        CombinedParameter = 17,
+        Host = 18,
+        HostCount = 19,
+        Analytical = 20,
+    }
+
+    /// <summary>
+    /// What a row of several elements shows for a ScheduleField. The names are Revit's (ScheduleFieldDisplayType).
+    /// </summary>
+    public enum ScheduleFieldDisplay
+    {
+        Standard = 0,
+        Totals = 1,
+        Max = 2,
+        Min = 3,
+        MinMax = 4,
+    }
+
+    /// <summary>
+    /// A field of a Schedule, in the order of the schedule: what its columns show and what its filters and sorting use (5.25.0).
+    /// Revit does not give the formula of a calculated value.
+    /// </summary>
+    [TableName(TableNames.ScheduleField)]
+    public partial class ScheduleField : Entity
+    {
+        /// <summary>
+        /// The place of the field in the schedule, from 0, hidden fields included.
+        /// </summary>
+        public int OrderIndex;
+
+        /// <summary>
+        /// Revit's number for the field, unique in the schedule: ScheduleFilter and ScheduleSortGroup name a field by it.
+        /// </summary>
+        public int FieldId;
+
+        /// <summary>
+        /// The integer representation of the ScheduleFieldKind enum: where the value comes from.
+        /// </summary>
+        public int Kind;
+
+        /// <summary>
+        /// The name of the field.
+        /// </summary>
+        public string Name;
+
+        /// <summary>
+        /// The heading of its column.
+        /// </summary>
+        public string Heading;
+
+        /// <summary>
+        /// The parameter the field shows, written as in ParameterDescriptor.Guid. Empty for a field which shows none (Count, a calculated value).
+        /// </summary>
+        public string ParameterGuid;
+
+        /// <summary>
+        /// True if the field has no column. Filters and sorting still use it.
+        /// </summary>
+        public bool IsHidden;
+
+        /// <summary>
+        /// The integer representation of the ScheduleFieldDisplay enum: what a row of several elements shows.
+        /// </summary>
+        public int Display;
+
+        /// <summary>
+        /// What a row shows when its elements do not have the same value.
+        /// </summary>
+        public string SeveralValuesText;
+
+        /// <summary>
+        /// The FieldId of the field a percentage is taken of, -1 if the field is not a percentage.
+        /// </summary>
+        public int PercentageOfFieldId;
+
+        /// <summary>
+        /// The FieldId of the field whose groups are the 100 % of a percentage, -1 for the whole schedule.
+        /// </summary>
+        public int PercentageByFieldId;
+
+        /// <summary>
+        /// What the field measures (Revit's spec type id), empty if it is not a number with a unit.
+        /// </summary>
+        public string Spec;
+
+        /// <summary>
+        /// The unit the numbers are written in (Revit's unit type id). The project's own when the field has none of its own.
+        /// </summary>
+        public string Unit;
+
+        /// <summary>
+        /// The unit symbol written after the numbers (Revit's symbol type id), empty for none.
+        /// </summary>
+        public string Symbol;
+
+        /// <summary>
+        /// The numbers are rounded to a multiple of this.
+        /// </summary>
+        public double Accuracy;
+
+        /// <summary>
+        /// How the numbers are rounded: Nearest, Up or Down.
+        /// </summary>
+        public string Rounding;
+
+        /// <summary>
+        /// True if the digits are grouped.
+        /// </summary>
+        public bool UsesDigitGrouping;
+
+        /// <summary>
+        /// True if 0 feet are left out.
+        /// </summary>
+        public bool SuppressesLeadingZeros;
+
+        /// <summary>
+        /// True if zeros at the end of the decimals are left out.
+        /// </summary>
+        public bool SuppressesTrailingZeros;
+
+        /// <summary>
+        /// True if a number above 0 starts with a plus sign.
+        /// </summary>
+        public bool UsesPlusPrefix;
+
+        /// <summary>
+        /// True if the spaces in feet and inches are left out.
+        /// </summary>
+        public bool SuppressesSpaces;
+
+        /// <summary>
+        /// The Schedule to which the field belongs.
+        /// </summary>
+        public Relation<Schedule> _Schedule;
+    }
+
+    /// <summary>
+    /// How a ScheduleFilter compares. The names are Revit's (ScheduleFilterType); Unknown is one Revit added later.
+    /// </summary>
+    public enum ScheduleFilterCondition
+    {
+        Unknown = 0,
+        Equal = 1,
+        NotEqual = 2,
+        GreaterThan = 3,
+        GreaterThanOrEqual = 4,
+        LessThan = 5,
+        LessThanOrEqual = 6,
+        Contains = 7,
+        NotContains = 8,
+        BeginsWith = 9,
+        NotBeginsWith = 10,
+        EndsWith = 11,
+        NotEndsWith = 12,
+        HasParameter = 13,
+        HasValue = 14,
+        HasNoValue = 15,
+        IsAssociatedWithGlobalParameter = 16,
+        IsNotAssociatedWithGlobalParameter = 17,
+    }
+
+    /// <summary>
+    /// What a ScheduleFilter compares with.
+    /// </summary>
+    public enum ScheduleFilterValueKind
+    {
+        None = 0,
+        Text = 1,
+        Number = 2,
+        Integer = 3,
+        Element = 4,
+    }
+
+    /// <summary>
+    /// A filter of a Schedule (5.25.0).
+    /// </summary>
+    [TableName(TableNames.ScheduleFilter)]
+    public partial class ScheduleFilter : Entity
+    {
+        /// <summary>
+        /// The place of the filter, from 0. An element has to pass all of them.
+        /// </summary>
+        public int OrderIndex;
+
+        /// <summary>
+        /// The FieldId of the ScheduleField it looks at.
+        /// </summary>
+        public int FieldId;
+
+        /// <summary>
+        /// The integer representation of the ScheduleFilterCondition enum.
+        /// </summary>
+        public int Condition;
+
+        /// <summary>
+        /// The integer representation of the ScheduleFilterValueKind enum: which of the values below it compares with.
+        /// </summary>
+        public int ValueKind;
+
+        /// <summary>
+        /// The text to compare with.
+        /// </summary>
+        public string TextValue;
+
+        /// <summary>
+        /// The number to compare with, in Revit's internal units.
+        /// </summary>
+        public double NumberValue;
+
+        /// <summary>
+        /// The Revit id of the element to compare with (a level, a type), -1 if it does not compare with one.
+        /// </summary>
+        public long ElementIdValue;
+
+        /// <summary>
+        /// The Schedule to which the filter belongs.
+        /// </summary>
+        public Relation<Schedule> _Schedule;
+    }
+
+    /// <summary>
+    /// A step in the sorting and grouping of a Schedule (5.25.0).
+    /// </summary>
+    [TableName(TableNames.ScheduleSortGroup)]
+    public partial class ScheduleSortGroup : Entity
+    {
+        /// <summary>
+        /// The place in the sorting, from 0.
+        /// </summary>
+        public int OrderIndex;
+
+        /// <summary>
+        /// The FieldId of the ScheduleField it sorts by.
+        /// </summary>
+        public int FieldId;
+
+        /// <summary>
+        /// True if the sorting is descending.
+        /// </summary>
+        public bool IsDescending;
+
+        /// <summary>
+        /// True if each group starts with a row with its name.
+        /// </summary>
+        public bool ShowsHeader;
+
+        /// <summary>
+        /// True if each group ends with a row of totals.
+        /// </summary>
+        public bool ShowsFooter;
+
+        /// <summary>
+        /// True if that row starts with the name of the group.
+        /// </summary>
+        public bool ShowsFooterTitle;
+
+        /// <summary>
+        /// True if that row says how many elements the group has.
+        /// </summary>
+        public bool ShowsFooterCount;
+
+        /// <summary>
+        /// True if an empty row follows each group but the last.
+        /// </summary>
+        public bool ShowsBlankLine;
+
+        /// <summary>
+        /// The Schedule to which the step belongs.
         /// </summary>
         public Relation<Schedule> _Schedule;
     }

@@ -12,7 +12,7 @@ using Vim.Util.Tests;
 namespace Vim.Format.Tests
 {
     /// <summary>
-    /// Object model 5.24.0: the shapes of the design options the exported 3D view does not show. Their instances have no mesh;
+    /// Object model 5.26.0: the shapes of the design options the exported 3D view does not show. Their instances have no mesh;
     /// DesignOptionShape names it, and every step which drops, merges or renumbers meshes keeps it on the same triangles.
     /// </summary>
     [TestFixture]

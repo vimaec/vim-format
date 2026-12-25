@@ -195,7 +195,8 @@ namespace Vim.Format.Merge
         /// <summary>Non-element tables whose rows belong to the row their first relation points at.</summary>
         private static readonly HashSet<string> OwnerChainedTables = new HashSet<string>
         {
-            TableNames.ScheduleColumn, TableNames.ScheduleCell, TableNames.ScheduleHeading, TableNames.CompoundStructureLayer,
+            TableNames.ScheduleColumn, TableNames.ScheduleCell, TableNames.ScheduleHeading,
+            TableNames.ScheduleField, TableNames.ScheduleFilter, TableNames.ScheduleSortGroup, TableNames.CompoundStructureLayer,
             TableNames.DesignOptionShape,
         };
 

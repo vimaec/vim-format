@@ -20272,9 +20272,23 @@ export interface ISchedule {
     readUtc?: string
     headingRowCount?: number
     readProblem?: string
+    rulesAreKnown?: boolean
+    showsTitle?: boolean
+    showsHeadings?: boolean
+    showsGrandTotal?: boolean
+    showsGrandTotalTitle?: boolean
+    showsGrandTotalCount?: boolean
+    grandTotalTitle?: string
+    isFilteredBySheet?: boolean
     
     categoryIndex?: number
     category?: ICategory
+    phaseIndex?: number
+    phase?: IPhase
+    phaseFilterIndex?: number
+    phaseFilter?: IPhaseFilter
+    areaSchemeIndex?: number
+    areaScheme?: IAreaScheme
     elementIndex?: number
     element?: IElement
 }
@@ -20298,10 +20312,35 @@ export interface IScheduleTable {
     getAllHeadingRowCount(): Promise<number[] | undefined>
     getReadProblem(scheduleIndex: number): Promise<string | undefined>
     getAllReadProblem(): Promise<string[] | undefined>
+    getRulesAreKnown(scheduleIndex: number): Promise<boolean | undefined>
+    getAllRulesAreKnown(): Promise<boolean[] | undefined>
+    getShowsTitle(scheduleIndex: number): Promise<boolean | undefined>
+    getAllShowsTitle(): Promise<boolean[] | undefined>
+    getShowsHeadings(scheduleIndex: number): Promise<boolean | undefined>
+    getAllShowsHeadings(): Promise<boolean[] | undefined>
+    getShowsGrandTotal(scheduleIndex: number): Promise<boolean | undefined>
+    getAllShowsGrandTotal(): Promise<boolean[] | undefined>
+    getShowsGrandTotalTitle(scheduleIndex: number): Promise<boolean | undefined>
+    getAllShowsGrandTotalTitle(): Promise<boolean[] | undefined>
+    getShowsGrandTotalCount(scheduleIndex: number): Promise<boolean | undefined>
+    getAllShowsGrandTotalCount(): Promise<boolean[] | undefined>
+    getGrandTotalTitle(scheduleIndex: number): Promise<string | undefined>
+    getAllGrandTotalTitle(): Promise<string[] | undefined>
+    getIsFilteredBySheet(scheduleIndex: number): Promise<boolean | undefined>
+    getAllIsFilteredBySheet(): Promise<boolean[] | undefined>
     
     getCategoryIndex(scheduleIndex: number): Promise<number | undefined>
     getAllCategoryIndex(): Promise<number[] | undefined>
     getCategory(scheduleIndex: number): Promise<ICategory | undefined>
+    getPhaseIndex(scheduleIndex: number): Promise<number | undefined>
+    getAllPhaseIndex(): Promise<number[] | undefined>
+    getPhase(scheduleIndex: number): Promise<IPhase | undefined>
+    getPhaseFilterIndex(scheduleIndex: number): Promise<number | undefined>
+    getAllPhaseFilterIndex(): Promise<number[] | undefined>
+    getPhaseFilter(scheduleIndex: number): Promise<IPhaseFilter | undefined>
+    getAreaSchemeIndex(scheduleIndex: number): Promise<number | undefined>
+    getAllAreaSchemeIndex(): Promise<number[] | undefined>
+    getAreaScheme(scheduleIndex: number): Promise<IAreaScheme | undefined>
     getElementIndex(scheduleIndex: number): Promise<number | undefined>
     getAllElementIndex(): Promise<number[] | undefined>
     getElement(scheduleIndex: number): Promise<IElement | undefined>
@@ -20316,9 +20355,23 @@ export class Schedule implements ISchedule {
     readUtc?: string
     headingRowCount?: number
     readProblem?: string
+    rulesAreKnown?: boolean
+    showsTitle?: boolean
+    showsHeadings?: boolean
+    showsGrandTotal?: boolean
+    showsGrandTotalTitle?: boolean
+    showsGrandTotalCount?: boolean
+    grandTotalTitle?: string
+    isFilteredBySheet?: boolean
     
     categoryIndex?: number
     category?: ICategory
+    phaseIndex?: number
+    phase?: IPhase
+    phaseFilterIndex?: number
+    phaseFilter?: IPhaseFilter
+    areaSchemeIndex?: number
+    areaScheme?: IAreaScheme
     elementIndex?: number
     element?: IElement
     
@@ -20334,7 +20387,18 @@ export class Schedule implements ISchedule {
             table.getReadUtc(index).then(v => result.readUtc = v),
             table.getHeadingRowCount(index).then(v => result.headingRowCount = v),
             table.getReadProblem(index).then(v => result.readProblem = v),
+            table.getRulesAreKnown(index).then(v => result.rulesAreKnown = v),
+            table.getShowsTitle(index).then(v => result.showsTitle = v),
+            table.getShowsHeadings(index).then(v => result.showsHeadings = v),
+            table.getShowsGrandTotal(index).then(v => result.showsGrandTotal = v),
+            table.getShowsGrandTotalTitle(index).then(v => result.showsGrandTotalTitle = v),
+            table.getShowsGrandTotalCount(index).then(v => result.showsGrandTotalCount = v),
+            table.getGrandTotalTitle(index).then(v => result.grandTotalTitle = v),
+            table.getIsFilteredBySheet(index).then(v => result.isFilteredBySheet = v),
             table.getCategoryIndex(index).then(v => result.categoryIndex = v),
+            table.getPhaseIndex(index).then(v => result.phaseIndex = v),
+            table.getPhaseFilterIndex(index).then(v => result.phaseFilterIndex = v),
+            table.getAreaSchemeIndex(index).then(v => result.areaSchemeIndex = v),
             table.getElementIndex(index).then(v => result.elementIndex = v),
         ])
         
@@ -20378,7 +20442,18 @@ export class ScheduleTable implements IScheduleTable {
         let readUtc: string[] | undefined
         let headingRowCount: number[] | undefined
         let readProblem: string[] | undefined
+        let rulesAreKnown: boolean[] | undefined
+        let showsTitle: boolean[] | undefined
+        let showsHeadings: boolean[] | undefined
+        let showsGrandTotal: boolean[] | undefined
+        let showsGrandTotalTitle: boolean[] | undefined
+        let showsGrandTotalCount: boolean[] | undefined
+        let grandTotalTitle: string[] | undefined
+        let isFilteredBySheet: boolean[] | undefined
         let categoryIndex: number[] | undefined
+        let phaseIndex: number[] | undefined
+        let phaseFilterIndex: number[] | undefined
+        let areaSchemeIndex: number[] | undefined
         let elementIndex: number[] | undefined
         
         await Promise.all([
@@ -20389,7 +20464,18 @@ export class ScheduleTable implements IScheduleTable {
             (async () => { readUtc = (await localTable.getStringArray("string:ReadUtc")) })(),
             (async () => { headingRowCount = (await localTable.getNumberArray("int:HeadingRowCount")) })(),
             (async () => { readProblem = (await localTable.getStringArray("string:ReadProblem")) })(),
+            (async () => { rulesAreKnown = (await localTable.getBooleanArray("byte:RulesAreKnown")) })(),
+            (async () => { showsTitle = (await localTable.getBooleanArray("byte:ShowsTitle")) })(),
+            (async () => { showsHeadings = (await localTable.getBooleanArray("byte:ShowsHeadings")) })(),
+            (async () => { showsGrandTotal = (await localTable.getBooleanArray("byte:ShowsGrandTotal")) })(),
+            (async () => { showsGrandTotalTitle = (await localTable.getBooleanArray("byte:ShowsGrandTotalTitle")) })(),
+            (async () => { showsGrandTotalCount = (await localTable.getBooleanArray("byte:ShowsGrandTotalCount")) })(),
+            (async () => { grandTotalTitle = (await localTable.getStringArray("string:GrandTotalTitle")) })(),
+            (async () => { isFilteredBySheet = (await localTable.getBooleanArray("byte:IsFilteredBySheet")) })(),
             (async () => { categoryIndex = (await localTable.getNumberArray("index:Vim.Category:Category")) })(),
+            (async () => { phaseIndex = (await localTable.getNumberArray("index:Vim.Phase:Phase")) })(),
+            (async () => { phaseFilterIndex = (await localTable.getNumberArray("index:Vim.PhaseFilter:PhaseFilter")) })(),
+            (async () => { areaSchemeIndex = (await localTable.getNumberArray("index:Vim.AreaScheme:AreaScheme")) })(),
             (async () => { elementIndex = (await localTable.getNumberArray("index:Vim.Element:Element")) })(),
         ])
         
@@ -20406,7 +20492,18 @@ export class ScheduleTable implements IScheduleTable {
                 readUtc: readUtc ? readUtc[i] : undefined,
                 headingRowCount: headingRowCount ? headingRowCount[i] : undefined,
                 readProblem: readProblem ? readProblem[i] : undefined,
+                rulesAreKnown: rulesAreKnown ? rulesAreKnown[i] : undefined,
+                showsTitle: showsTitle ? showsTitle[i] : undefined,
+                showsHeadings: showsHeadings ? showsHeadings[i] : undefined,
+                showsGrandTotal: showsGrandTotal ? showsGrandTotal[i] : undefined,
+                showsGrandTotalTitle: showsGrandTotalTitle ? showsGrandTotalTitle[i] : undefined,
+                showsGrandTotalCount: showsGrandTotalCount ? showsGrandTotalCount[i] : undefined,
+                grandTotalTitle: grandTotalTitle ? grandTotalTitle[i] : undefined,
+                isFilteredBySheet: isFilteredBySheet ? isFilteredBySheet[i] : undefined,
                 categoryIndex: categoryIndex ? categoryIndex[i] : undefined,
+                phaseIndex: phaseIndex ? phaseIndex[i] : undefined,
+                phaseFilterIndex: phaseFilterIndex ? phaseFilterIndex[i] : undefined,
+                areaSchemeIndex: areaSchemeIndex ? areaSchemeIndex[i] : undefined,
                 elementIndex: elementIndex ? elementIndex[i] : undefined
             })
         }
@@ -20470,6 +20567,70 @@ export class ScheduleTable implements IScheduleTable {
         return (await this.entityTable.getStringArray("string:ReadProblem"))
     }
     
+    async getRulesAreKnown(scheduleIndex: number): Promise<boolean | undefined> {
+        return (await this.entityTable.getBoolean(scheduleIndex, "byte:RulesAreKnown"))
+    }
+    
+    async getAllRulesAreKnown(): Promise<boolean[] | undefined> {
+        return (await this.entityTable.getBooleanArray("byte:RulesAreKnown"))
+    }
+    
+    async getShowsTitle(scheduleIndex: number): Promise<boolean | undefined> {
+        return (await this.entityTable.getBoolean(scheduleIndex, "byte:ShowsTitle"))
+    }
+    
+    async getAllShowsTitle(): Promise<boolean[] | undefined> {
+        return (await this.entityTable.getBooleanArray("byte:ShowsTitle"))
+    }
+    
+    async getShowsHeadings(scheduleIndex: number): Promise<boolean | undefined> {
+        return (await this.entityTable.getBoolean(scheduleIndex, "byte:ShowsHeadings"))
+    }
+    
+    async getAllShowsHeadings(): Promise<boolean[] | undefined> {
+        return (await this.entityTable.getBooleanArray("byte:ShowsHeadings"))
+    }
+    
+    async getShowsGrandTotal(scheduleIndex: number): Promise<boolean | undefined> {
+        return (await this.entityTable.getBoolean(scheduleIndex, "byte:ShowsGrandTotal"))
+    }
+    
+    async getAllShowsGrandTotal(): Promise<boolean[] | undefined> {
+        return (await this.entityTable.getBooleanArray("byte:ShowsGrandTotal"))
+    }
+    
+    async getShowsGrandTotalTitle(scheduleIndex: number): Promise<boolean | undefined> {
+        return (await this.entityTable.getBoolean(scheduleIndex, "byte:ShowsGrandTotalTitle"))
+    }
+    
+    async getAllShowsGrandTotalTitle(): Promise<boolean[] | undefined> {
+        return (await this.entityTable.getBooleanArray("byte:ShowsGrandTotalTitle"))
+    }
+    
+    async getShowsGrandTotalCount(scheduleIndex: number): Promise<boolean | undefined> {
+        return (await this.entityTable.getBoolean(scheduleIndex, "byte:ShowsGrandTotalCount"))
+    }
+    
+    async getAllShowsGrandTotalCount(): Promise<boolean[] | undefined> {
+        return (await this.entityTable.getBooleanArray("byte:ShowsGrandTotalCount"))
+    }
+    
+    async getGrandTotalTitle(scheduleIndex: number): Promise<string | undefined> {
+        return (await this.entityTable.getString(scheduleIndex, "string:GrandTotalTitle"))
+    }
+    
+    async getAllGrandTotalTitle(): Promise<string[] | undefined> {
+        return (await this.entityTable.getStringArray("string:GrandTotalTitle"))
+    }
+    
+    async getIsFilteredBySheet(scheduleIndex: number): Promise<boolean | undefined> {
+        return (await this.entityTable.getBoolean(scheduleIndex, "byte:IsFilteredBySheet"))
+    }
+    
+    async getAllIsFilteredBySheet(): Promise<boolean[] | undefined> {
+        return (await this.entityTable.getBooleanArray("byte:IsFilteredBySheet"))
+    }
+    
     async getCategoryIndex(scheduleIndex: number): Promise<number | undefined> {
         return await this.entityTable.getNumber(scheduleIndex, "index:Vim.Category:Category")
     }
@@ -20486,6 +20647,60 @@ export class ScheduleTable implements IScheduleTable {
         }
         
         return await this.document.category?.get(index)
+    }
+    
+    async getPhaseIndex(scheduleIndex: number): Promise<number | undefined> {
+        return await this.entityTable.getNumber(scheduleIndex, "index:Vim.Phase:Phase")
+    }
+    
+    async getAllPhaseIndex(): Promise<number[] | undefined> {
+        return await this.entityTable.getNumberArray("index:Vim.Phase:Phase")
+    }
+    
+    async getPhase(scheduleIndex: number): Promise<IPhase | undefined> {
+        const index = await this.getPhaseIndex(scheduleIndex)
+        
+        if (index === undefined) {
+            return undefined
+        }
+        
+        return await this.document.phase?.get(index)
+    }
+    
+    async getPhaseFilterIndex(scheduleIndex: number): Promise<number | undefined> {
+        return await this.entityTable.getNumber(scheduleIndex, "index:Vim.PhaseFilter:PhaseFilter")
+    }
+    
+    async getAllPhaseFilterIndex(): Promise<number[] | undefined> {
+        return await this.entityTable.getNumberArray("index:Vim.PhaseFilter:PhaseFilter")
+    }
+    
+    async getPhaseFilter(scheduleIndex: number): Promise<IPhaseFilter | undefined> {
+        const index = await this.getPhaseFilterIndex(scheduleIndex)
+        
+        if (index === undefined) {
+            return undefined
+        }
+        
+        return await this.document.phaseFilter?.get(index)
+    }
+    
+    async getAreaSchemeIndex(scheduleIndex: number): Promise<number | undefined> {
+        return await this.entityTable.getNumber(scheduleIndex, "index:Vim.AreaScheme:AreaScheme")
+    }
+    
+    async getAllAreaSchemeIndex(): Promise<number[] | undefined> {
+        return await this.entityTable.getNumberArray("index:Vim.AreaScheme:AreaScheme")
+    }
+    
+    async getAreaScheme(scheduleIndex: number): Promise<IAreaScheme | undefined> {
+        const index = await this.getAreaSchemeIndex(scheduleIndex)
+        
+        if (index === undefined) {
+            return undefined
+        }
+        
+        return await this.document.areaScheme?.get(index)
     }
     
     async getElementIndex(scheduleIndex: number): Promise<number | undefined> {
@@ -21018,6 +21233,894 @@ export class ScheduleHeadingTable implements IScheduleHeadingTable {
     
     async getSchedule(scheduleHeadingIndex: number): Promise<ISchedule | undefined> {
         const index = await this.getScheduleIndex(scheduleHeadingIndex)
+        
+        if (index === undefined) {
+            return undefined
+        }
+        
+        return await this.document.schedule?.get(index)
+    }
+    
+}
+
+export interface IScheduleField {
+    index: number
+    orderIndex?: number
+    fieldId?: number
+    kind?: number
+    name?: string
+    heading?: string
+    parameterGuid?: string
+    isHidden?: boolean
+    display?: number
+    severalValuesText?: string
+    percentageOfFieldId?: number
+    percentageByFieldId?: number
+    spec?: string
+    unit?: string
+    symbol?: string
+    accuracy?: number
+    rounding?: string
+    usesDigitGrouping?: boolean
+    suppressesLeadingZeros?: boolean
+    suppressesTrailingZeros?: boolean
+    usesPlusPrefix?: boolean
+    suppressesSpaces?: boolean
+    
+    scheduleIndex?: number
+    schedule?: ISchedule
+}
+
+export interface IScheduleFieldTable {
+    getCount(): Promise<number>
+    get(scheduleFieldIndex: number): Promise<IScheduleField>
+    getAll(): Promise<IScheduleField[]>
+    
+    getOrderIndex(scheduleFieldIndex: number): Promise<number | undefined>
+    getAllOrderIndex(): Promise<number[] | undefined>
+    getFieldId(scheduleFieldIndex: number): Promise<number | undefined>
+    getAllFieldId(): Promise<number[] | undefined>
+    getKind(scheduleFieldIndex: number): Promise<number | undefined>
+    getAllKind(): Promise<number[] | undefined>
+    getName(scheduleFieldIndex: number): Promise<string | undefined>
+    getAllName(): Promise<string[] | undefined>
+    getHeading(scheduleFieldIndex: number): Promise<string | undefined>
+    getAllHeading(): Promise<string[] | undefined>
+    getParameterGuid(scheduleFieldIndex: number): Promise<string | undefined>
+    getAllParameterGuid(): Promise<string[] | undefined>
+    getIsHidden(scheduleFieldIndex: number): Promise<boolean | undefined>
+    getAllIsHidden(): Promise<boolean[] | undefined>
+    getDisplay(scheduleFieldIndex: number): Promise<number | undefined>
+    getAllDisplay(): Promise<number[] | undefined>
+    getSeveralValuesText(scheduleFieldIndex: number): Promise<string | undefined>
+    getAllSeveralValuesText(): Promise<string[] | undefined>
+    getPercentageOfFieldId(scheduleFieldIndex: number): Promise<number | undefined>
+    getAllPercentageOfFieldId(): Promise<number[] | undefined>
+    getPercentageByFieldId(scheduleFieldIndex: number): Promise<number | undefined>
+    getAllPercentageByFieldId(): Promise<number[] | undefined>
+    getSpec(scheduleFieldIndex: number): Promise<string | undefined>
+    getAllSpec(): Promise<string[] | undefined>
+    getUnit(scheduleFieldIndex: number): Promise<string | undefined>
+    getAllUnit(): Promise<string[] | undefined>
+    getSymbol(scheduleFieldIndex: number): Promise<string | undefined>
+    getAllSymbol(): Promise<string[] | undefined>
+    getAccuracy(scheduleFieldIndex: number): Promise<number | undefined>
+    getAllAccuracy(): Promise<number[] | undefined>
+    getRounding(scheduleFieldIndex: number): Promise<string | undefined>
+    getAllRounding(): Promise<string[] | undefined>
+    getUsesDigitGrouping(scheduleFieldIndex: number): Promise<boolean | undefined>
+    getAllUsesDigitGrouping(): Promise<boolean[] | undefined>
+    getSuppressesLeadingZeros(scheduleFieldIndex: number): Promise<boolean | undefined>
+    getAllSuppressesLeadingZeros(): Promise<boolean[] | undefined>
+    getSuppressesTrailingZeros(scheduleFieldIndex: number): Promise<boolean | undefined>
+    getAllSuppressesTrailingZeros(): Promise<boolean[] | undefined>
+    getUsesPlusPrefix(scheduleFieldIndex: number): Promise<boolean | undefined>
+    getAllUsesPlusPrefix(): Promise<boolean[] | undefined>
+    getSuppressesSpaces(scheduleFieldIndex: number): Promise<boolean | undefined>
+    getAllSuppressesSpaces(): Promise<boolean[] | undefined>
+    
+    getScheduleIndex(scheduleFieldIndex: number): Promise<number | undefined>
+    getAllScheduleIndex(): Promise<number[] | undefined>
+    getSchedule(scheduleFieldIndex: number): Promise<ISchedule | undefined>
+}
+
+export class ScheduleField implements IScheduleField {
+    index: number
+    orderIndex?: number
+    fieldId?: number
+    kind?: number
+    name?: string
+    heading?: string
+    parameterGuid?: string
+    isHidden?: boolean
+    display?: number
+    severalValuesText?: string
+    percentageOfFieldId?: number
+    percentageByFieldId?: number
+    spec?: string
+    unit?: string
+    symbol?: string
+    accuracy?: number
+    rounding?: string
+    usesDigitGrouping?: boolean
+    suppressesLeadingZeros?: boolean
+    suppressesTrailingZeros?: boolean
+    usesPlusPrefix?: boolean
+    suppressesSpaces?: boolean
+    
+    scheduleIndex?: number
+    schedule?: ISchedule
+    
+    static async createFromTable(table: IScheduleFieldTable, index: number): Promise<IScheduleField> {
+        let result = new ScheduleField()
+        result.index = index
+        
+        await Promise.all([
+            table.getOrderIndex(index).then(v => result.orderIndex = v),
+            table.getFieldId(index).then(v => result.fieldId = v),
+            table.getKind(index).then(v => result.kind = v),
+            table.getName(index).then(v => result.name = v),
+            table.getHeading(index).then(v => result.heading = v),
+            table.getParameterGuid(index).then(v => result.parameterGuid = v),
+            table.getIsHidden(index).then(v => result.isHidden = v),
+            table.getDisplay(index).then(v => result.display = v),
+            table.getSeveralValuesText(index).then(v => result.severalValuesText = v),
+            table.getPercentageOfFieldId(index).then(v => result.percentageOfFieldId = v),
+            table.getPercentageByFieldId(index).then(v => result.percentageByFieldId = v),
+            table.getSpec(index).then(v => result.spec = v),
+            table.getUnit(index).then(v => result.unit = v),
+            table.getSymbol(index).then(v => result.symbol = v),
+            table.getAccuracy(index).then(v => result.accuracy = v),
+            table.getRounding(index).then(v => result.rounding = v),
+            table.getUsesDigitGrouping(index).then(v => result.usesDigitGrouping = v),
+            table.getSuppressesLeadingZeros(index).then(v => result.suppressesLeadingZeros = v),
+            table.getSuppressesTrailingZeros(index).then(v => result.suppressesTrailingZeros = v),
+            table.getUsesPlusPrefix(index).then(v => result.usesPlusPrefix = v),
+            table.getSuppressesSpaces(index).then(v => result.suppressesSpaces = v),
+            table.getScheduleIndex(index).then(v => result.scheduleIndex = v),
+        ])
+        
+        return result
+    }
+}
+
+export class ScheduleFieldTable implements IScheduleFieldTable {
+    private document: VimDocument
+    private entityTable: EntityTable
+    
+    static async createFromDocument(document: VimDocument): Promise<IScheduleFieldTable | undefined> {
+        const entity = await document.entities.getBfast("Vim.ScheduleField")
+        
+        if (!entity) {
+            return undefined
+        }
+        
+        let table = new ScheduleFieldTable()
+        table.document = document
+        table.entityTable = new EntityTable(entity, document.strings)
+        
+        return table
+    }
+    
+    getCount(): Promise<number> {
+        return this.entityTable.getCount()
+    }
+    
+    async get(scheduleFieldIndex: number): Promise<IScheduleField> {
+        return await ScheduleField.createFromTable(this, scheduleFieldIndex)
+    }
+    
+    async getAll(): Promise<IScheduleField[]> {
+        const localTable = await this.entityTable.getLocal()
+        
+        let orderIndex: number[] | undefined
+        let fieldId: number[] | undefined
+        let kind: number[] | undefined
+        let name: string[] | undefined
+        let heading: string[] | undefined
+        let parameterGuid: string[] | undefined
+        let isHidden: boolean[] | undefined
+        let display: number[] | undefined
+        let severalValuesText: string[] | undefined
+        let percentageOfFieldId: number[] | undefined
+        let percentageByFieldId: number[] | undefined
+        let spec: string[] | undefined
+        let unit: string[] | undefined
+        let symbol: string[] | undefined
+        let accuracy: number[] | undefined
+        let rounding: string[] | undefined
+        let usesDigitGrouping: boolean[] | undefined
+        let suppressesLeadingZeros: boolean[] | undefined
+        let suppressesTrailingZeros: boolean[] | undefined
+        let usesPlusPrefix: boolean[] | undefined
+        let suppressesSpaces: boolean[] | undefined
+        let scheduleIndex: number[] | undefined
+        
+        await Promise.all([
+            (async () => { orderIndex = (await localTable.getNumberArray("int:OrderIndex")) })(),
+            (async () => { fieldId = (await localTable.getNumberArray("int:FieldId")) })(),
+            (async () => { kind = (await localTable.getNumberArray("int:Kind")) })(),
+            (async () => { name = (await localTable.getStringArray("string:Name")) })(),
+            (async () => { heading = (await localTable.getStringArray("string:Heading")) })(),
+            (async () => { parameterGuid = (await localTable.getStringArray("string:ParameterGuid")) })(),
+            (async () => { isHidden = (await localTable.getBooleanArray("byte:IsHidden")) })(),
+            (async () => { display = (await localTable.getNumberArray("int:Display")) })(),
+            (async () => { severalValuesText = (await localTable.getStringArray("string:SeveralValuesText")) })(),
+            (async () => { percentageOfFieldId = (await localTable.getNumberArray("int:PercentageOfFieldId")) })(),
+            (async () => { percentageByFieldId = (await localTable.getNumberArray("int:PercentageByFieldId")) })(),
+            (async () => { spec = (await localTable.getStringArray("string:Spec")) })(),
+            (async () => { unit = (await localTable.getStringArray("string:Unit")) })(),
+            (async () => { symbol = (await localTable.getStringArray("string:Symbol")) })(),
+            (async () => { accuracy = (await localTable.getNumberArray("double:Accuracy")) })(),
+            (async () => { rounding = (await localTable.getStringArray("string:Rounding")) })(),
+            (async () => { usesDigitGrouping = (await localTable.getBooleanArray("byte:UsesDigitGrouping")) })(),
+            (async () => { suppressesLeadingZeros = (await localTable.getBooleanArray("byte:SuppressesLeadingZeros")) })(),
+            (async () => { suppressesTrailingZeros = (await localTable.getBooleanArray("byte:SuppressesTrailingZeros")) })(),
+            (async () => { usesPlusPrefix = (await localTable.getBooleanArray("byte:UsesPlusPrefix")) })(),
+            (async () => { suppressesSpaces = (await localTable.getBooleanArray("byte:SuppressesSpaces")) })(),
+            (async () => { scheduleIndex = (await localTable.getNumberArray("index:Vim.Schedule:Schedule")) })(),
+        ])
+        
+        let scheduleField: IScheduleField[] = []
+        
+        const rowCount = await this.getCount()
+        for (let i = 0; i < rowCount; i++) {
+            scheduleField.push({
+                index: i,
+                orderIndex: orderIndex ? orderIndex[i] : undefined,
+                fieldId: fieldId ? fieldId[i] : undefined,
+                kind: kind ? kind[i] : undefined,
+                name: name ? name[i] : undefined,
+                heading: heading ? heading[i] : undefined,
+                parameterGuid: parameterGuid ? parameterGuid[i] : undefined,
+                isHidden: isHidden ? isHidden[i] : undefined,
+                display: display ? display[i] : undefined,
+                severalValuesText: severalValuesText ? severalValuesText[i] : undefined,
+                percentageOfFieldId: percentageOfFieldId ? percentageOfFieldId[i] : undefined,
+                percentageByFieldId: percentageByFieldId ? percentageByFieldId[i] : undefined,
+                spec: spec ? spec[i] : undefined,
+                unit: unit ? unit[i] : undefined,
+                symbol: symbol ? symbol[i] : undefined,
+                accuracy: accuracy ? accuracy[i] : undefined,
+                rounding: rounding ? rounding[i] : undefined,
+                usesDigitGrouping: usesDigitGrouping ? usesDigitGrouping[i] : undefined,
+                suppressesLeadingZeros: suppressesLeadingZeros ? suppressesLeadingZeros[i] : undefined,
+                suppressesTrailingZeros: suppressesTrailingZeros ? suppressesTrailingZeros[i] : undefined,
+                usesPlusPrefix: usesPlusPrefix ? usesPlusPrefix[i] : undefined,
+                suppressesSpaces: suppressesSpaces ? suppressesSpaces[i] : undefined,
+                scheduleIndex: scheduleIndex ? scheduleIndex[i] : undefined
+            })
+        }
+        
+        return scheduleField
+    }
+    
+    async getOrderIndex(scheduleFieldIndex: number): Promise<number | undefined> {
+        return (await this.entityTable.getNumber(scheduleFieldIndex, "int:OrderIndex"))
+    }
+    
+    async getAllOrderIndex(): Promise<number[] | undefined> {
+        return (await this.entityTable.getNumberArray("int:OrderIndex"))
+    }
+    
+    async getFieldId(scheduleFieldIndex: number): Promise<number | undefined> {
+        return (await this.entityTable.getNumber(scheduleFieldIndex, "int:FieldId"))
+    }
+    
+    async getAllFieldId(): Promise<number[] | undefined> {
+        return (await this.entityTable.getNumberArray("int:FieldId"))
+    }
+    
+    async getKind(scheduleFieldIndex: number): Promise<number | undefined> {
+        return (await this.entityTable.getNumber(scheduleFieldIndex, "int:Kind"))
+    }
+    
+    async getAllKind(): Promise<number[] | undefined> {
+        return (await this.entityTable.getNumberArray("int:Kind"))
+    }
+    
+    async getName(scheduleFieldIndex: number): Promise<string | undefined> {
+        return (await this.entityTable.getString(scheduleFieldIndex, "string:Name"))
+    }
+    
+    async getAllName(): Promise<string[] | undefined> {
+        return (await this.entityTable.getStringArray("string:Name"))
+    }
+    
+    async getHeading(scheduleFieldIndex: number): Promise<string | undefined> {
+        return (await this.entityTable.getString(scheduleFieldIndex, "string:Heading"))
+    }
+    
+    async getAllHeading(): Promise<string[] | undefined> {
+        return (await this.entityTable.getStringArray("string:Heading"))
+    }
+    
+    async getParameterGuid(scheduleFieldIndex: number): Promise<string | undefined> {
+        return (await this.entityTable.getString(scheduleFieldIndex, "string:ParameterGuid"))
+    }
+    
+    async getAllParameterGuid(): Promise<string[] | undefined> {
+        return (await this.entityTable.getStringArray("string:ParameterGuid"))
+    }
+    
+    async getIsHidden(scheduleFieldIndex: number): Promise<boolean | undefined> {
+        return (await this.entityTable.getBoolean(scheduleFieldIndex, "byte:IsHidden"))
+    }
+    
+    async getAllIsHidden(): Promise<boolean[] | undefined> {
+        return (await this.entityTable.getBooleanArray("byte:IsHidden"))
+    }
+    
+    async getDisplay(scheduleFieldIndex: number): Promise<number | undefined> {
+        return (await this.entityTable.getNumber(scheduleFieldIndex, "int:Display"))
+    }
+    
+    async getAllDisplay(): Promise<number[] | undefined> {
+        return (await this.entityTable.getNumberArray("int:Display"))
+    }
+    
+    async getSeveralValuesText(scheduleFieldIndex: number): Promise<string | undefined> {
+        return (await this.entityTable.getString(scheduleFieldIndex, "string:SeveralValuesText"))
+    }
+    
+    async getAllSeveralValuesText(): Promise<string[] | undefined> {
+        return (await this.entityTable.getStringArray("string:SeveralValuesText"))
+    }
+    
+    async getPercentageOfFieldId(scheduleFieldIndex: number): Promise<number | undefined> {
+        return (await this.entityTable.getNumber(scheduleFieldIndex, "int:PercentageOfFieldId"))
+    }
+    
+    async getAllPercentageOfFieldId(): Promise<number[] | undefined> {
+        return (await this.entityTable.getNumberArray("int:PercentageOfFieldId"))
+    }
+    
+    async getPercentageByFieldId(scheduleFieldIndex: number): Promise<number | undefined> {
+        return (await this.entityTable.getNumber(scheduleFieldIndex, "int:PercentageByFieldId"))
+    }
+    
+    async getAllPercentageByFieldId(): Promise<number[] | undefined> {
+        return (await this.entityTable.getNumberArray("int:PercentageByFieldId"))
+    }
+    
+    async getSpec(scheduleFieldIndex: number): Promise<string | undefined> {
+        return (await this.entityTable.getString(scheduleFieldIndex, "string:Spec"))
+    }
+    
+    async getAllSpec(): Promise<string[] | undefined> {
+        return (await this.entityTable.getStringArray("string:Spec"))
+    }
+    
+    async getUnit(scheduleFieldIndex: number): Promise<string | undefined> {
+        return (await this.entityTable.getString(scheduleFieldIndex, "string:Unit"))
+    }
+    
+    async getAllUnit(): Promise<string[] | undefined> {
+        return (await this.entityTable.getStringArray("string:Unit"))
+    }
+    
+    async getSymbol(scheduleFieldIndex: number): Promise<string | undefined> {
+        return (await this.entityTable.getString(scheduleFieldIndex, "string:Symbol"))
+    }
+    
+    async getAllSymbol(): Promise<string[] | undefined> {
+        return (await this.entityTable.getStringArray("string:Symbol"))
+    }
+    
+    async getAccuracy(scheduleFieldIndex: number): Promise<number | undefined> {
+        return (await this.entityTable.getNumber(scheduleFieldIndex, "double:Accuracy"))
+    }
+    
+    async getAllAccuracy(): Promise<number[] | undefined> {
+        return (await this.entityTable.getNumberArray("double:Accuracy"))
+    }
+    
+    async getRounding(scheduleFieldIndex: number): Promise<string | undefined> {
+        return (await this.entityTable.getString(scheduleFieldIndex, "string:Rounding"))
+    }
+    
+    async getAllRounding(): Promise<string[] | undefined> {
+        return (await this.entityTable.getStringArray("string:Rounding"))
+    }
+    
+    async getUsesDigitGrouping(scheduleFieldIndex: number): Promise<boolean | undefined> {
+        return (await this.entityTable.getBoolean(scheduleFieldIndex, "byte:UsesDigitGrouping"))
+    }
+    
+    async getAllUsesDigitGrouping(): Promise<boolean[] | undefined> {
+        return (await this.entityTable.getBooleanArray("byte:UsesDigitGrouping"))
+    }
+    
+    async getSuppressesLeadingZeros(scheduleFieldIndex: number): Promise<boolean | undefined> {
+        return (await this.entityTable.getBoolean(scheduleFieldIndex, "byte:SuppressesLeadingZeros"))
+    }
+    
+    async getAllSuppressesLeadingZeros(): Promise<boolean[] | undefined> {
+        return (await this.entityTable.getBooleanArray("byte:SuppressesLeadingZeros"))
+    }
+    
+    async getSuppressesTrailingZeros(scheduleFieldIndex: number): Promise<boolean | undefined> {
+        return (await this.entityTable.getBoolean(scheduleFieldIndex, "byte:SuppressesTrailingZeros"))
+    }
+    
+    async getAllSuppressesTrailingZeros(): Promise<boolean[] | undefined> {
+        return (await this.entityTable.getBooleanArray("byte:SuppressesTrailingZeros"))
+    }
+    
+    async getUsesPlusPrefix(scheduleFieldIndex: number): Promise<boolean | undefined> {
+        return (await this.entityTable.getBoolean(scheduleFieldIndex, "byte:UsesPlusPrefix"))
+    }
+    
+    async getAllUsesPlusPrefix(): Promise<boolean[] | undefined> {
+        return (await this.entityTable.getBooleanArray("byte:UsesPlusPrefix"))
+    }
+    
+    async getSuppressesSpaces(scheduleFieldIndex: number): Promise<boolean | undefined> {
+        return (await this.entityTable.getBoolean(scheduleFieldIndex, "byte:SuppressesSpaces"))
+    }
+    
+    async getAllSuppressesSpaces(): Promise<boolean[] | undefined> {
+        return (await this.entityTable.getBooleanArray("byte:SuppressesSpaces"))
+    }
+    
+    async getScheduleIndex(scheduleFieldIndex: number): Promise<number | undefined> {
+        return await this.entityTable.getNumber(scheduleFieldIndex, "index:Vim.Schedule:Schedule")
+    }
+    
+    async getAllScheduleIndex(): Promise<number[] | undefined> {
+        return await this.entityTable.getNumberArray("index:Vim.Schedule:Schedule")
+    }
+    
+    async getSchedule(scheduleFieldIndex: number): Promise<ISchedule | undefined> {
+        const index = await this.getScheduleIndex(scheduleFieldIndex)
+        
+        if (index === undefined) {
+            return undefined
+        }
+        
+        return await this.document.schedule?.get(index)
+    }
+    
+}
+
+export interface IScheduleFilter {
+    index: number
+    orderIndex?: number
+    fieldId?: number
+    condition?: number
+    valueKind?: number
+    textValue?: string
+    numberValue?: number
+    elementIdValue?: bigint
+    
+    scheduleIndex?: number
+    schedule?: ISchedule
+}
+
+export interface IScheduleFilterTable {
+    getCount(): Promise<number>
+    get(scheduleFilterIndex: number): Promise<IScheduleFilter>
+    getAll(): Promise<IScheduleFilter[]>
+    
+    getOrderIndex(scheduleFilterIndex: number): Promise<number | undefined>
+    getAllOrderIndex(): Promise<number[] | undefined>
+    getFieldId(scheduleFilterIndex: number): Promise<number | undefined>
+    getAllFieldId(): Promise<number[] | undefined>
+    getCondition(scheduleFilterIndex: number): Promise<number | undefined>
+    getAllCondition(): Promise<number[] | undefined>
+    getValueKind(scheduleFilterIndex: number): Promise<number | undefined>
+    getAllValueKind(): Promise<number[] | undefined>
+    getTextValue(scheduleFilterIndex: number): Promise<string | undefined>
+    getAllTextValue(): Promise<string[] | undefined>
+    getNumberValue(scheduleFilterIndex: number): Promise<number | undefined>
+    getAllNumberValue(): Promise<number[] | undefined>
+    getElementIdValue(scheduleFilterIndex: number): Promise<bigint | undefined>
+    getAllElementIdValue(): Promise<BigInt64Array | undefined>
+    
+    getScheduleIndex(scheduleFilterIndex: number): Promise<number | undefined>
+    getAllScheduleIndex(): Promise<number[] | undefined>
+    getSchedule(scheduleFilterIndex: number): Promise<ISchedule | undefined>
+}
+
+export class ScheduleFilter implements IScheduleFilter {
+    index: number
+    orderIndex?: number
+    fieldId?: number
+    condition?: number
+    valueKind?: number
+    textValue?: string
+    numberValue?: number
+    elementIdValue?: bigint
+    
+    scheduleIndex?: number
+    schedule?: ISchedule
+    
+    static async createFromTable(table: IScheduleFilterTable, index: number): Promise<IScheduleFilter> {
+        let result = new ScheduleFilter()
+        result.index = index
+        
+        await Promise.all([
+            table.getOrderIndex(index).then(v => result.orderIndex = v),
+            table.getFieldId(index).then(v => result.fieldId = v),
+            table.getCondition(index).then(v => result.condition = v),
+            table.getValueKind(index).then(v => result.valueKind = v),
+            table.getTextValue(index).then(v => result.textValue = v),
+            table.getNumberValue(index).then(v => result.numberValue = v),
+            table.getElementIdValue(index).then(v => result.elementIdValue = v),
+            table.getScheduleIndex(index).then(v => result.scheduleIndex = v),
+        ])
+        
+        return result
+    }
+}
+
+export class ScheduleFilterTable implements IScheduleFilterTable {
+    private document: VimDocument
+    private entityTable: EntityTable
+    
+    static async createFromDocument(document: VimDocument): Promise<IScheduleFilterTable | undefined> {
+        const entity = await document.entities.getBfast("Vim.ScheduleFilter")
+        
+        if (!entity) {
+            return undefined
+        }
+        
+        let table = new ScheduleFilterTable()
+        table.document = document
+        table.entityTable = new EntityTable(entity, document.strings)
+        
+        return table
+    }
+    
+    getCount(): Promise<number> {
+        return this.entityTable.getCount()
+    }
+    
+    async get(scheduleFilterIndex: number): Promise<IScheduleFilter> {
+        return await ScheduleFilter.createFromTable(this, scheduleFilterIndex)
+    }
+    
+    async getAll(): Promise<IScheduleFilter[]> {
+        const localTable = await this.entityTable.getLocal()
+        
+        let orderIndex: number[] | undefined
+        let fieldId: number[] | undefined
+        let condition: number[] | undefined
+        let valueKind: number[] | undefined
+        let textValue: string[] | undefined
+        let numberValue: number[] | undefined
+        let elementIdValue: BigInt64Array | undefined
+        let scheduleIndex: number[] | undefined
+        
+        await Promise.all([
+            (async () => { orderIndex = (await localTable.getNumberArray("int:OrderIndex")) })(),
+            (async () => { fieldId = (await localTable.getNumberArray("int:FieldId")) })(),
+            (async () => { condition = (await localTable.getNumberArray("int:Condition")) })(),
+            (async () => { valueKind = (await localTable.getNumberArray("int:ValueKind")) })(),
+            (async () => { textValue = (await localTable.getStringArray("string:TextValue")) })(),
+            (async () => { numberValue = (await localTable.getNumberArray("double:NumberValue")) })(),
+            (async () => { elementIdValue = (await localTable.getBigIntArray("long:ElementIdValue")) })(),
+            (async () => { scheduleIndex = (await localTable.getNumberArray("index:Vim.Schedule:Schedule")) })(),
+        ])
+        
+        let scheduleFilter: IScheduleFilter[] = []
+        
+        const rowCount = await this.getCount()
+        for (let i = 0; i < rowCount; i++) {
+            scheduleFilter.push({
+                index: i,
+                orderIndex: orderIndex ? orderIndex[i] : undefined,
+                fieldId: fieldId ? fieldId[i] : undefined,
+                condition: condition ? condition[i] : undefined,
+                valueKind: valueKind ? valueKind[i] : undefined,
+                textValue: textValue ? textValue[i] : undefined,
+                numberValue: numberValue ? numberValue[i] : undefined,
+                elementIdValue: elementIdValue ? elementIdValue[i] : undefined,
+                scheduleIndex: scheduleIndex ? scheduleIndex[i] : undefined
+            })
+        }
+        
+        return scheduleFilter
+    }
+    
+    async getOrderIndex(scheduleFilterIndex: number): Promise<number | undefined> {
+        return (await this.entityTable.getNumber(scheduleFilterIndex, "int:OrderIndex"))
+    }
+    
+    async getAllOrderIndex(): Promise<number[] | undefined> {
+        return (await this.entityTable.getNumberArray("int:OrderIndex"))
+    }
+    
+    async getFieldId(scheduleFilterIndex: number): Promise<number | undefined> {
+        return (await this.entityTable.getNumber(scheduleFilterIndex, "int:FieldId"))
+    }
+    
+    async getAllFieldId(): Promise<number[] | undefined> {
+        return (await this.entityTable.getNumberArray("int:FieldId"))
+    }
+    
+    async getCondition(scheduleFilterIndex: number): Promise<number | undefined> {
+        return (await this.entityTable.getNumber(scheduleFilterIndex, "int:Condition"))
+    }
+    
+    async getAllCondition(): Promise<number[] | undefined> {
+        return (await this.entityTable.getNumberArray("int:Condition"))
+    }
+    
+    async getValueKind(scheduleFilterIndex: number): Promise<number | undefined> {
+        return (await this.entityTable.getNumber(scheduleFilterIndex, "int:ValueKind"))
+    }
+    
+    async getAllValueKind(): Promise<number[] | undefined> {
+        return (await this.entityTable.getNumberArray("int:ValueKind"))
+    }
+    
+    async getTextValue(scheduleFilterIndex: number): Promise<string | undefined> {
+        return (await this.entityTable.getString(scheduleFilterIndex, "string:TextValue"))
+    }
+    
+    async getAllTextValue(): Promise<string[] | undefined> {
+        return (await this.entityTable.getStringArray("string:TextValue"))
+    }
+    
+    async getNumberValue(scheduleFilterIndex: number): Promise<number | undefined> {
+        return (await this.entityTable.getNumber(scheduleFilterIndex, "double:NumberValue"))
+    }
+    
+    async getAllNumberValue(): Promise<number[] | undefined> {
+        return (await this.entityTable.getNumberArray("double:NumberValue"))
+    }
+    
+    async getElementIdValue(scheduleFilterIndex: number): Promise<bigint | undefined> {
+        return (await this.entityTable.getBigInt(scheduleFilterIndex, "long:ElementIdValue"))
+    }
+    
+    async getAllElementIdValue(): Promise<BigInt64Array | undefined> {
+        return (await this.entityTable.getBigIntArray("long:ElementIdValue"))
+    }
+    
+    async getScheduleIndex(scheduleFilterIndex: number): Promise<number | undefined> {
+        return await this.entityTable.getNumber(scheduleFilterIndex, "index:Vim.Schedule:Schedule")
+    }
+    
+    async getAllScheduleIndex(): Promise<number[] | undefined> {
+        return await this.entityTable.getNumberArray("index:Vim.Schedule:Schedule")
+    }
+    
+    async getSchedule(scheduleFilterIndex: number): Promise<ISchedule | undefined> {
+        const index = await this.getScheduleIndex(scheduleFilterIndex)
+        
+        if (index === undefined) {
+            return undefined
+        }
+        
+        return await this.document.schedule?.get(index)
+    }
+    
+}
+
+export interface IScheduleSortGroup {
+    index: number
+    orderIndex?: number
+    fieldId?: number
+    isDescending?: boolean
+    showsHeader?: boolean
+    showsFooter?: boolean
+    showsFooterTitle?: boolean
+    showsFooterCount?: boolean
+    showsBlankLine?: boolean
+    
+    scheduleIndex?: number
+    schedule?: ISchedule
+}
+
+export interface IScheduleSortGroupTable {
+    getCount(): Promise<number>
+    get(scheduleSortGroupIndex: number): Promise<IScheduleSortGroup>
+    getAll(): Promise<IScheduleSortGroup[]>
+    
+    getOrderIndex(scheduleSortGroupIndex: number): Promise<number | undefined>
+    getAllOrderIndex(): Promise<number[] | undefined>
+    getFieldId(scheduleSortGroupIndex: number): Promise<number | undefined>
+    getAllFieldId(): Promise<number[] | undefined>
+    getIsDescending(scheduleSortGroupIndex: number): Promise<boolean | undefined>
+    getAllIsDescending(): Promise<boolean[] | undefined>
+    getShowsHeader(scheduleSortGroupIndex: number): Promise<boolean | undefined>
+    getAllShowsHeader(): Promise<boolean[] | undefined>
+    getShowsFooter(scheduleSortGroupIndex: number): Promise<boolean | undefined>
+    getAllShowsFooter(): Promise<boolean[] | undefined>
+    getShowsFooterTitle(scheduleSortGroupIndex: number): Promise<boolean | undefined>
+    getAllShowsFooterTitle(): Promise<boolean[] | undefined>
+    getShowsFooterCount(scheduleSortGroupIndex: number): Promise<boolean | undefined>
+    getAllShowsFooterCount(): Promise<boolean[] | undefined>
+    getShowsBlankLine(scheduleSortGroupIndex: number): Promise<boolean | undefined>
+    getAllShowsBlankLine(): Promise<boolean[] | undefined>
+    
+    getScheduleIndex(scheduleSortGroupIndex: number): Promise<number | undefined>
+    getAllScheduleIndex(): Promise<number[] | undefined>
+    getSchedule(scheduleSortGroupIndex: number): Promise<ISchedule | undefined>
+}
+
+export class ScheduleSortGroup implements IScheduleSortGroup {
+    index: number
+    orderIndex?: number
+    fieldId?: number
+    isDescending?: boolean
+    showsHeader?: boolean
+    showsFooter?: boolean
+    showsFooterTitle?: boolean
+    showsFooterCount?: boolean
+    showsBlankLine?: boolean
+    
+    scheduleIndex?: number
+    schedule?: ISchedule
+    
+    static async createFromTable(table: IScheduleSortGroupTable, index: number): Promise<IScheduleSortGroup> {
+        let result = new ScheduleSortGroup()
+        result.index = index
+        
+        await Promise.all([
+            table.getOrderIndex(index).then(v => result.orderIndex = v),
+            table.getFieldId(index).then(v => result.fieldId = v),
+            table.getIsDescending(index).then(v => result.isDescending = v),
+            table.getShowsHeader(index).then(v => result.showsHeader = v),
+            table.getShowsFooter(index).then(v => result.showsFooter = v),
+            table.getShowsFooterTitle(index).then(v => result.showsFooterTitle = v),
+            table.getShowsFooterCount(index).then(v => result.showsFooterCount = v),
+            table.getShowsBlankLine(index).then(v => result.showsBlankLine = v),
+            table.getScheduleIndex(index).then(v => result.scheduleIndex = v),
+        ])
+        
+        return result
+    }
+}
+
+export class ScheduleSortGroupTable implements IScheduleSortGroupTable {
+    private document: VimDocument
+    private entityTable: EntityTable
+    
+    static async createFromDocument(document: VimDocument): Promise<IScheduleSortGroupTable | undefined> {
+        const entity = await document.entities.getBfast("Vim.ScheduleSortGroup")
+        
+        if (!entity) {
+            return undefined
+        }
+        
+        let table = new ScheduleSortGroupTable()
+        table.document = document
+        table.entityTable = new EntityTable(entity, document.strings)
+        
+        return table
+    }
+    
+    getCount(): Promise<number> {
+        return this.entityTable.getCount()
+    }
+    
+    async get(scheduleSortGroupIndex: number): Promise<IScheduleSortGroup> {
+        return await ScheduleSortGroup.createFromTable(this, scheduleSortGroupIndex)
+    }
+    
+    async getAll(): Promise<IScheduleSortGroup[]> {
+        const localTable = await this.entityTable.getLocal()
+        
+        let orderIndex: number[] | undefined
+        let fieldId: number[] | undefined
+        let isDescending: boolean[] | undefined
+        let showsHeader: boolean[] | undefined
+        let showsFooter: boolean[] | undefined
+        let showsFooterTitle: boolean[] | undefined
+        let showsFooterCount: boolean[] | undefined
+        let showsBlankLine: boolean[] | undefined
+        let scheduleIndex: number[] | undefined
+        
+        await Promise.all([
+            (async () => { orderIndex = (await localTable.getNumberArray("int:OrderIndex")) })(),
+            (async () => { fieldId = (await localTable.getNumberArray("int:FieldId")) })(),
+            (async () => { isDescending = (await localTable.getBooleanArray("byte:IsDescending")) })(),
+            (async () => { showsHeader = (await localTable.getBooleanArray("byte:ShowsHeader")) })(),
+            (async () => { showsFooter = (await localTable.getBooleanArray("byte:ShowsFooter")) })(),
+            (async () => { showsFooterTitle = (await localTable.getBooleanArray("byte:ShowsFooterTitle")) })(),
+            (async () => { showsFooterCount = (await localTable.getBooleanArray("byte:ShowsFooterCount")) })(),
+            (async () => { showsBlankLine = (await localTable.getBooleanArray("byte:ShowsBlankLine")) })(),
+            (async () => { scheduleIndex = (await localTable.getNumberArray("index:Vim.Schedule:Schedule")) })(),
+        ])
+        
+        let scheduleSortGroup: IScheduleSortGroup[] = []
+        
+        const rowCount = await this.getCount()
+        for (let i = 0; i < rowCount; i++) {
+            scheduleSortGroup.push({
+                index: i,
+                orderIndex: orderIndex ? orderIndex[i] : undefined,
+                fieldId: fieldId ? fieldId[i] : undefined,
+                isDescending: isDescending ? isDescending[i] : undefined,
+                showsHeader: showsHeader ? showsHeader[i] : undefined,
+                showsFooter: showsFooter ? showsFooter[i] : undefined,
+                showsFooterTitle: showsFooterTitle ? showsFooterTitle[i] : undefined,
+                showsFooterCount: showsFooterCount ? showsFooterCount[i] : undefined,
+                showsBlankLine: showsBlankLine ? showsBlankLine[i] : undefined,
+                scheduleIndex: scheduleIndex ? scheduleIndex[i] : undefined
+            })
+        }
+        
+        return scheduleSortGroup
+    }
+    
+    async getOrderIndex(scheduleSortGroupIndex: number): Promise<number | undefined> {
+        return (await this.entityTable.getNumber(scheduleSortGroupIndex, "int:OrderIndex"))
+    }
+    
+    async getAllOrderIndex(): Promise<number[] | undefined> {
+        return (await this.entityTable.getNumberArray("int:OrderIndex"))
+    }
+    
+    async getFieldId(scheduleSortGroupIndex: number): Promise<number | undefined> {
+        return (await this.entityTable.getNumber(scheduleSortGroupIndex, "int:FieldId"))
+    }
+    
+    async getAllFieldId(): Promise<number[] | undefined> {
+        return (await this.entityTable.getNumberArray("int:FieldId"))
+    }
+    
+    async getIsDescending(scheduleSortGroupIndex: number): Promise<boolean | undefined> {
+        return (await this.entityTable.getBoolean(scheduleSortGroupIndex, "byte:IsDescending"))
+    }
+    
+    async getAllIsDescending(): Promise<boolean[] | undefined> {
+        return (await this.entityTable.getBooleanArray("byte:IsDescending"))
+    }
+    
+    async getShowsHeader(scheduleSortGroupIndex: number): Promise<boolean | undefined> {
+        return (await this.entityTable.getBoolean(scheduleSortGroupIndex, "byte:ShowsHeader"))
+    }
+    
+    async getAllShowsHeader(): Promise<boolean[] | undefined> {
+        return (await this.entityTable.getBooleanArray("byte:ShowsHeader"))
+    }
+    
+    async getShowsFooter(scheduleSortGroupIndex: number): Promise<boolean | undefined> {
+        return (await this.entityTable.getBoolean(scheduleSortGroupIndex, "byte:ShowsFooter"))
+    }
+    
+    async getAllShowsFooter(): Promise<boolean[] | undefined> {
+        return (await this.entityTable.getBooleanArray("byte:ShowsFooter"))
+    }
+    
+    async getShowsFooterTitle(scheduleSortGroupIndex: number): Promise<boolean | undefined> {
+        return (await this.entityTable.getBoolean(scheduleSortGroupIndex, "byte:ShowsFooterTitle"))
+    }
+    
+    async getAllShowsFooterTitle(): Promise<boolean[] | undefined> {
+        return (await this.entityTable.getBooleanArray("byte:ShowsFooterTitle"))
+    }
+    
+    async getShowsFooterCount(scheduleSortGroupIndex: number): Promise<boolean | undefined> {
+        return (await this.entityTable.getBoolean(scheduleSortGroupIndex, "byte:ShowsFooterCount"))
+    }
+    
+    async getAllShowsFooterCount(): Promise<boolean[] | undefined> {
+        return (await this.entityTable.getBooleanArray("byte:ShowsFooterCount"))
+    }
+    
+    async getShowsBlankLine(scheduleSortGroupIndex: number): Promise<boolean | undefined> {
+        return (await this.entityTable.getBoolean(scheduleSortGroupIndex, "byte:ShowsBlankLine"))
+    }
+    
+    async getAllShowsBlankLine(): Promise<boolean[] | undefined> {
+        return (await this.entityTable.getBooleanArray("byte:ShowsBlankLine"))
+    }
+    
+    async getScheduleIndex(scheduleSortGroupIndex: number): Promise<number | undefined> {
+        return await this.entityTable.getNumber(scheduleSortGroupIndex, "index:Vim.Schedule:Schedule")
+    }
+    
+    async getAllScheduleIndex(): Promise<number[] | undefined> {
+        return await this.entityTable.getNumberArray("index:Vim.Schedule:Schedule")
+    }
+    
+    async getSchedule(scheduleSortGroupIndex: number): Promise<ISchedule | undefined> {
+        const index = await this.getScheduleIndex(scheduleSortGroupIndex)
         
         if (index === undefined) {
             return undefined
@@ -25731,6 +26834,9 @@ export class VimDocument {
     scheduleColumn: IScheduleColumnTable | undefined
     scheduleCell: IScheduleCellTable | undefined
     scheduleHeading: IScheduleHeadingTable | undefined
+    scheduleField: IScheduleFieldTable | undefined
+    scheduleFilter: IScheduleFilterTable | undefined
+    scheduleSortGroup: IScheduleSortGroupTable | undefined
     elementInSchedule: IElementInScheduleTable | undefined
     viewSheetSet: IViewSheetSetTable | undefined
     viewSheet: IViewSheetTable | undefined
@@ -25847,6 +26953,9 @@ export class VimDocument {
         doc.scheduleColumn = await ScheduleColumnTable.createFromDocument(doc)
         doc.scheduleCell = await ScheduleCellTable.createFromDocument(doc)
         doc.scheduleHeading = await ScheduleHeadingTable.createFromDocument(doc)
+        doc.scheduleField = await ScheduleFieldTable.createFromDocument(doc)
+        doc.scheduleFilter = await ScheduleFilterTable.createFromDocument(doc)
+        doc.scheduleSortGroup = await ScheduleSortGroupTable.createFromDocument(doc)
         doc.elementInSchedule = await ElementInScheduleTable.createFromDocument(doc)
         doc.viewSheetSet = await ViewSheetSetTable.createFromDocument(doc)
         doc.viewSheet = await ViewSheetTable.createFromDocument(doc)
