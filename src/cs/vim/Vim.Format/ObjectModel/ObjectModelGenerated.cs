@@ -3090,11 +3090,20 @@ namespace Vim.Format.ObjectModel {
     {
         public Vim.Format.ObjectModel.Category Category => _Category?.Value;
         public int CategoryIndex => _Category?.Index ?? EntityRelation.None;
+        public Vim.Format.ObjectModel.Phase Phase => _Phase?.Value;
+        public int PhaseIndex => _Phase?.Index ?? EntityRelation.None;
+        public Vim.Format.ObjectModel.PhaseFilter PhaseFilter => _PhaseFilter?.Value;
+        public int PhaseFilterIndex => _PhaseFilter?.Index ?? EntityRelation.None;
+        public Vim.Format.ObjectModel.AreaScheme AreaScheme => _AreaScheme?.Value;
+        public int AreaSchemeIndex => _AreaScheme?.Index ?? EntityRelation.None;
         public Vim.Format.ObjectModel.Element Element => _Element?.Value;
         public int ElementIndex => _Element?.Index ?? EntityRelation.None;
         public Schedule()
         {
             _Category = new Relation<Vim.Format.ObjectModel.Category>();
+            _Phase = new Relation<Vim.Format.ObjectModel.Phase>();
+            _PhaseFilter = new Relation<Vim.Format.ObjectModel.PhaseFilter>();
+            _AreaScheme = new Relation<Vim.Format.ObjectModel.AreaScheme>();
             _Element = new Relation<Vim.Format.ObjectModel.Element>();
         }
         
@@ -3111,7 +3120,18 @@ namespace Vim.Format.ObjectModel {
                     (ReadUtc == other.ReadUtc) &&
                     (HeadingRowCount == other.HeadingRowCount) &&
                     (ReadProblem == other.ReadProblem) &&
+                    (RulesAreKnown == other.RulesAreKnown) &&
+                    (ShowsTitle == other.ShowsTitle) &&
+                    (ShowsHeadings == other.ShowsHeadings) &&
+                    (ShowsGrandTotal == other.ShowsGrandTotal) &&
+                    (ShowsGrandTotalTitle == other.ShowsGrandTotalTitle) &&
+                    (ShowsGrandTotalCount == other.ShowsGrandTotalCount) &&
+                    (GrandTotalTitle == other.GrandTotalTitle) &&
+                    (IsFilteredBySheet == other.IsFilteredBySheet) &&
                     (_Category?.Index == other._Category?.Index) &&
+                    (_Phase?.Index == other._Phase?.Index) &&
+                    (_PhaseFilter?.Index == other._PhaseFilter?.Index) &&
+                    (_AreaScheme?.Index == other._AreaScheme?.Index) &&
                     (_Element?.Index == other._Element?.Index);
                 if (!fieldsAreEqual)
                 {
@@ -3212,6 +3232,129 @@ namespace Vim.Format.ObjectModel {
                     (RowSpan == other.RowSpan) &&
                     (ColumnSpan == other.ColumnSpan) &&
                     (Value == other.Value) &&
+                    (_Schedule?.Index == other._Schedule?.Index);
+                if (!fieldsAreEqual)
+                {
+                    return false;
+                }
+                
+                return true;
+            }
+            return false;
+        }
+        
+    } // end of class
+    
+    // AUTO-GENERATED
+    public partial class ScheduleField
+    {
+        public Vim.Format.ObjectModel.Schedule Schedule => _Schedule?.Value;
+        public int ScheduleIndex => _Schedule?.Index ?? EntityRelation.None;
+        public ScheduleField()
+        {
+            _Schedule = new Relation<Vim.Format.ObjectModel.Schedule>();
+        }
+        
+        public override bool FieldsAreEqual(object obj)
+        {
+            if ((obj is ScheduleField other))
+            {
+                var fieldsAreEqual =
+                    (Index == other.Index) &&
+                    (OrderIndex == other.OrderIndex) &&
+                    (FieldId == other.FieldId) &&
+                    (Kind == other.Kind) &&
+                    (Name == other.Name) &&
+                    (Heading == other.Heading) &&
+                    (ParameterGuid == other.ParameterGuid) &&
+                    (IsHidden == other.IsHidden) &&
+                    (Display == other.Display) &&
+                    (SeveralValuesText == other.SeveralValuesText) &&
+                    (PercentageOfFieldId == other.PercentageOfFieldId) &&
+                    (PercentageByFieldId == other.PercentageByFieldId) &&
+                    (Spec == other.Spec) &&
+                    (Unit == other.Unit) &&
+                    (Symbol == other.Symbol) &&
+                    (Accuracy == other.Accuracy) &&
+                    (Rounding == other.Rounding) &&
+                    (UsesDigitGrouping == other.UsesDigitGrouping) &&
+                    (SuppressesLeadingZeros == other.SuppressesLeadingZeros) &&
+                    (SuppressesTrailingZeros == other.SuppressesTrailingZeros) &&
+                    (UsesPlusPrefix == other.UsesPlusPrefix) &&
+                    (SuppressesSpaces == other.SuppressesSpaces) &&
+                    (_Schedule?.Index == other._Schedule?.Index);
+                if (!fieldsAreEqual)
+                {
+                    return false;
+                }
+                
+                return true;
+            }
+            return false;
+        }
+        
+    } // end of class
+    
+    // AUTO-GENERATED
+    public partial class ScheduleFilter
+    {
+        public Vim.Format.ObjectModel.Schedule Schedule => _Schedule?.Value;
+        public int ScheduleIndex => _Schedule?.Index ?? EntityRelation.None;
+        public ScheduleFilter()
+        {
+            _Schedule = new Relation<Vim.Format.ObjectModel.Schedule>();
+        }
+        
+        public override bool FieldsAreEqual(object obj)
+        {
+            if ((obj is ScheduleFilter other))
+            {
+                var fieldsAreEqual =
+                    (Index == other.Index) &&
+                    (OrderIndex == other.OrderIndex) &&
+                    (FieldId == other.FieldId) &&
+                    (Condition == other.Condition) &&
+                    (ValueKind == other.ValueKind) &&
+                    (TextValue == other.TextValue) &&
+                    (NumberValue == other.NumberValue) &&
+                    (ElementIdValue == other.ElementIdValue) &&
+                    (_Schedule?.Index == other._Schedule?.Index);
+                if (!fieldsAreEqual)
+                {
+                    return false;
+                }
+                
+                return true;
+            }
+            return false;
+        }
+        
+    } // end of class
+    
+    // AUTO-GENERATED
+    public partial class ScheduleSortGroup
+    {
+        public Vim.Format.ObjectModel.Schedule Schedule => _Schedule?.Value;
+        public int ScheduleIndex => _Schedule?.Index ?? EntityRelation.None;
+        public ScheduleSortGroup()
+        {
+            _Schedule = new Relation<Vim.Format.ObjectModel.Schedule>();
+        }
+        
+        public override bool FieldsAreEqual(object obj)
+        {
+            if ((obj is ScheduleSortGroup other))
+            {
+                var fieldsAreEqual =
+                    (Index == other.Index) &&
+                    (OrderIndex == other.OrderIndex) &&
+                    (FieldId == other.FieldId) &&
+                    (IsDescending == other.IsDescending) &&
+                    (ShowsHeader == other.ShowsHeader) &&
+                    (ShowsFooter == other.ShowsFooter) &&
+                    (ShowsFooterTitle == other.ShowsFooterTitle) &&
+                    (ShowsFooterCount == other.ShowsFooterCount) &&
+                    (ShowsBlankLine == other.ShowsBlankLine) &&
                     (_Schedule?.Index == other._Schedule?.Index);
                 if (!fieldsAreEqual)
                 {
@@ -7539,8 +7682,30 @@ namespace Vim.Format.ObjectModel {
         public Int32 GetScheduleHeadingRowCount(int index, Int32 defaultValue = default) => ScheduleHeadingRowCount?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
         public IArray<String> ScheduleReadProblem { get; }
         public String GetScheduleReadProblem(int index, String defaultValue = "") => ScheduleReadProblem?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Boolean> ScheduleRulesAreKnown { get; }
+        public Boolean GetScheduleRulesAreKnown(int index, Boolean defaultValue = default) => ScheduleRulesAreKnown?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Boolean> ScheduleShowsTitle { get; }
+        public Boolean GetScheduleShowsTitle(int index, Boolean defaultValue = default) => ScheduleShowsTitle?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Boolean> ScheduleShowsHeadings { get; }
+        public Boolean GetScheduleShowsHeadings(int index, Boolean defaultValue = default) => ScheduleShowsHeadings?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Boolean> ScheduleShowsGrandTotal { get; }
+        public Boolean GetScheduleShowsGrandTotal(int index, Boolean defaultValue = default) => ScheduleShowsGrandTotal?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Boolean> ScheduleShowsGrandTotalTitle { get; }
+        public Boolean GetScheduleShowsGrandTotalTitle(int index, Boolean defaultValue = default) => ScheduleShowsGrandTotalTitle?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Boolean> ScheduleShowsGrandTotalCount { get; }
+        public Boolean GetScheduleShowsGrandTotalCount(int index, Boolean defaultValue = default) => ScheduleShowsGrandTotalCount?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<String> ScheduleGrandTotalTitle { get; }
+        public String GetScheduleGrandTotalTitle(int index, String defaultValue = "") => ScheduleGrandTotalTitle?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Boolean> ScheduleIsFilteredBySheet { get; }
+        public Boolean GetScheduleIsFilteredBySheet(int index, Boolean defaultValue = default) => ScheduleIsFilteredBySheet?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
         public IArray<int> ScheduleCategoryIndex { get; }
         public int GetScheduleCategoryIndex(int index) => ScheduleCategoryIndex?.ElementAtOrDefault(index, EntityRelation.None) ?? EntityRelation.None;
+        public IArray<int> SchedulePhaseIndex { get; }
+        public int GetSchedulePhaseIndex(int index) => SchedulePhaseIndex?.ElementAtOrDefault(index, EntityRelation.None) ?? EntityRelation.None;
+        public IArray<int> SchedulePhaseFilterIndex { get; }
+        public int GetSchedulePhaseFilterIndex(int index) => SchedulePhaseFilterIndex?.ElementAtOrDefault(index, EntityRelation.None) ?? EntityRelation.None;
+        public IArray<int> ScheduleAreaSchemeIndex { get; }
+        public int GetScheduleAreaSchemeIndex(int index) => ScheduleAreaSchemeIndex?.ElementAtOrDefault(index, EntityRelation.None) ?? EntityRelation.None;
         public IArray<int> ScheduleElementIndex { get; }
         public int GetScheduleElementIndex(int index) => ScheduleElementIndex?.ElementAtOrDefault(index, EntityRelation.None) ?? EntityRelation.None;
         public int NumSchedule => ScheduleEntityTable?.NumRows ?? 0;
@@ -7558,7 +7723,18 @@ namespace Vim.Format.ObjectModel {
             r.ReadUtc = ScheduleReadUtc.ElementAtOrDefault(n);
             r.HeadingRowCount = ScheduleHeadingRowCount.ElementAtOrDefault(n);
             r.ReadProblem = ScheduleReadProblem.ElementAtOrDefault(n);
+            r.RulesAreKnown = ScheduleRulesAreKnown.ElementAtOrDefault(n);
+            r.ShowsTitle = ScheduleShowsTitle.ElementAtOrDefault(n);
+            r.ShowsHeadings = ScheduleShowsHeadings.ElementAtOrDefault(n);
+            r.ShowsGrandTotal = ScheduleShowsGrandTotal.ElementAtOrDefault(n);
+            r.ShowsGrandTotalTitle = ScheduleShowsGrandTotalTitle.ElementAtOrDefault(n);
+            r.ShowsGrandTotalCount = ScheduleShowsGrandTotalCount.ElementAtOrDefault(n);
+            r.GrandTotalTitle = ScheduleGrandTotalTitle.ElementAtOrDefault(n);
+            r.IsFilteredBySheet = ScheduleIsFilteredBySheet.ElementAtOrDefault(n);
             r._Category = new Relation<Vim.Format.ObjectModel.Category>(GetScheduleCategoryIndex(n), GetCategory);
+            r._Phase = new Relation<Vim.Format.ObjectModel.Phase>(GetSchedulePhaseIndex(n), GetPhase);
+            r._PhaseFilter = new Relation<Vim.Format.ObjectModel.PhaseFilter>(GetSchedulePhaseFilterIndex(n), GetPhaseFilter);
+            r._AreaScheme = new Relation<Vim.Format.ObjectModel.AreaScheme>(GetScheduleAreaSchemeIndex(n), GetAreaScheme);
             r._Element = new Relation<Vim.Format.ObjectModel.Element>(GetScheduleElementIndex(n), GetElement);
             return r;
         }
@@ -7656,6 +7832,171 @@ namespace Vim.Format.ObjectModel {
             r.ColumnSpan = ScheduleHeadingColumnSpan.ElementAtOrDefault(n);
             r.Value = ScheduleHeadingValue.ElementAtOrDefault(n);
             r._Schedule = new Relation<Vim.Format.ObjectModel.Schedule>(GetScheduleHeadingScheduleIndex(n), GetSchedule);
+            return r;
+        }
+        
+        
+        // ScheduleField
+        
+        public EntityTable ScheduleFieldEntityTable { get; }
+        
+        public IArray<Int32> ScheduleFieldOrderIndex { get; }
+        public Int32 GetScheduleFieldOrderIndex(int index, Int32 defaultValue = default) => ScheduleFieldOrderIndex?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Int32> ScheduleFieldFieldId { get; }
+        public Int32 GetScheduleFieldFieldId(int index, Int32 defaultValue = default) => ScheduleFieldFieldId?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Int32> ScheduleFieldKind { get; }
+        public Int32 GetScheduleFieldKind(int index, Int32 defaultValue = default) => ScheduleFieldKind?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<String> ScheduleFieldName { get; }
+        public String GetScheduleFieldName(int index, String defaultValue = "") => ScheduleFieldName?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<String> ScheduleFieldHeading { get; }
+        public String GetScheduleFieldHeading(int index, String defaultValue = "") => ScheduleFieldHeading?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<String> ScheduleFieldParameterGuid { get; }
+        public String GetScheduleFieldParameterGuid(int index, String defaultValue = "") => ScheduleFieldParameterGuid?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Boolean> ScheduleFieldIsHidden { get; }
+        public Boolean GetScheduleFieldIsHidden(int index, Boolean defaultValue = default) => ScheduleFieldIsHidden?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Int32> ScheduleFieldDisplay { get; }
+        public Int32 GetScheduleFieldDisplay(int index, Int32 defaultValue = default) => ScheduleFieldDisplay?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<String> ScheduleFieldSeveralValuesText { get; }
+        public String GetScheduleFieldSeveralValuesText(int index, String defaultValue = "") => ScheduleFieldSeveralValuesText?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Int32> ScheduleFieldPercentageOfFieldId { get; }
+        public Int32 GetScheduleFieldPercentageOfFieldId(int index, Int32 defaultValue = default) => ScheduleFieldPercentageOfFieldId?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Int32> ScheduleFieldPercentageByFieldId { get; }
+        public Int32 GetScheduleFieldPercentageByFieldId(int index, Int32 defaultValue = default) => ScheduleFieldPercentageByFieldId?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<String> ScheduleFieldSpec { get; }
+        public String GetScheduleFieldSpec(int index, String defaultValue = "") => ScheduleFieldSpec?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<String> ScheduleFieldUnit { get; }
+        public String GetScheduleFieldUnit(int index, String defaultValue = "") => ScheduleFieldUnit?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<String> ScheduleFieldSymbol { get; }
+        public String GetScheduleFieldSymbol(int index, String defaultValue = "") => ScheduleFieldSymbol?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Double> ScheduleFieldAccuracy { get; }
+        public Double GetScheduleFieldAccuracy(int index, Double defaultValue = default) => ScheduleFieldAccuracy?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<String> ScheduleFieldRounding { get; }
+        public String GetScheduleFieldRounding(int index, String defaultValue = "") => ScheduleFieldRounding?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Boolean> ScheduleFieldUsesDigitGrouping { get; }
+        public Boolean GetScheduleFieldUsesDigitGrouping(int index, Boolean defaultValue = default) => ScheduleFieldUsesDigitGrouping?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Boolean> ScheduleFieldSuppressesLeadingZeros { get; }
+        public Boolean GetScheduleFieldSuppressesLeadingZeros(int index, Boolean defaultValue = default) => ScheduleFieldSuppressesLeadingZeros?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Boolean> ScheduleFieldSuppressesTrailingZeros { get; }
+        public Boolean GetScheduleFieldSuppressesTrailingZeros(int index, Boolean defaultValue = default) => ScheduleFieldSuppressesTrailingZeros?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Boolean> ScheduleFieldUsesPlusPrefix { get; }
+        public Boolean GetScheduleFieldUsesPlusPrefix(int index, Boolean defaultValue = default) => ScheduleFieldUsesPlusPrefix?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Boolean> ScheduleFieldSuppressesSpaces { get; }
+        public Boolean GetScheduleFieldSuppressesSpaces(int index, Boolean defaultValue = default) => ScheduleFieldSuppressesSpaces?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<int> ScheduleFieldScheduleIndex { get; }
+        public int GetScheduleFieldScheduleIndex(int index) => ScheduleFieldScheduleIndex?.ElementAtOrDefault(index, EntityRelation.None) ?? EntityRelation.None;
+        public int NumScheduleField => ScheduleFieldEntityTable?.NumRows ?? 0;
+        public IArray<ScheduleField> ScheduleFieldList { get; }
+        public ScheduleField GetScheduleField(int n)
+        {
+            if (n < 0) return null;
+            var r = new ScheduleField();
+            r.Document = Document;
+            r.Index = n;
+            r.OrderIndex = ScheduleFieldOrderIndex.ElementAtOrDefault(n);
+            r.FieldId = ScheduleFieldFieldId.ElementAtOrDefault(n);
+            r.Kind = ScheduleFieldKind.ElementAtOrDefault(n);
+            r.Name = ScheduleFieldName.ElementAtOrDefault(n);
+            r.Heading = ScheduleFieldHeading.ElementAtOrDefault(n);
+            r.ParameterGuid = ScheduleFieldParameterGuid.ElementAtOrDefault(n);
+            r.IsHidden = ScheduleFieldIsHidden.ElementAtOrDefault(n);
+            r.Display = ScheduleFieldDisplay.ElementAtOrDefault(n);
+            r.SeveralValuesText = ScheduleFieldSeveralValuesText.ElementAtOrDefault(n);
+            r.PercentageOfFieldId = ScheduleFieldPercentageOfFieldId.ElementAtOrDefault(n);
+            r.PercentageByFieldId = ScheduleFieldPercentageByFieldId.ElementAtOrDefault(n);
+            r.Spec = ScheduleFieldSpec.ElementAtOrDefault(n);
+            r.Unit = ScheduleFieldUnit.ElementAtOrDefault(n);
+            r.Symbol = ScheduleFieldSymbol.ElementAtOrDefault(n);
+            r.Accuracy = ScheduleFieldAccuracy.ElementAtOrDefault(n);
+            r.Rounding = ScheduleFieldRounding.ElementAtOrDefault(n);
+            r.UsesDigitGrouping = ScheduleFieldUsesDigitGrouping.ElementAtOrDefault(n);
+            r.SuppressesLeadingZeros = ScheduleFieldSuppressesLeadingZeros.ElementAtOrDefault(n);
+            r.SuppressesTrailingZeros = ScheduleFieldSuppressesTrailingZeros.ElementAtOrDefault(n);
+            r.UsesPlusPrefix = ScheduleFieldUsesPlusPrefix.ElementAtOrDefault(n);
+            r.SuppressesSpaces = ScheduleFieldSuppressesSpaces.ElementAtOrDefault(n);
+            r._Schedule = new Relation<Vim.Format.ObjectModel.Schedule>(GetScheduleFieldScheduleIndex(n), GetSchedule);
+            return r;
+        }
+        
+        
+        // ScheduleFilter
+        
+        public EntityTable ScheduleFilterEntityTable { get; }
+        
+        public IArray<Int32> ScheduleFilterOrderIndex { get; }
+        public Int32 GetScheduleFilterOrderIndex(int index, Int32 defaultValue = default) => ScheduleFilterOrderIndex?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Int32> ScheduleFilterFieldId { get; }
+        public Int32 GetScheduleFilterFieldId(int index, Int32 defaultValue = default) => ScheduleFilterFieldId?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Int32> ScheduleFilterCondition { get; }
+        public Int32 GetScheduleFilterCondition(int index, Int32 defaultValue = default) => ScheduleFilterCondition?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Int32> ScheduleFilterValueKind { get; }
+        public Int32 GetScheduleFilterValueKind(int index, Int32 defaultValue = default) => ScheduleFilterValueKind?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<String> ScheduleFilterTextValue { get; }
+        public String GetScheduleFilterTextValue(int index, String defaultValue = "") => ScheduleFilterTextValue?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Double> ScheduleFilterNumberValue { get; }
+        public Double GetScheduleFilterNumberValue(int index, Double defaultValue = default) => ScheduleFilterNumberValue?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Int64> ScheduleFilterElementIdValue { get; }
+        public Int64 GetScheduleFilterElementIdValue(int index, Int64 defaultValue = default) => ScheduleFilterElementIdValue?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<int> ScheduleFilterScheduleIndex { get; }
+        public int GetScheduleFilterScheduleIndex(int index) => ScheduleFilterScheduleIndex?.ElementAtOrDefault(index, EntityRelation.None) ?? EntityRelation.None;
+        public int NumScheduleFilter => ScheduleFilterEntityTable?.NumRows ?? 0;
+        public IArray<ScheduleFilter> ScheduleFilterList { get; }
+        public ScheduleFilter GetScheduleFilter(int n)
+        {
+            if (n < 0) return null;
+            var r = new ScheduleFilter();
+            r.Document = Document;
+            r.Index = n;
+            r.OrderIndex = ScheduleFilterOrderIndex.ElementAtOrDefault(n);
+            r.FieldId = ScheduleFilterFieldId.ElementAtOrDefault(n);
+            r.Condition = ScheduleFilterCondition.ElementAtOrDefault(n);
+            r.ValueKind = ScheduleFilterValueKind.ElementAtOrDefault(n);
+            r.TextValue = ScheduleFilterTextValue.ElementAtOrDefault(n);
+            r.NumberValue = ScheduleFilterNumberValue.ElementAtOrDefault(n);
+            r.ElementIdValue = ScheduleFilterElementIdValue.ElementAtOrDefault(n);
+            r._Schedule = new Relation<Vim.Format.ObjectModel.Schedule>(GetScheduleFilterScheduleIndex(n), GetSchedule);
+            return r;
+        }
+        
+        
+        // ScheduleSortGroup
+        
+        public EntityTable ScheduleSortGroupEntityTable { get; }
+        
+        public IArray<Int32> ScheduleSortGroupOrderIndex { get; }
+        public Int32 GetScheduleSortGroupOrderIndex(int index, Int32 defaultValue = default) => ScheduleSortGroupOrderIndex?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Int32> ScheduleSortGroupFieldId { get; }
+        public Int32 GetScheduleSortGroupFieldId(int index, Int32 defaultValue = default) => ScheduleSortGroupFieldId?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Boolean> ScheduleSortGroupIsDescending { get; }
+        public Boolean GetScheduleSortGroupIsDescending(int index, Boolean defaultValue = default) => ScheduleSortGroupIsDescending?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Boolean> ScheduleSortGroupShowsHeader { get; }
+        public Boolean GetScheduleSortGroupShowsHeader(int index, Boolean defaultValue = default) => ScheduleSortGroupShowsHeader?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Boolean> ScheduleSortGroupShowsFooter { get; }
+        public Boolean GetScheduleSortGroupShowsFooter(int index, Boolean defaultValue = default) => ScheduleSortGroupShowsFooter?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Boolean> ScheduleSortGroupShowsFooterTitle { get; }
+        public Boolean GetScheduleSortGroupShowsFooterTitle(int index, Boolean defaultValue = default) => ScheduleSortGroupShowsFooterTitle?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Boolean> ScheduleSortGroupShowsFooterCount { get; }
+        public Boolean GetScheduleSortGroupShowsFooterCount(int index, Boolean defaultValue = default) => ScheduleSortGroupShowsFooterCount?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<Boolean> ScheduleSortGroupShowsBlankLine { get; }
+        public Boolean GetScheduleSortGroupShowsBlankLine(int index, Boolean defaultValue = default) => ScheduleSortGroupShowsBlankLine?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<int> ScheduleSortGroupScheduleIndex { get; }
+        public int GetScheduleSortGroupScheduleIndex(int index) => ScheduleSortGroupScheduleIndex?.ElementAtOrDefault(index, EntityRelation.None) ?? EntityRelation.None;
+        public int NumScheduleSortGroup => ScheduleSortGroupEntityTable?.NumRows ?? 0;
+        public IArray<ScheduleSortGroup> ScheduleSortGroupList { get; }
+        public ScheduleSortGroup GetScheduleSortGroup(int n)
+        {
+            if (n < 0) return null;
+            var r = new ScheduleSortGroup();
+            r.Document = Document;
+            r.Index = n;
+            r.OrderIndex = ScheduleSortGroupOrderIndex.ElementAtOrDefault(n);
+            r.FieldId = ScheduleSortGroupFieldId.ElementAtOrDefault(n);
+            r.IsDescending = ScheduleSortGroupIsDescending.ElementAtOrDefault(n);
+            r.ShowsHeader = ScheduleSortGroupShowsHeader.ElementAtOrDefault(n);
+            r.ShowsFooter = ScheduleSortGroupShowsFooter.ElementAtOrDefault(n);
+            r.ShowsFooterTitle = ScheduleSortGroupShowsFooterTitle.ElementAtOrDefault(n);
+            r.ShowsFooterCount = ScheduleSortGroupShowsFooterCount.ElementAtOrDefault(n);
+            r.ShowsBlankLine = ScheduleSortGroupShowsBlankLine.ElementAtOrDefault(n);
+            r._Schedule = new Relation<Vim.Format.ObjectModel.Schedule>(GetScheduleSortGroupScheduleIndex(n), GetSchedule);
             return r;
         }
         
@@ -8547,6 +8888,9 @@ namespace Vim.Format.ObjectModel {
             {"Vim.ScheduleColumn", ScheduleColumnList.ToEnumerable()},
             {"Vim.ScheduleCell", ScheduleCellList.ToEnumerable()},
             {"Vim.ScheduleHeading", ScheduleHeadingList.ToEnumerable()},
+            {"Vim.ScheduleField", ScheduleFieldList.ToEnumerable()},
+            {"Vim.ScheduleFilter", ScheduleFilterList.ToEnumerable()},
+            {"Vim.ScheduleSortGroup", ScheduleSortGroupList.ToEnumerable()},
             {"Vim.ElementInSchedule", ElementInScheduleList.ToEnumerable()},
             {"Vim.ViewSheetSet", ViewSheetSetList.ToEnumerable()},
             {"Vim.ViewSheet", ViewSheetList.ToEnumerable()},
@@ -8648,6 +8992,9 @@ namespace Vim.Format.ObjectModel {
             {"Vim.ScheduleColumn", typeof(ScheduleColumn)},
             {"Vim.ScheduleCell", typeof(ScheduleCell)},
             {"Vim.ScheduleHeading", typeof(ScheduleHeading)},
+            {"Vim.ScheduleField", typeof(ScheduleField)},
+            {"Vim.ScheduleFilter", typeof(ScheduleFilter)},
+            {"Vim.ScheduleSortGroup", typeof(ScheduleSortGroup)},
             {"Vim.ElementInSchedule", typeof(ElementInSchedule)},
             {"Vim.ViewSheetSet", typeof(ViewSheetSet)},
             {"Vim.ViewSheet", typeof(ViewSheet)},
@@ -8751,6 +9098,9 @@ namespace Vim.Format.ObjectModel {
             ScheduleColumnEntityTable = Document.GetTable("Vim.ScheduleColumn");
             ScheduleCellEntityTable = Document.GetTable("Vim.ScheduleCell");
             ScheduleHeadingEntityTable = Document.GetTable("Vim.ScheduleHeading");
+            ScheduleFieldEntityTable = Document.GetTable("Vim.ScheduleField");
+            ScheduleFilterEntityTable = Document.GetTable("Vim.ScheduleFilter");
+            ScheduleSortGroupEntityTable = Document.GetTable("Vim.ScheduleSortGroup");
             ElementInScheduleEntityTable = Document.GetTable("Vim.ElementInSchedule");
             ViewSheetSetEntityTable = Document.GetTable("Vim.ViewSheetSet");
             ViewSheetEntityTable = Document.GetTable("Vim.ViewSheet");
@@ -9393,6 +9743,14 @@ namespace Vim.Format.ObjectModel {
             ScheduleReadUtc = ScheduleEntityTable?.GetStringColumnValues("string:ReadUtc") ?? Array.Empty<String>().ToIArray();
             ScheduleHeadingRowCount = ScheduleEntityTable?.GetDataColumnValues<Int32>("int:HeadingRowCount") ?? Array.Empty<Int32>().ToIArray();
             ScheduleReadProblem = ScheduleEntityTable?.GetStringColumnValues("string:ReadProblem") ?? Array.Empty<String>().ToIArray();
+            ScheduleRulesAreKnown = ScheduleEntityTable?.GetDataColumnValues<Boolean>("byte:RulesAreKnown") ?? Array.Empty<Boolean>().ToIArray();
+            ScheduleShowsTitle = ScheduleEntityTable?.GetDataColumnValues<Boolean>("byte:ShowsTitle") ?? Array.Empty<Boolean>().ToIArray();
+            ScheduleShowsHeadings = ScheduleEntityTable?.GetDataColumnValues<Boolean>("byte:ShowsHeadings") ?? Array.Empty<Boolean>().ToIArray();
+            ScheduleShowsGrandTotal = ScheduleEntityTable?.GetDataColumnValues<Boolean>("byte:ShowsGrandTotal") ?? Array.Empty<Boolean>().ToIArray();
+            ScheduleShowsGrandTotalTitle = ScheduleEntityTable?.GetDataColumnValues<Boolean>("byte:ShowsGrandTotalTitle") ?? Array.Empty<Boolean>().ToIArray();
+            ScheduleShowsGrandTotalCount = ScheduleEntityTable?.GetDataColumnValues<Boolean>("byte:ShowsGrandTotalCount") ?? Array.Empty<Boolean>().ToIArray();
+            ScheduleGrandTotalTitle = ScheduleEntityTable?.GetStringColumnValues("string:GrandTotalTitle") ?? Array.Empty<String>().ToIArray();
+            ScheduleIsFilteredBySheet = ScheduleEntityTable?.GetDataColumnValues<Boolean>("byte:IsFilteredBySheet") ?? Array.Empty<Boolean>().ToIArray();
             ScheduleColumnName = ScheduleColumnEntityTable?.GetStringColumnValues("string:Name") ?? Array.Empty<String>().ToIArray();
             ScheduleColumnColumnIndex = ScheduleColumnEntityTable?.GetDataColumnValues<Int32>("int:ColumnIndex") ?? Array.Empty<Int32>().ToIArray();
             ScheduleCellValue = ScheduleCellEntityTable?.GetStringColumnValues("string:Value") ?? Array.Empty<String>().ToIArray();
@@ -9406,6 +9764,42 @@ namespace Vim.Format.ObjectModel {
             ScheduleHeadingRowSpan = ScheduleHeadingEntityTable?.GetDataColumnValues<Int32>("int:RowSpan") ?? Array.Empty<Int32>().ToIArray();
             ScheduleHeadingColumnSpan = ScheduleHeadingEntityTable?.GetDataColumnValues<Int32>("int:ColumnSpan") ?? Array.Empty<Int32>().ToIArray();
             ScheduleHeadingValue = ScheduleHeadingEntityTable?.GetStringColumnValues("string:Value") ?? Array.Empty<String>().ToIArray();
+            ScheduleFieldOrderIndex = ScheduleFieldEntityTable?.GetDataColumnValues<Int32>("int:OrderIndex") ?? Array.Empty<Int32>().ToIArray();
+            ScheduleFieldFieldId = ScheduleFieldEntityTable?.GetDataColumnValues<Int32>("int:FieldId") ?? Array.Empty<Int32>().ToIArray();
+            ScheduleFieldKind = ScheduleFieldEntityTable?.GetDataColumnValues<Int32>("int:Kind") ?? Array.Empty<Int32>().ToIArray();
+            ScheduleFieldName = ScheduleFieldEntityTable?.GetStringColumnValues("string:Name") ?? Array.Empty<String>().ToIArray();
+            ScheduleFieldHeading = ScheduleFieldEntityTable?.GetStringColumnValues("string:Heading") ?? Array.Empty<String>().ToIArray();
+            ScheduleFieldParameterGuid = ScheduleFieldEntityTable?.GetStringColumnValues("string:ParameterGuid") ?? Array.Empty<String>().ToIArray();
+            ScheduleFieldIsHidden = ScheduleFieldEntityTable?.GetDataColumnValues<Boolean>("byte:IsHidden") ?? Array.Empty<Boolean>().ToIArray();
+            ScheduleFieldDisplay = ScheduleFieldEntityTable?.GetDataColumnValues<Int32>("int:Display") ?? Array.Empty<Int32>().ToIArray();
+            ScheduleFieldSeveralValuesText = ScheduleFieldEntityTable?.GetStringColumnValues("string:SeveralValuesText") ?? Array.Empty<String>().ToIArray();
+            ScheduleFieldPercentageOfFieldId = ScheduleFieldEntityTable?.GetDataColumnValues<Int32>("int:PercentageOfFieldId") ?? Array.Empty<Int32>().ToIArray();
+            ScheduleFieldPercentageByFieldId = ScheduleFieldEntityTable?.GetDataColumnValues<Int32>("int:PercentageByFieldId") ?? Array.Empty<Int32>().ToIArray();
+            ScheduleFieldSpec = ScheduleFieldEntityTable?.GetStringColumnValues("string:Spec") ?? Array.Empty<String>().ToIArray();
+            ScheduleFieldUnit = ScheduleFieldEntityTable?.GetStringColumnValues("string:Unit") ?? Array.Empty<String>().ToIArray();
+            ScheduleFieldSymbol = ScheduleFieldEntityTable?.GetStringColumnValues("string:Symbol") ?? Array.Empty<String>().ToIArray();
+            ScheduleFieldAccuracy = ScheduleFieldEntityTable?.GetDataColumnValues<Double>("double:Accuracy") ?? Array.Empty<Double>().ToIArray();
+            ScheduleFieldRounding = ScheduleFieldEntityTable?.GetStringColumnValues("string:Rounding") ?? Array.Empty<String>().ToIArray();
+            ScheduleFieldUsesDigitGrouping = ScheduleFieldEntityTable?.GetDataColumnValues<Boolean>("byte:UsesDigitGrouping") ?? Array.Empty<Boolean>().ToIArray();
+            ScheduleFieldSuppressesLeadingZeros = ScheduleFieldEntityTable?.GetDataColumnValues<Boolean>("byte:SuppressesLeadingZeros") ?? Array.Empty<Boolean>().ToIArray();
+            ScheduleFieldSuppressesTrailingZeros = ScheduleFieldEntityTable?.GetDataColumnValues<Boolean>("byte:SuppressesTrailingZeros") ?? Array.Empty<Boolean>().ToIArray();
+            ScheduleFieldUsesPlusPrefix = ScheduleFieldEntityTable?.GetDataColumnValues<Boolean>("byte:UsesPlusPrefix") ?? Array.Empty<Boolean>().ToIArray();
+            ScheduleFieldSuppressesSpaces = ScheduleFieldEntityTable?.GetDataColumnValues<Boolean>("byte:SuppressesSpaces") ?? Array.Empty<Boolean>().ToIArray();
+            ScheduleFilterOrderIndex = ScheduleFilterEntityTable?.GetDataColumnValues<Int32>("int:OrderIndex") ?? Array.Empty<Int32>().ToIArray();
+            ScheduleFilterFieldId = ScheduleFilterEntityTable?.GetDataColumnValues<Int32>("int:FieldId") ?? Array.Empty<Int32>().ToIArray();
+            ScheduleFilterCondition = ScheduleFilterEntityTable?.GetDataColumnValues<Int32>("int:Condition") ?? Array.Empty<Int32>().ToIArray();
+            ScheduleFilterValueKind = ScheduleFilterEntityTable?.GetDataColumnValues<Int32>("int:ValueKind") ?? Array.Empty<Int32>().ToIArray();
+            ScheduleFilterTextValue = ScheduleFilterEntityTable?.GetStringColumnValues("string:TextValue") ?? Array.Empty<String>().ToIArray();
+            ScheduleFilterNumberValue = ScheduleFilterEntityTable?.GetDataColumnValues<Double>("double:NumberValue") ?? Array.Empty<Double>().ToIArray();
+            ScheduleFilterElementIdValue = ScheduleFilterEntityTable?.GetDataColumnValues<Int64>("long:ElementIdValue") ?? Array.Empty<Int64>().ToIArray();
+            ScheduleSortGroupOrderIndex = ScheduleSortGroupEntityTable?.GetDataColumnValues<Int32>("int:OrderIndex") ?? Array.Empty<Int32>().ToIArray();
+            ScheduleSortGroupFieldId = ScheduleSortGroupEntityTable?.GetDataColumnValues<Int32>("int:FieldId") ?? Array.Empty<Int32>().ToIArray();
+            ScheduleSortGroupIsDescending = ScheduleSortGroupEntityTable?.GetDataColumnValues<Boolean>("byte:IsDescending") ?? Array.Empty<Boolean>().ToIArray();
+            ScheduleSortGroupShowsHeader = ScheduleSortGroupEntityTable?.GetDataColumnValues<Boolean>("byte:ShowsHeader") ?? Array.Empty<Boolean>().ToIArray();
+            ScheduleSortGroupShowsFooter = ScheduleSortGroupEntityTable?.GetDataColumnValues<Boolean>("byte:ShowsFooter") ?? Array.Empty<Boolean>().ToIArray();
+            ScheduleSortGroupShowsFooterTitle = ScheduleSortGroupEntityTable?.GetDataColumnValues<Boolean>("byte:ShowsFooterTitle") ?? Array.Empty<Boolean>().ToIArray();
+            ScheduleSortGroupShowsFooterCount = ScheduleSortGroupEntityTable?.GetDataColumnValues<Boolean>("byte:ShowsFooterCount") ?? Array.Empty<Boolean>().ToIArray();
+            ScheduleSortGroupShowsBlankLine = ScheduleSortGroupEntityTable?.GetDataColumnValues<Boolean>("byte:ShowsBlankLine") ?? Array.Empty<Boolean>().ToIArray();
             SiteLatitude = SiteEntityTable?.GetDataColumnValues<Double>("double:Latitude") ?? Array.Empty<Double>().ToIArray();
             SiteLongitude = SiteEntityTable?.GetDataColumnValues<Double>("double:Longitude") ?? Array.Empty<Double>().ToIArray();
             SiteAddress = SiteEntityTable?.GetStringColumnValues("string:Address") ?? Array.Empty<String>().ToIArray();
@@ -9692,10 +10086,16 @@ namespace Vim.Format.ObjectModel {
             AreaElementIndex = AreaEntityTable?.GetIndexColumnValues("index:Vim.Element:Element") ?? Array.Empty<int>().ToIArray();
             AreaSchemeElementIndex = AreaSchemeEntityTable?.GetIndexColumnValues("index:Vim.Element:Element") ?? Array.Empty<int>().ToIArray();
             ScheduleCategoryIndex = ScheduleEntityTable?.GetIndexColumnValues("index:Vim.Category:Category") ?? Array.Empty<int>().ToIArray();
+            SchedulePhaseIndex = ScheduleEntityTable?.GetIndexColumnValues("index:Vim.Phase:Phase") ?? Array.Empty<int>().ToIArray();
+            SchedulePhaseFilterIndex = ScheduleEntityTable?.GetIndexColumnValues("index:Vim.PhaseFilter:PhaseFilter") ?? Array.Empty<int>().ToIArray();
+            ScheduleAreaSchemeIndex = ScheduleEntityTable?.GetIndexColumnValues("index:Vim.AreaScheme:AreaScheme") ?? Array.Empty<int>().ToIArray();
             ScheduleElementIndex = ScheduleEntityTable?.GetIndexColumnValues("index:Vim.Element:Element") ?? Array.Empty<int>().ToIArray();
             ScheduleColumnScheduleIndex = ScheduleColumnEntityTable?.GetIndexColumnValues("index:Vim.Schedule:Schedule") ?? Array.Empty<int>().ToIArray();
             ScheduleCellScheduleColumnIndex = ScheduleCellEntityTable?.GetIndexColumnValues("index:Vim.ScheduleColumn:ScheduleColumn") ?? Array.Empty<int>().ToIArray();
             ScheduleHeadingScheduleIndex = ScheduleHeadingEntityTable?.GetIndexColumnValues("index:Vim.Schedule:Schedule") ?? Array.Empty<int>().ToIArray();
+            ScheduleFieldScheduleIndex = ScheduleFieldEntityTable?.GetIndexColumnValues("index:Vim.Schedule:Schedule") ?? Array.Empty<int>().ToIArray();
+            ScheduleFilterScheduleIndex = ScheduleFilterEntityTable?.GetIndexColumnValues("index:Vim.Schedule:Schedule") ?? Array.Empty<int>().ToIArray();
+            ScheduleSortGroupScheduleIndex = ScheduleSortGroupEntityTable?.GetIndexColumnValues("index:Vim.Schedule:Schedule") ?? Array.Empty<int>().ToIArray();
             ElementInScheduleScheduleIndex = ElementInScheduleEntityTable?.GetIndexColumnValues("index:Vim.Schedule:Schedule") ?? Array.Empty<int>().ToIArray();
             ElementInScheduleElementIndex = ElementInScheduleEntityTable?.GetIndexColumnValues("index:Vim.Element:Element") ?? Array.Empty<int>().ToIArray();
             ViewSheetSetElementIndex = ViewSheetSetEntityTable?.GetIndexColumnValues("index:Vim.Element:Element") ?? Array.Empty<int>().ToIArray();
@@ -9815,6 +10215,9 @@ namespace Vim.Format.ObjectModel {
             ScheduleColumnList = NumScheduleColumn.Select(i => GetScheduleColumn(i));
             ScheduleCellList = NumScheduleCell.Select(i => GetScheduleCell(i));
             ScheduleHeadingList = NumScheduleHeading.Select(i => GetScheduleHeading(i));
+            ScheduleFieldList = NumScheduleField.Select(i => GetScheduleField(i));
+            ScheduleFilterList = NumScheduleFilter.Select(i => GetScheduleFilter(i));
+            ScheduleSortGroupList = NumScheduleSortGroup.Select(i => GetScheduleSortGroup(i));
             ElementInScheduleList = NumElementInSchedule.Select(i => GetElementInSchedule(i));
             ViewSheetSetList = NumViewSheetSet.Select(i => GetViewSheetSet(i));
             ViewSheetList = NumViewSheet.Select(i => GetViewSheet(i));
@@ -9939,6 +10342,9 @@ namespace Vim.Format.ObjectModel {
             Tables[TableNames.ScheduleColumn] = ScheduleColumnTable = new ScheduleColumnTable(GetSerializableTableOrEmpty(TableNames.ScheduleColumn), stringTable, this);
             Tables[TableNames.ScheduleCell] = ScheduleCellTable = new ScheduleCellTable(GetSerializableTableOrEmpty(TableNames.ScheduleCell), stringTable, this);
             Tables[TableNames.ScheduleHeading] = ScheduleHeadingTable = new ScheduleHeadingTable(GetSerializableTableOrEmpty(TableNames.ScheduleHeading), stringTable, this);
+            Tables[TableNames.ScheduleField] = ScheduleFieldTable = new ScheduleFieldTable(GetSerializableTableOrEmpty(TableNames.ScheduleField), stringTable, this);
+            Tables[TableNames.ScheduleFilter] = ScheduleFilterTable = new ScheduleFilterTable(GetSerializableTableOrEmpty(TableNames.ScheduleFilter), stringTable, this);
+            Tables[TableNames.ScheduleSortGroup] = ScheduleSortGroupTable = new ScheduleSortGroupTable(GetSerializableTableOrEmpty(TableNames.ScheduleSortGroup), stringTable, this);
             Tables[TableNames.ElementInSchedule] = ElementInScheduleTable = new ElementInScheduleTable(GetSerializableTableOrEmpty(TableNames.ElementInSchedule), stringTable, this);
             Tables[TableNames.ViewSheetSet] = ViewSheetSetTable = new ViewSheetSetTable(GetSerializableTableOrEmpty(TableNames.ViewSheetSet), stringTable, this);
             Tables[TableNames.ViewSheet] = ViewSheetTable = new ViewSheetTable(GetSerializableTableOrEmpty(TableNames.ViewSheet), stringTable, this);
@@ -10118,6 +10524,12 @@ namespace Vim.Format.ObjectModel {
         public ScheduleCell GetScheduleCell(int index) => ScheduleCellTable?.Get(index);
         public ScheduleHeadingTable ScheduleHeadingTable { get; } // can be null
         public ScheduleHeading GetScheduleHeading(int index) => ScheduleHeadingTable?.Get(index);
+        public ScheduleFieldTable ScheduleFieldTable { get; } // can be null
+        public ScheduleField GetScheduleField(int index) => ScheduleFieldTable?.Get(index);
+        public ScheduleFilterTable ScheduleFilterTable { get; } // can be null
+        public ScheduleFilter GetScheduleFilter(int index) => ScheduleFilterTable?.Get(index);
+        public ScheduleSortGroupTable ScheduleSortGroupTable { get; } // can be null
+        public ScheduleSortGroup GetScheduleSortGroup(int index) => ScheduleSortGroupTable?.Get(index);
         public ElementInScheduleTable ElementInScheduleTable { get; } // can be null
         public ElementInSchedule GetElementInSchedule(int index) => ElementInScheduleTable?.Get(index);
         public ViewSheetSetTable ViewSheetSetTable { get; } // can be null
@@ -16075,7 +16487,18 @@ namespace Vim.Format.ObjectModel {
             Column_ReadUtc = GetStringColumnValues("string:ReadUtc") ?? Array.Empty<String>();
             Column_HeadingRowCount = GetDataColumnValues<Int32>("int:HeadingRowCount") ?? Array.Empty<Int32>();
             Column_ReadProblem = GetStringColumnValues("string:ReadProblem") ?? Array.Empty<String>();
+            Column_RulesAreKnown = GetDataColumnValues<Boolean>("byte:RulesAreKnown") ?? Array.Empty<Boolean>();
+            Column_ShowsTitle = GetDataColumnValues<Boolean>("byte:ShowsTitle") ?? Array.Empty<Boolean>();
+            Column_ShowsHeadings = GetDataColumnValues<Boolean>("byte:ShowsHeadings") ?? Array.Empty<Boolean>();
+            Column_ShowsGrandTotal = GetDataColumnValues<Boolean>("byte:ShowsGrandTotal") ?? Array.Empty<Boolean>();
+            Column_ShowsGrandTotalTitle = GetDataColumnValues<Boolean>("byte:ShowsGrandTotalTitle") ?? Array.Empty<Boolean>();
+            Column_ShowsGrandTotalCount = GetDataColumnValues<Boolean>("byte:ShowsGrandTotalCount") ?? Array.Empty<Boolean>();
+            Column_GrandTotalTitle = GetStringColumnValues("string:GrandTotalTitle") ?? Array.Empty<String>();
+            Column_IsFilteredBySheet = GetDataColumnValues<Boolean>("byte:IsFilteredBySheet") ?? Array.Empty<Boolean>();
             Column_CategoryIndex = GetIndexColumnValues("index:Vim.Category:Category") ?? Array.Empty<int>();
+            Column_PhaseIndex = GetIndexColumnValues("index:Vim.Phase:Phase") ?? Array.Empty<int>();
+            Column_PhaseFilterIndex = GetIndexColumnValues("index:Vim.PhaseFilter:PhaseFilter") ?? Array.Empty<int>();
+            Column_AreaSchemeIndex = GetIndexColumnValues("index:Vim.AreaScheme:AreaScheme") ?? Array.Empty<int>();
             Column_ElementIndex = GetIndexColumnValues("index:Vim.Element:Element") ?? Array.Empty<int>();
         }
         
@@ -16093,10 +16516,38 @@ namespace Vim.Format.ObjectModel {
         public Int32 GetHeadingRowCount(int index, Int32 @default = default) => Column_HeadingRowCount.ElementAtOrDefault(index, @default);
         public String[] Column_ReadProblem { get; }
         public String GetReadProblem(int index, String @default = "") => Column_ReadProblem.ElementAtOrDefault(index, @default);
+        public Boolean[] Column_RulesAreKnown { get; }
+        public Boolean GetRulesAreKnown(int index, Boolean @default = default) => Column_RulesAreKnown.ElementAtOrDefault(index, @default);
+        public Boolean[] Column_ShowsTitle { get; }
+        public Boolean GetShowsTitle(int index, Boolean @default = default) => Column_ShowsTitle.ElementAtOrDefault(index, @default);
+        public Boolean[] Column_ShowsHeadings { get; }
+        public Boolean GetShowsHeadings(int index, Boolean @default = default) => Column_ShowsHeadings.ElementAtOrDefault(index, @default);
+        public Boolean[] Column_ShowsGrandTotal { get; }
+        public Boolean GetShowsGrandTotal(int index, Boolean @default = default) => Column_ShowsGrandTotal.ElementAtOrDefault(index, @default);
+        public Boolean[] Column_ShowsGrandTotalTitle { get; }
+        public Boolean GetShowsGrandTotalTitle(int index, Boolean @default = default) => Column_ShowsGrandTotalTitle.ElementAtOrDefault(index, @default);
+        public Boolean[] Column_ShowsGrandTotalCount { get; }
+        public Boolean GetShowsGrandTotalCount(int index, Boolean @default = default) => Column_ShowsGrandTotalCount.ElementAtOrDefault(index, @default);
+        public String[] Column_GrandTotalTitle { get; }
+        public String GetGrandTotalTitle(int index, String @default = "") => Column_GrandTotalTitle.ElementAtOrDefault(index, @default);
+        public Boolean[] Column_IsFilteredBySheet { get; }
+        public Boolean GetIsFilteredBySheet(int index, Boolean @default = default) => Column_IsFilteredBySheet.ElementAtOrDefault(index, @default);
         public int[] Column_CategoryIndex { get; }
         public int GetCategoryIndex(int index) => Column_CategoryIndex.ElementAtOrDefault(index, EntityRelation.None);
         public Category GetCategory(int index) => _GetReferencedCategory(GetCategoryIndex(index));
         private Category _GetReferencedCategory(int referencedIndex) => ParentTableSet.GetCategory(referencedIndex);
+        public int[] Column_PhaseIndex { get; }
+        public int GetPhaseIndex(int index) => Column_PhaseIndex.ElementAtOrDefault(index, EntityRelation.None);
+        public Phase GetPhase(int index) => _GetReferencedPhase(GetPhaseIndex(index));
+        private Phase _GetReferencedPhase(int referencedIndex) => ParentTableSet.GetPhase(referencedIndex);
+        public int[] Column_PhaseFilterIndex { get; }
+        public int GetPhaseFilterIndex(int index) => Column_PhaseFilterIndex.ElementAtOrDefault(index, EntityRelation.None);
+        public PhaseFilter GetPhaseFilter(int index) => _GetReferencedPhaseFilter(GetPhaseFilterIndex(index));
+        private PhaseFilter _GetReferencedPhaseFilter(int referencedIndex) => ParentTableSet.GetPhaseFilter(referencedIndex);
+        public int[] Column_AreaSchemeIndex { get; }
+        public int GetAreaSchemeIndex(int index) => Column_AreaSchemeIndex.ElementAtOrDefault(index, EntityRelation.None);
+        public AreaScheme GetAreaScheme(int index) => _GetReferencedAreaScheme(GetAreaSchemeIndex(index));
+        private AreaScheme _GetReferencedAreaScheme(int referencedIndex) => ParentTableSet.GetAreaScheme(referencedIndex);
         public int[] Column_ElementIndex { get; }
         public int GetElementIndex(int index) => Column_ElementIndex.ElementAtOrDefault(index, EntityRelation.None);
         public Element GetElement(int index) => _GetReferencedElement(GetElementIndex(index));
@@ -16114,7 +16565,18 @@ namespace Vim.Format.ObjectModel {
             r.ReadUtc = GetReadUtc(index);
             r.HeadingRowCount = GetHeadingRowCount(index);
             r.ReadProblem = GetReadProblem(index);
+            r.RulesAreKnown = GetRulesAreKnown(index);
+            r.ShowsTitle = GetShowsTitle(index);
+            r.ShowsHeadings = GetShowsHeadings(index);
+            r.ShowsGrandTotal = GetShowsGrandTotal(index);
+            r.ShowsGrandTotalTitle = GetShowsGrandTotalTitle(index);
+            r.ShowsGrandTotalCount = GetShowsGrandTotalCount(index);
+            r.GrandTotalTitle = GetGrandTotalTitle(index);
+            r.IsFilteredBySheet = GetIsFilteredBySheet(index);
             r._Category = new Relation<Vim.Format.ObjectModel.Category>(GetCategoryIndex(index), _GetReferencedCategory);
+            r._Phase = new Relation<Vim.Format.ObjectModel.Phase>(GetPhaseIndex(index), _GetReferencedPhase);
+            r._PhaseFilter = new Relation<Vim.Format.ObjectModel.PhaseFilter>(GetPhaseFilterIndex(index), _GetReferencedPhaseFilter);
+            r._AreaScheme = new Relation<Vim.Format.ObjectModel.AreaScheme>(GetAreaSchemeIndex(index), _GetReferencedAreaScheme);
             r._Element = new Relation<Vim.Format.ObjectModel.Element>(GetElementIndex(index), _GetReferencedElement);
             return r;
         }
@@ -16283,6 +16745,255 @@ namespace Vim.Format.ObjectModel {
                 yield return Get(i);
         }
     } // class ScheduleHeadingTable 
+    
+    public partial class ScheduleFieldTable : EntityTable_v2, IEnumerable<ScheduleField>
+    {
+        
+        public const string TableName = TableNames.ScheduleField;
+        
+        public EntityTableSet ParentTableSet { get; } // can be null
+        
+        public ScheduleFieldTable(SerializableEntityTable rawTable, string[] stringTable, EntityTableSet parentTableSet = null) : base(rawTable, stringTable)
+        {
+            ParentTableSet = parentTableSet;
+            Column_OrderIndex = GetDataColumnValues<Int32>("int:OrderIndex") ?? Array.Empty<Int32>();
+            Column_FieldId = GetDataColumnValues<Int32>("int:FieldId") ?? Array.Empty<Int32>();
+            Column_Kind = GetDataColumnValues<Int32>("int:Kind") ?? Array.Empty<Int32>();
+            Column_Name = GetStringColumnValues("string:Name") ?? Array.Empty<String>();
+            Column_Heading = GetStringColumnValues("string:Heading") ?? Array.Empty<String>();
+            Column_ParameterGuid = GetStringColumnValues("string:ParameterGuid") ?? Array.Empty<String>();
+            Column_IsHidden = GetDataColumnValues<Boolean>("byte:IsHidden") ?? Array.Empty<Boolean>();
+            Column_Display = GetDataColumnValues<Int32>("int:Display") ?? Array.Empty<Int32>();
+            Column_SeveralValuesText = GetStringColumnValues("string:SeveralValuesText") ?? Array.Empty<String>();
+            Column_PercentageOfFieldId = GetDataColumnValues<Int32>("int:PercentageOfFieldId") ?? Array.Empty<Int32>();
+            Column_PercentageByFieldId = GetDataColumnValues<Int32>("int:PercentageByFieldId") ?? Array.Empty<Int32>();
+            Column_Spec = GetStringColumnValues("string:Spec") ?? Array.Empty<String>();
+            Column_Unit = GetStringColumnValues("string:Unit") ?? Array.Empty<String>();
+            Column_Symbol = GetStringColumnValues("string:Symbol") ?? Array.Empty<String>();
+            Column_Accuracy = GetDataColumnValues<Double>("double:Accuracy") ?? Array.Empty<Double>();
+            Column_Rounding = GetStringColumnValues("string:Rounding") ?? Array.Empty<String>();
+            Column_UsesDigitGrouping = GetDataColumnValues<Boolean>("byte:UsesDigitGrouping") ?? Array.Empty<Boolean>();
+            Column_SuppressesLeadingZeros = GetDataColumnValues<Boolean>("byte:SuppressesLeadingZeros") ?? Array.Empty<Boolean>();
+            Column_SuppressesTrailingZeros = GetDataColumnValues<Boolean>("byte:SuppressesTrailingZeros") ?? Array.Empty<Boolean>();
+            Column_UsesPlusPrefix = GetDataColumnValues<Boolean>("byte:UsesPlusPrefix") ?? Array.Empty<Boolean>();
+            Column_SuppressesSpaces = GetDataColumnValues<Boolean>("byte:SuppressesSpaces") ?? Array.Empty<Boolean>();
+            Column_ScheduleIndex = GetIndexColumnValues("index:Vim.Schedule:Schedule") ?? Array.Empty<int>();
+        }
+        
+        public Int32[] Column_OrderIndex { get; }
+        public Int32 GetOrderIndex(int index, Int32 @default = default) => Column_OrderIndex.ElementAtOrDefault(index, @default);
+        public Int32[] Column_FieldId { get; }
+        public Int32 GetFieldId(int index, Int32 @default = default) => Column_FieldId.ElementAtOrDefault(index, @default);
+        public Int32[] Column_Kind { get; }
+        public Int32 GetKind(int index, Int32 @default = default) => Column_Kind.ElementAtOrDefault(index, @default);
+        public String[] Column_Name { get; }
+        public String GetName(int index, String @default = "") => Column_Name.ElementAtOrDefault(index, @default);
+        public String[] Column_Heading { get; }
+        public String GetHeading(int index, String @default = "") => Column_Heading.ElementAtOrDefault(index, @default);
+        public String[] Column_ParameterGuid { get; }
+        public String GetParameterGuid(int index, String @default = "") => Column_ParameterGuid.ElementAtOrDefault(index, @default);
+        public Boolean[] Column_IsHidden { get; }
+        public Boolean GetIsHidden(int index, Boolean @default = default) => Column_IsHidden.ElementAtOrDefault(index, @default);
+        public Int32[] Column_Display { get; }
+        public Int32 GetDisplay(int index, Int32 @default = default) => Column_Display.ElementAtOrDefault(index, @default);
+        public String[] Column_SeveralValuesText { get; }
+        public String GetSeveralValuesText(int index, String @default = "") => Column_SeveralValuesText.ElementAtOrDefault(index, @default);
+        public Int32[] Column_PercentageOfFieldId { get; }
+        public Int32 GetPercentageOfFieldId(int index, Int32 @default = default) => Column_PercentageOfFieldId.ElementAtOrDefault(index, @default);
+        public Int32[] Column_PercentageByFieldId { get; }
+        public Int32 GetPercentageByFieldId(int index, Int32 @default = default) => Column_PercentageByFieldId.ElementAtOrDefault(index, @default);
+        public String[] Column_Spec { get; }
+        public String GetSpec(int index, String @default = "") => Column_Spec.ElementAtOrDefault(index, @default);
+        public String[] Column_Unit { get; }
+        public String GetUnit(int index, String @default = "") => Column_Unit.ElementAtOrDefault(index, @default);
+        public String[] Column_Symbol { get; }
+        public String GetSymbol(int index, String @default = "") => Column_Symbol.ElementAtOrDefault(index, @default);
+        public Double[] Column_Accuracy { get; }
+        public Double GetAccuracy(int index, Double @default = default) => Column_Accuracy.ElementAtOrDefault(index, @default);
+        public String[] Column_Rounding { get; }
+        public String GetRounding(int index, String @default = "") => Column_Rounding.ElementAtOrDefault(index, @default);
+        public Boolean[] Column_UsesDigitGrouping { get; }
+        public Boolean GetUsesDigitGrouping(int index, Boolean @default = default) => Column_UsesDigitGrouping.ElementAtOrDefault(index, @default);
+        public Boolean[] Column_SuppressesLeadingZeros { get; }
+        public Boolean GetSuppressesLeadingZeros(int index, Boolean @default = default) => Column_SuppressesLeadingZeros.ElementAtOrDefault(index, @default);
+        public Boolean[] Column_SuppressesTrailingZeros { get; }
+        public Boolean GetSuppressesTrailingZeros(int index, Boolean @default = default) => Column_SuppressesTrailingZeros.ElementAtOrDefault(index, @default);
+        public Boolean[] Column_UsesPlusPrefix { get; }
+        public Boolean GetUsesPlusPrefix(int index, Boolean @default = default) => Column_UsesPlusPrefix.ElementAtOrDefault(index, @default);
+        public Boolean[] Column_SuppressesSpaces { get; }
+        public Boolean GetSuppressesSpaces(int index, Boolean @default = default) => Column_SuppressesSpaces.ElementAtOrDefault(index, @default);
+        public int[] Column_ScheduleIndex { get; }
+        public int GetScheduleIndex(int index) => Column_ScheduleIndex.ElementAtOrDefault(index, EntityRelation.None);
+        public Schedule GetSchedule(int index) => _GetReferencedSchedule(GetScheduleIndex(index));
+        private Schedule _GetReferencedSchedule(int referencedIndex) => ParentTableSet.GetSchedule(referencedIndex);
+        // Object Getter
+        public ScheduleField Get(int index)
+        {
+            if (index < 0) return null;
+            var r = new ScheduleField();
+            r.Index = index;
+            r.OrderIndex = GetOrderIndex(index);
+            r.FieldId = GetFieldId(index);
+            r.Kind = GetKind(index);
+            r.Name = GetName(index);
+            r.Heading = GetHeading(index);
+            r.ParameterGuid = GetParameterGuid(index);
+            r.IsHidden = GetIsHidden(index);
+            r.Display = GetDisplay(index);
+            r.SeveralValuesText = GetSeveralValuesText(index);
+            r.PercentageOfFieldId = GetPercentageOfFieldId(index);
+            r.PercentageByFieldId = GetPercentageByFieldId(index);
+            r.Spec = GetSpec(index);
+            r.Unit = GetUnit(index);
+            r.Symbol = GetSymbol(index);
+            r.Accuracy = GetAccuracy(index);
+            r.Rounding = GetRounding(index);
+            r.UsesDigitGrouping = GetUsesDigitGrouping(index);
+            r.SuppressesLeadingZeros = GetSuppressesLeadingZeros(index);
+            r.SuppressesTrailingZeros = GetSuppressesTrailingZeros(index);
+            r.UsesPlusPrefix = GetUsesPlusPrefix(index);
+            r.SuppressesSpaces = GetSuppressesSpaces(index);
+            r._Schedule = new Relation<Vim.Format.ObjectModel.Schedule>(GetScheduleIndex(index), _GetReferencedSchedule);
+            return r;
+        }
+        // Enumerator
+        IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
+        public IEnumerator<ScheduleField> GetEnumerator()
+        {
+            for (var i = 0; i < RowCount; ++i)
+                yield return Get(i);
+        }
+    } // class ScheduleFieldTable 
+    
+    public partial class ScheduleFilterTable : EntityTable_v2, IEnumerable<ScheduleFilter>
+    {
+        
+        public const string TableName = TableNames.ScheduleFilter;
+        
+        public EntityTableSet ParentTableSet { get; } // can be null
+        
+        public ScheduleFilterTable(SerializableEntityTable rawTable, string[] stringTable, EntityTableSet parentTableSet = null) : base(rawTable, stringTable)
+        {
+            ParentTableSet = parentTableSet;
+            Column_OrderIndex = GetDataColumnValues<Int32>("int:OrderIndex") ?? Array.Empty<Int32>();
+            Column_FieldId = GetDataColumnValues<Int32>("int:FieldId") ?? Array.Empty<Int32>();
+            Column_Condition = GetDataColumnValues<Int32>("int:Condition") ?? Array.Empty<Int32>();
+            Column_ValueKind = GetDataColumnValues<Int32>("int:ValueKind") ?? Array.Empty<Int32>();
+            Column_TextValue = GetStringColumnValues("string:TextValue") ?? Array.Empty<String>();
+            Column_NumberValue = GetDataColumnValues<Double>("double:NumberValue") ?? Array.Empty<Double>();
+            Column_ElementIdValue = GetDataColumnValues<Int64>("long:ElementIdValue") ?? Array.Empty<Int64>();
+            Column_ScheduleIndex = GetIndexColumnValues("index:Vim.Schedule:Schedule") ?? Array.Empty<int>();
+        }
+        
+        public Int32[] Column_OrderIndex { get; }
+        public Int32 GetOrderIndex(int index, Int32 @default = default) => Column_OrderIndex.ElementAtOrDefault(index, @default);
+        public Int32[] Column_FieldId { get; }
+        public Int32 GetFieldId(int index, Int32 @default = default) => Column_FieldId.ElementAtOrDefault(index, @default);
+        public Int32[] Column_Condition { get; }
+        public Int32 GetCondition(int index, Int32 @default = default) => Column_Condition.ElementAtOrDefault(index, @default);
+        public Int32[] Column_ValueKind { get; }
+        public Int32 GetValueKind(int index, Int32 @default = default) => Column_ValueKind.ElementAtOrDefault(index, @default);
+        public String[] Column_TextValue { get; }
+        public String GetTextValue(int index, String @default = "") => Column_TextValue.ElementAtOrDefault(index, @default);
+        public Double[] Column_NumberValue { get; }
+        public Double GetNumberValue(int index, Double @default = default) => Column_NumberValue.ElementAtOrDefault(index, @default);
+        public Int64[] Column_ElementIdValue { get; }
+        public Int64 GetElementIdValue(int index, Int64 @default = default) => Column_ElementIdValue.ElementAtOrDefault(index, @default);
+        public int[] Column_ScheduleIndex { get; }
+        public int GetScheduleIndex(int index) => Column_ScheduleIndex.ElementAtOrDefault(index, EntityRelation.None);
+        public Schedule GetSchedule(int index) => _GetReferencedSchedule(GetScheduleIndex(index));
+        private Schedule _GetReferencedSchedule(int referencedIndex) => ParentTableSet.GetSchedule(referencedIndex);
+        // Object Getter
+        public ScheduleFilter Get(int index)
+        {
+            if (index < 0) return null;
+            var r = new ScheduleFilter();
+            r.Index = index;
+            r.OrderIndex = GetOrderIndex(index);
+            r.FieldId = GetFieldId(index);
+            r.Condition = GetCondition(index);
+            r.ValueKind = GetValueKind(index);
+            r.TextValue = GetTextValue(index);
+            r.NumberValue = GetNumberValue(index);
+            r.ElementIdValue = GetElementIdValue(index);
+            r._Schedule = new Relation<Vim.Format.ObjectModel.Schedule>(GetScheduleIndex(index), _GetReferencedSchedule);
+            return r;
+        }
+        // Enumerator
+        IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
+        public IEnumerator<ScheduleFilter> GetEnumerator()
+        {
+            for (var i = 0; i < RowCount; ++i)
+                yield return Get(i);
+        }
+    } // class ScheduleFilterTable 
+    
+    public partial class ScheduleSortGroupTable : EntityTable_v2, IEnumerable<ScheduleSortGroup>
+    {
+        
+        public const string TableName = TableNames.ScheduleSortGroup;
+        
+        public EntityTableSet ParentTableSet { get; } // can be null
+        
+        public ScheduleSortGroupTable(SerializableEntityTable rawTable, string[] stringTable, EntityTableSet parentTableSet = null) : base(rawTable, stringTable)
+        {
+            ParentTableSet = parentTableSet;
+            Column_OrderIndex = GetDataColumnValues<Int32>("int:OrderIndex") ?? Array.Empty<Int32>();
+            Column_FieldId = GetDataColumnValues<Int32>("int:FieldId") ?? Array.Empty<Int32>();
+            Column_IsDescending = GetDataColumnValues<Boolean>("byte:IsDescending") ?? Array.Empty<Boolean>();
+            Column_ShowsHeader = GetDataColumnValues<Boolean>("byte:ShowsHeader") ?? Array.Empty<Boolean>();
+            Column_ShowsFooter = GetDataColumnValues<Boolean>("byte:ShowsFooter") ?? Array.Empty<Boolean>();
+            Column_ShowsFooterTitle = GetDataColumnValues<Boolean>("byte:ShowsFooterTitle") ?? Array.Empty<Boolean>();
+            Column_ShowsFooterCount = GetDataColumnValues<Boolean>("byte:ShowsFooterCount") ?? Array.Empty<Boolean>();
+            Column_ShowsBlankLine = GetDataColumnValues<Boolean>("byte:ShowsBlankLine") ?? Array.Empty<Boolean>();
+            Column_ScheduleIndex = GetIndexColumnValues("index:Vim.Schedule:Schedule") ?? Array.Empty<int>();
+        }
+        
+        public Int32[] Column_OrderIndex { get; }
+        public Int32 GetOrderIndex(int index, Int32 @default = default) => Column_OrderIndex.ElementAtOrDefault(index, @default);
+        public Int32[] Column_FieldId { get; }
+        public Int32 GetFieldId(int index, Int32 @default = default) => Column_FieldId.ElementAtOrDefault(index, @default);
+        public Boolean[] Column_IsDescending { get; }
+        public Boolean GetIsDescending(int index, Boolean @default = default) => Column_IsDescending.ElementAtOrDefault(index, @default);
+        public Boolean[] Column_ShowsHeader { get; }
+        public Boolean GetShowsHeader(int index, Boolean @default = default) => Column_ShowsHeader.ElementAtOrDefault(index, @default);
+        public Boolean[] Column_ShowsFooter { get; }
+        public Boolean GetShowsFooter(int index, Boolean @default = default) => Column_ShowsFooter.ElementAtOrDefault(index, @default);
+        public Boolean[] Column_ShowsFooterTitle { get; }
+        public Boolean GetShowsFooterTitle(int index, Boolean @default = default) => Column_ShowsFooterTitle.ElementAtOrDefault(index, @default);
+        public Boolean[] Column_ShowsFooterCount { get; }
+        public Boolean GetShowsFooterCount(int index, Boolean @default = default) => Column_ShowsFooterCount.ElementAtOrDefault(index, @default);
+        public Boolean[] Column_ShowsBlankLine { get; }
+        public Boolean GetShowsBlankLine(int index, Boolean @default = default) => Column_ShowsBlankLine.ElementAtOrDefault(index, @default);
+        public int[] Column_ScheduleIndex { get; }
+        public int GetScheduleIndex(int index) => Column_ScheduleIndex.ElementAtOrDefault(index, EntityRelation.None);
+        public Schedule GetSchedule(int index) => _GetReferencedSchedule(GetScheduleIndex(index));
+        private Schedule _GetReferencedSchedule(int referencedIndex) => ParentTableSet.GetSchedule(referencedIndex);
+        // Object Getter
+        public ScheduleSortGroup Get(int index)
+        {
+            if (index < 0) return null;
+            var r = new ScheduleSortGroup();
+            r.Index = index;
+            r.OrderIndex = GetOrderIndex(index);
+            r.FieldId = GetFieldId(index);
+            r.IsDescending = GetIsDescending(index);
+            r.ShowsHeader = GetShowsHeader(index);
+            r.ShowsFooter = GetShowsFooter(index);
+            r.ShowsFooterTitle = GetShowsFooterTitle(index);
+            r.ShowsFooterCount = GetShowsFooterCount(index);
+            r.ShowsBlankLine = GetShowsBlankLine(index);
+            r._Schedule = new Relation<Vim.Format.ObjectModel.Schedule>(GetScheduleIndex(index), _GetReferencedSchedule);
+            return r;
+        }
+        // Enumerator
+        IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
+        public IEnumerator<ScheduleSortGroup> GetEnumerator()
+        {
+            for (var i = 0; i < RowCount; ++i)
+                yield return Get(i);
+        }
+    } // class ScheduleSortGroupTable 
     
     public partial class ElementInScheduleTable : EntityTable_v2, IEnumerable<ElementInSchedule>
     {
@@ -22044,9 +22755,64 @@ namespace Vim.Format.ObjectModel {
                 tb.AddStringColumn("string:ReadProblem", columnData);
             }
             {
+                var columnData = new Boolean[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].RulesAreKnown; }
+                tb.AddDataColumn("byte:RulesAreKnown", columnData);
+            }
+            {
+                var columnData = new Boolean[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].ShowsTitle; }
+                tb.AddDataColumn("byte:ShowsTitle", columnData);
+            }
+            {
+                var columnData = new Boolean[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].ShowsHeadings; }
+                tb.AddDataColumn("byte:ShowsHeadings", columnData);
+            }
+            {
+                var columnData = new Boolean[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].ShowsGrandTotal; }
+                tb.AddDataColumn("byte:ShowsGrandTotal", columnData);
+            }
+            {
+                var columnData = new Boolean[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].ShowsGrandTotalTitle; }
+                tb.AddDataColumn("byte:ShowsGrandTotalTitle", columnData);
+            }
+            {
+                var columnData = new Boolean[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].ShowsGrandTotalCount; }
+                tb.AddDataColumn("byte:ShowsGrandTotalCount", columnData);
+            }
+            {
+                var columnData = new String[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].GrandTotalTitle; }
+                tb.AddStringColumn("string:GrandTotalTitle", columnData);
+            }
+            {
+                var columnData = new Boolean[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].IsFilteredBySheet; }
+                tb.AddDataColumn("byte:IsFilteredBySheet", columnData);
+            }
+            {
                 var columnData = new int[entityCount];
                 for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i]._Category?.Index ?? EntityRelation.None; }
                 tb.AddIndexColumn("index:Vim.Category:Category", columnData);
+            }
+            {
+                var columnData = new int[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i]._Phase?.Index ?? EntityRelation.None; }
+                tb.AddIndexColumn("index:Vim.Phase:Phase", columnData);
+            }
+            {
+                var columnData = new int[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i]._PhaseFilter?.Index ?? EntityRelation.None; }
+                tb.AddIndexColumn("index:Vim.PhaseFilter:PhaseFilter", columnData);
+            }
+            {
+                var columnData = new int[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i]._AreaScheme?.Index ?? EntityRelation.None; }
+                tb.AddIndexColumn("index:Vim.AreaScheme:AreaScheme", columnData);
             }
             {
                 var columnData = new int[entityCount];
@@ -22148,6 +22914,222 @@ namespace Vim.Format.ObjectModel {
                 var columnData = new String[entityCount];
                 for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].Value; }
                 tb.AddStringColumn("string:Value", columnData);
+            }
+            {
+                var columnData = new int[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i]._Schedule?.Index ?? EntityRelation.None; }
+                tb.AddIndexColumn("index:Vim.Schedule:Schedule", columnData);
+            }
+            return tb;
+        }
+        public static EntityTableBuilder ToScheduleFieldTableBuilder(this EntitySetBuilder<ScheduleField> entitySet)
+        {
+            var tb = new EntityTableBuilder(TableNames.ScheduleField);
+            var entities = entitySet.Entities;
+            var entityCount = entities.Count;
+            {
+                var columnData = new Int32[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].OrderIndex; }
+                tb.AddDataColumn("int:OrderIndex", columnData);
+            }
+            {
+                var columnData = new Int32[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].FieldId; }
+                tb.AddDataColumn("int:FieldId", columnData);
+            }
+            {
+                var columnData = new Int32[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].Kind; }
+                tb.AddDataColumn("int:Kind", columnData);
+            }
+            {
+                var columnData = new String[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].Name; }
+                tb.AddStringColumn("string:Name", columnData);
+            }
+            {
+                var columnData = new String[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].Heading; }
+                tb.AddStringColumn("string:Heading", columnData);
+            }
+            {
+                var columnData = new String[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].ParameterGuid; }
+                tb.AddStringColumn("string:ParameterGuid", columnData);
+            }
+            {
+                var columnData = new Boolean[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].IsHidden; }
+                tb.AddDataColumn("byte:IsHidden", columnData);
+            }
+            {
+                var columnData = new Int32[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].Display; }
+                tb.AddDataColumn("int:Display", columnData);
+            }
+            {
+                var columnData = new String[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].SeveralValuesText; }
+                tb.AddStringColumn("string:SeveralValuesText", columnData);
+            }
+            {
+                var columnData = new Int32[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].PercentageOfFieldId; }
+                tb.AddDataColumn("int:PercentageOfFieldId", columnData);
+            }
+            {
+                var columnData = new Int32[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].PercentageByFieldId; }
+                tb.AddDataColumn("int:PercentageByFieldId", columnData);
+            }
+            {
+                var columnData = new String[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].Spec; }
+                tb.AddStringColumn("string:Spec", columnData);
+            }
+            {
+                var columnData = new String[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].Unit; }
+                tb.AddStringColumn("string:Unit", columnData);
+            }
+            {
+                var columnData = new String[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].Symbol; }
+                tb.AddStringColumn("string:Symbol", columnData);
+            }
+            {
+                var columnData = new Double[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].Accuracy; }
+                tb.AddDataColumn("double:Accuracy", columnData);
+            }
+            {
+                var columnData = new String[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].Rounding; }
+                tb.AddStringColumn("string:Rounding", columnData);
+            }
+            {
+                var columnData = new Boolean[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].UsesDigitGrouping; }
+                tb.AddDataColumn("byte:UsesDigitGrouping", columnData);
+            }
+            {
+                var columnData = new Boolean[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].SuppressesLeadingZeros; }
+                tb.AddDataColumn("byte:SuppressesLeadingZeros", columnData);
+            }
+            {
+                var columnData = new Boolean[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].SuppressesTrailingZeros; }
+                tb.AddDataColumn("byte:SuppressesTrailingZeros", columnData);
+            }
+            {
+                var columnData = new Boolean[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].UsesPlusPrefix; }
+                tb.AddDataColumn("byte:UsesPlusPrefix", columnData);
+            }
+            {
+                var columnData = new Boolean[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].SuppressesSpaces; }
+                tb.AddDataColumn("byte:SuppressesSpaces", columnData);
+            }
+            {
+                var columnData = new int[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i]._Schedule?.Index ?? EntityRelation.None; }
+                tb.AddIndexColumn("index:Vim.Schedule:Schedule", columnData);
+            }
+            return tb;
+        }
+        public static EntityTableBuilder ToScheduleFilterTableBuilder(this EntitySetBuilder<ScheduleFilter> entitySet)
+        {
+            var tb = new EntityTableBuilder(TableNames.ScheduleFilter);
+            var entities = entitySet.Entities;
+            var entityCount = entities.Count;
+            {
+                var columnData = new Int32[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].OrderIndex; }
+                tb.AddDataColumn("int:OrderIndex", columnData);
+            }
+            {
+                var columnData = new Int32[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].FieldId; }
+                tb.AddDataColumn("int:FieldId", columnData);
+            }
+            {
+                var columnData = new Int32[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].Condition; }
+                tb.AddDataColumn("int:Condition", columnData);
+            }
+            {
+                var columnData = new Int32[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].ValueKind; }
+                tb.AddDataColumn("int:ValueKind", columnData);
+            }
+            {
+                var columnData = new String[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].TextValue; }
+                tb.AddStringColumn("string:TextValue", columnData);
+            }
+            {
+                var columnData = new Double[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].NumberValue; }
+                tb.AddDataColumn("double:NumberValue", columnData);
+            }
+            {
+                var columnData = new Int64[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].ElementIdValue; }
+                tb.AddDataColumn("long:ElementIdValue", columnData);
+            }
+            {
+                var columnData = new int[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i]._Schedule?.Index ?? EntityRelation.None; }
+                tb.AddIndexColumn("index:Vim.Schedule:Schedule", columnData);
+            }
+            return tb;
+        }
+        public static EntityTableBuilder ToScheduleSortGroupTableBuilder(this EntitySetBuilder<ScheduleSortGroup> entitySet)
+        {
+            var tb = new EntityTableBuilder(TableNames.ScheduleSortGroup);
+            var entities = entitySet.Entities;
+            var entityCount = entities.Count;
+            {
+                var columnData = new Int32[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].OrderIndex; }
+                tb.AddDataColumn("int:OrderIndex", columnData);
+            }
+            {
+                var columnData = new Int32[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].FieldId; }
+                tb.AddDataColumn("int:FieldId", columnData);
+            }
+            {
+                var columnData = new Boolean[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].IsDescending; }
+                tb.AddDataColumn("byte:IsDescending", columnData);
+            }
+            {
+                var columnData = new Boolean[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].ShowsHeader; }
+                tb.AddDataColumn("byte:ShowsHeader", columnData);
+            }
+            {
+                var columnData = new Boolean[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].ShowsFooter; }
+                tb.AddDataColumn("byte:ShowsFooter", columnData);
+            }
+            {
+                var columnData = new Boolean[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].ShowsFooterTitle; }
+                tb.AddDataColumn("byte:ShowsFooterTitle", columnData);
+            }
+            {
+                var columnData = new Boolean[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].ShowsFooterCount; }
+                tb.AddDataColumn("byte:ShowsFooterCount", columnData);
+            }
+            {
+                var columnData = new Boolean[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].ShowsBlankLine; }
+                tb.AddDataColumn("byte:ShowsBlankLine", columnData);
             }
             {
                 var columnData = new int[entityCount];
@@ -23173,6 +24155,9 @@ namespace Vim.Format.ObjectModel {
         public readonly EntitySetBuilder<ScheduleColumn> ScheduleColumnBuilder = new EntitySetBuilder<ScheduleColumn>(TableNames.ScheduleColumn);
         public readonly EntitySetBuilder<ScheduleCell> ScheduleCellBuilder = new EntitySetBuilder<ScheduleCell>(TableNames.ScheduleCell);
         public readonly EntitySetBuilder<ScheduleHeading> ScheduleHeadingBuilder = new EntitySetBuilder<ScheduleHeading>(TableNames.ScheduleHeading);
+        public readonly EntitySetBuilder<ScheduleField> ScheduleFieldBuilder = new EntitySetBuilder<ScheduleField>(TableNames.ScheduleField);
+        public readonly EntitySetBuilder<ScheduleFilter> ScheduleFilterBuilder = new EntitySetBuilder<ScheduleFilter>(TableNames.ScheduleFilter);
+        public readonly EntitySetBuilder<ScheduleSortGroup> ScheduleSortGroupBuilder = new EntitySetBuilder<ScheduleSortGroup>(TableNames.ScheduleSortGroup);
         public readonly EntitySetBuilder<ElementInSchedule> ElementInScheduleBuilder = new EntitySetBuilder<ElementInSchedule>(TableNames.ElementInSchedule);
         public readonly EntitySetBuilder<ViewSheetSet> ViewSheetSetBuilder = new EntitySetBuilder<ViewSheetSet>(TableNames.ViewSheetSet);
         public readonly EntitySetBuilder<ViewSheet> ViewSheetBuilder = new EntitySetBuilder<ViewSheet>(TableNames.ViewSheet);
@@ -23273,6 +24258,9 @@ namespace Vim.Format.ObjectModel {
             db.Tables.Add(ScheduleColumnBuilder.EntityTableName, ScheduleColumnBuilder.ToScheduleColumnTableBuilder());
             db.Tables.Add(ScheduleCellBuilder.EntityTableName, ScheduleCellBuilder.ToScheduleCellTableBuilder());
             db.Tables.Add(ScheduleHeadingBuilder.EntityTableName, ScheduleHeadingBuilder.ToScheduleHeadingTableBuilder());
+            db.Tables.Add(ScheduleFieldBuilder.EntityTableName, ScheduleFieldBuilder.ToScheduleFieldTableBuilder());
+            db.Tables.Add(ScheduleFilterBuilder.EntityTableName, ScheduleFilterBuilder.ToScheduleFilterTableBuilder());
+            db.Tables.Add(ScheduleSortGroupBuilder.EntityTableName, ScheduleSortGroupBuilder.ToScheduleSortGroupTableBuilder());
             db.Tables.Add(ElementInScheduleBuilder.EntityTableName, ElementInScheduleBuilder.ToElementInScheduleTableBuilder());
             db.Tables.Add(ViewSheetSetBuilder.EntityTableName, ViewSheetSetBuilder.ToViewSheetSetTableBuilder());
             db.Tables.Add(ViewSheetBuilder.EntityTableName, ViewSheetBuilder.ToViewSheetTableBuilder());
@@ -23376,6 +24364,9 @@ namespace Vim.Format.ObjectModel {
             ScheduleColumnBuilder.Clear();
             ScheduleCellBuilder.Clear();
             ScheduleHeadingBuilder.Clear();
+            ScheduleFieldBuilder.Clear();
+            ScheduleFilterBuilder.Clear();
+            ScheduleSortGroupBuilder.Clear();
             ElementInScheduleBuilder.Clear();
             ViewSheetSetBuilder.Clear();
             ViewSheetBuilder.Clear();

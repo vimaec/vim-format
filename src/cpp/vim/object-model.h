@@ -164,6 +164,12 @@ namespace Vim
     class ScheduleCellTable;
     class ScheduleHeading;
     class ScheduleHeadingTable;
+    class ScheduleField;
+    class ScheduleFieldTable;
+    class ScheduleFilter;
+    class ScheduleFilterTable;
+    class ScheduleSortGroup;
+    class ScheduleSortGroupTable;
     class ElementInSchedule;
     class ElementInScheduleTable;
     class ViewSheetSet;
@@ -286,6 +292,9 @@ namespace Vim
         ScheduleColumnTable* mScheduleColumn;
         ScheduleCellTable* mScheduleCell;
         ScheduleHeadingTable* mScheduleHeading;
+        ScheduleFieldTable* mScheduleField;
+        ScheduleFilterTable* mScheduleFilter;
+        ScheduleSortGroupTable* mScheduleSortGroup;
         ElementInScheduleTable* mElementInSchedule;
         ViewSheetSetTable* mViewSheetSet;
         ViewSheetTable* mViewSheet;
@@ -31077,9 +31086,23 @@ namespace Vim
         std::string mReadUtc;
         int mHeadingRowCount;
         std::string mReadProblem;
+        bool mRulesAreKnown;
+        bool mShowsTitle;
+        bool mShowsHeadings;
+        bool mShowsGrandTotal;
+        bool mShowsGrandTotalTitle;
+        bool mShowsGrandTotalCount;
+        std::string mGrandTotalTitle;
+        bool mIsFilteredBySheet;
         
         int mCategoryIndex;
         Category* mCategory;
+        int mPhaseIndex;
+        Phase* mPhase;
+        int mPhaseFilterIndex;
+        PhaseFilter* mPhaseFilter;
+        int mAreaSchemeIndex;
+        AreaScheme* mAreaScheme;
         int mElementIndex;
         Element* mElement;
         
@@ -31110,7 +31133,18 @@ namespace Vim
             schedule->mReadUtc = GetReadUtc(scheduleIndex);
             schedule->mHeadingRowCount = GetHeadingRowCount(scheduleIndex);
             schedule->mReadProblem = GetReadProblem(scheduleIndex);
+            schedule->mRulesAreKnown = GetRulesAreKnown(scheduleIndex);
+            schedule->mShowsTitle = GetShowsTitle(scheduleIndex);
+            schedule->mShowsHeadings = GetShowsHeadings(scheduleIndex);
+            schedule->mShowsGrandTotal = GetShowsGrandTotal(scheduleIndex);
+            schedule->mShowsGrandTotalTitle = GetShowsGrandTotalTitle(scheduleIndex);
+            schedule->mShowsGrandTotalCount = GetShowsGrandTotalCount(scheduleIndex);
+            schedule->mGrandTotalTitle = GetGrandTotalTitle(scheduleIndex);
+            schedule->mIsFilteredBySheet = GetIsFilteredBySheet(scheduleIndex);
             schedule->mCategoryIndex = GetCategoryIndex(scheduleIndex);
+            schedule->mPhaseIndex = GetPhaseIndex(scheduleIndex);
+            schedule->mPhaseFilterIndex = GetPhaseFilterIndex(scheduleIndex);
+            schedule->mAreaSchemeIndex = GetAreaSchemeIndex(scheduleIndex);
             schedule->mElementIndex = GetElementIndex(scheduleIndex);
             return schedule;
         }
@@ -31124,7 +31158,18 @@ namespace Vim
             bool existsReadUtc = mEntityTable.column_exists("string:ReadUtc");
             bool existsHeadingRowCount = mEntityTable.column_exists("int:HeadingRowCount");
             bool existsReadProblem = mEntityTable.column_exists("string:ReadProblem");
+            bool existsRulesAreKnown = mEntityTable.column_exists("byte:RulesAreKnown");
+            bool existsShowsTitle = mEntityTable.column_exists("byte:ShowsTitle");
+            bool existsShowsHeadings = mEntityTable.column_exists("byte:ShowsHeadings");
+            bool existsShowsGrandTotal = mEntityTable.column_exists("byte:ShowsGrandTotal");
+            bool existsShowsGrandTotalTitle = mEntityTable.column_exists("byte:ShowsGrandTotalTitle");
+            bool existsShowsGrandTotalCount = mEntityTable.column_exists("byte:ShowsGrandTotalCount");
+            bool existsGrandTotalTitle = mEntityTable.column_exists("string:GrandTotalTitle");
+            bool existsIsFilteredBySheet = mEntityTable.column_exists("byte:IsFilteredBySheet");
             bool existsCategory = mEntityTable.column_exists("index:Vim.Category:Category");
+            bool existsPhase = mEntityTable.column_exists("index:Vim.Phase:Phase");
+            bool existsPhaseFilter = mEntityTable.column_exists("index:Vim.PhaseFilter:PhaseFilter");
+            bool existsAreaScheme = mEntityTable.column_exists("index:Vim.AreaScheme:AreaScheme");
             bool existsElement = mEntityTable.column_exists("index:Vim.Element:Element");
             
             const auto count = GetCount();
@@ -31161,7 +31206,47 @@ namespace Vim
             
             const std::vector<int>& readProblemData = mEntityTable.column_exists("string:ReadProblem") ? mEntityTable.mStringColumns["string:ReadProblem"] : std::vector<int>();
             
+            bfast::byte* rulesAreKnownData = new bfast::byte[count];
+            if (mEntityTable.column_exists("byte:RulesAreKnown")) {
+                memcpy(rulesAreKnownData, mEntityTable.mDataColumns["byte:RulesAreKnown"].begin(), count * sizeof(bfast::byte));
+            }
+            
+            bfast::byte* showsTitleData = new bfast::byte[count];
+            if (mEntityTable.column_exists("byte:ShowsTitle")) {
+                memcpy(showsTitleData, mEntityTable.mDataColumns["byte:ShowsTitle"].begin(), count * sizeof(bfast::byte));
+            }
+            
+            bfast::byte* showsHeadingsData = new bfast::byte[count];
+            if (mEntityTable.column_exists("byte:ShowsHeadings")) {
+                memcpy(showsHeadingsData, mEntityTable.mDataColumns["byte:ShowsHeadings"].begin(), count * sizeof(bfast::byte));
+            }
+            
+            bfast::byte* showsGrandTotalData = new bfast::byte[count];
+            if (mEntityTable.column_exists("byte:ShowsGrandTotal")) {
+                memcpy(showsGrandTotalData, mEntityTable.mDataColumns["byte:ShowsGrandTotal"].begin(), count * sizeof(bfast::byte));
+            }
+            
+            bfast::byte* showsGrandTotalTitleData = new bfast::byte[count];
+            if (mEntityTable.column_exists("byte:ShowsGrandTotalTitle")) {
+                memcpy(showsGrandTotalTitleData, mEntityTable.mDataColumns["byte:ShowsGrandTotalTitle"].begin(), count * sizeof(bfast::byte));
+            }
+            
+            bfast::byte* showsGrandTotalCountData = new bfast::byte[count];
+            if (mEntityTable.column_exists("byte:ShowsGrandTotalCount")) {
+                memcpy(showsGrandTotalCountData, mEntityTable.mDataColumns["byte:ShowsGrandTotalCount"].begin(), count * sizeof(bfast::byte));
+            }
+            
+            const std::vector<int>& grandTotalTitleData = mEntityTable.column_exists("string:GrandTotalTitle") ? mEntityTable.mStringColumns["string:GrandTotalTitle"] : std::vector<int>();
+            
+            bfast::byte* isFilteredBySheetData = new bfast::byte[count];
+            if (mEntityTable.column_exists("byte:IsFilteredBySheet")) {
+                memcpy(isFilteredBySheetData, mEntityTable.mDataColumns["byte:IsFilteredBySheet"].begin(), count * sizeof(bfast::byte));
+            }
+            
             const std::vector<int>& categoryData = mEntityTable.column_exists("index:Vim.Category:Category") ? mEntityTable.mIndexColumns["index:Vim.Category:Category"] : std::vector<int>();
+            const std::vector<int>& phaseData = mEntityTable.column_exists("index:Vim.Phase:Phase") ? mEntityTable.mIndexColumns["index:Vim.Phase:Phase"] : std::vector<int>();
+            const std::vector<int>& phaseFilterData = mEntityTable.column_exists("index:Vim.PhaseFilter:PhaseFilter") ? mEntityTable.mIndexColumns["index:Vim.PhaseFilter:PhaseFilter"] : std::vector<int>();
+            const std::vector<int>& areaSchemeData = mEntityTable.column_exists("index:Vim.AreaScheme:AreaScheme") ? mEntityTable.mIndexColumns["index:Vim.AreaScheme:AreaScheme"] : std::vector<int>();
             const std::vector<int>& elementData = mEntityTable.column_exists("index:Vim.Element:Element") ? mEntityTable.mIndexColumns["index:Vim.Element:Element"] : std::vector<int>();
             
             for (int i = 0; i < count; ++i)
@@ -31182,7 +31267,26 @@ namespace Vim
                     entity.mHeadingRowCount = headingRowCountData[i];
                 if (existsReadProblem)
                     entity.mReadProblem = std::string(reinterpret_cast<const char*>(mStrings[readProblemData[i]]));
+                if (existsRulesAreKnown)
+                    entity.mRulesAreKnown = rulesAreKnownData[i];
+                if (existsShowsTitle)
+                    entity.mShowsTitle = showsTitleData[i];
+                if (existsShowsHeadings)
+                    entity.mShowsHeadings = showsHeadingsData[i];
+                if (existsShowsGrandTotal)
+                    entity.mShowsGrandTotal = showsGrandTotalData[i];
+                if (existsShowsGrandTotalTitle)
+                    entity.mShowsGrandTotalTitle = showsGrandTotalTitleData[i];
+                if (existsShowsGrandTotalCount)
+                    entity.mShowsGrandTotalCount = showsGrandTotalCountData[i];
+                if (existsGrandTotalTitle)
+                    entity.mGrandTotalTitle = std::string(reinterpret_cast<const char*>(mStrings[grandTotalTitleData[i]]));
+                if (existsIsFilteredBySheet)
+                    entity.mIsFilteredBySheet = isFilteredBySheetData[i];
                 entity.mCategoryIndex = existsCategory ? categoryData[i] : -1;
+                entity.mPhaseIndex = existsPhase ? phaseData[i] : -1;
+                entity.mPhaseFilterIndex = existsPhaseFilter ? phaseFilterData[i] : -1;
+                entity.mAreaSchemeIndex = existsAreaScheme ? areaSchemeData[i] : -1;
                 entity.mElementIndex = existsElement ? elementData[i] : -1;
                 schedule->push_back(entity);
             }
@@ -31192,6 +31296,13 @@ namespace Vim
             delete[] includesLinkedFilesData;
             delete[] elementsAreKnownData;
             delete[] headingRowCountData;
+            delete[] rulesAreKnownData;
+            delete[] showsTitleData;
+            delete[] showsHeadingsData;
+            delete[] showsGrandTotalData;
+            delete[] showsGrandTotalTitleData;
+            delete[] showsGrandTotalCountData;
+            delete[] isFilteredBySheetData;
             
             return schedule;
         }
@@ -31394,6 +31505,231 @@ namespace Vim
             return result;
         }
         
+        bool GetRulesAreKnown(int scheduleIndex)
+        {
+            if (scheduleIndex < 0 || scheduleIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("byte:RulesAreKnown")) {
+                return static_cast<bool>(*reinterpret_cast<bfast::byte*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["byte:RulesAreKnown"].begin() + scheduleIndex * sizeof(bfast::byte))));
+            }
+            
+            return {};
+        }
+        
+        std::vector<bool>* GetAllRulesAreKnown()
+        {
+            const auto count = GetCount();
+            
+            bfast::byte* rulesAreKnownData = new bfast::byte[count];
+            if (mEntityTable.column_exists("byte:RulesAreKnown")) {
+                memcpy(rulesAreKnownData, mEntityTable.mDataColumns["byte:RulesAreKnown"].begin(), count * sizeof(bfast::byte));
+            }
+            
+            std::vector<bool>* result = new std::vector<bool>(rulesAreKnownData, rulesAreKnownData + count);
+            
+            delete[] rulesAreKnownData;
+            
+            return result;
+        }
+        
+        bool GetShowsTitle(int scheduleIndex)
+        {
+            if (scheduleIndex < 0 || scheduleIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("byte:ShowsTitle")) {
+                return static_cast<bool>(*reinterpret_cast<bfast::byte*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["byte:ShowsTitle"].begin() + scheduleIndex * sizeof(bfast::byte))));
+            }
+            
+            return {};
+        }
+        
+        std::vector<bool>* GetAllShowsTitle()
+        {
+            const auto count = GetCount();
+            
+            bfast::byte* showsTitleData = new bfast::byte[count];
+            if (mEntityTable.column_exists("byte:ShowsTitle")) {
+                memcpy(showsTitleData, mEntityTable.mDataColumns["byte:ShowsTitle"].begin(), count * sizeof(bfast::byte));
+            }
+            
+            std::vector<bool>* result = new std::vector<bool>(showsTitleData, showsTitleData + count);
+            
+            delete[] showsTitleData;
+            
+            return result;
+        }
+        
+        bool GetShowsHeadings(int scheduleIndex)
+        {
+            if (scheduleIndex < 0 || scheduleIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("byte:ShowsHeadings")) {
+                return static_cast<bool>(*reinterpret_cast<bfast::byte*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["byte:ShowsHeadings"].begin() + scheduleIndex * sizeof(bfast::byte))));
+            }
+            
+            return {};
+        }
+        
+        std::vector<bool>* GetAllShowsHeadings()
+        {
+            const auto count = GetCount();
+            
+            bfast::byte* showsHeadingsData = new bfast::byte[count];
+            if (mEntityTable.column_exists("byte:ShowsHeadings")) {
+                memcpy(showsHeadingsData, mEntityTable.mDataColumns["byte:ShowsHeadings"].begin(), count * sizeof(bfast::byte));
+            }
+            
+            std::vector<bool>* result = new std::vector<bool>(showsHeadingsData, showsHeadingsData + count);
+            
+            delete[] showsHeadingsData;
+            
+            return result;
+        }
+        
+        bool GetShowsGrandTotal(int scheduleIndex)
+        {
+            if (scheduleIndex < 0 || scheduleIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("byte:ShowsGrandTotal")) {
+                return static_cast<bool>(*reinterpret_cast<bfast::byte*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["byte:ShowsGrandTotal"].begin() + scheduleIndex * sizeof(bfast::byte))));
+            }
+            
+            return {};
+        }
+        
+        std::vector<bool>* GetAllShowsGrandTotal()
+        {
+            const auto count = GetCount();
+            
+            bfast::byte* showsGrandTotalData = new bfast::byte[count];
+            if (mEntityTable.column_exists("byte:ShowsGrandTotal")) {
+                memcpy(showsGrandTotalData, mEntityTable.mDataColumns["byte:ShowsGrandTotal"].begin(), count * sizeof(bfast::byte));
+            }
+            
+            std::vector<bool>* result = new std::vector<bool>(showsGrandTotalData, showsGrandTotalData + count);
+            
+            delete[] showsGrandTotalData;
+            
+            return result;
+        }
+        
+        bool GetShowsGrandTotalTitle(int scheduleIndex)
+        {
+            if (scheduleIndex < 0 || scheduleIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("byte:ShowsGrandTotalTitle")) {
+                return static_cast<bool>(*reinterpret_cast<bfast::byte*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["byte:ShowsGrandTotalTitle"].begin() + scheduleIndex * sizeof(bfast::byte))));
+            }
+            
+            return {};
+        }
+        
+        std::vector<bool>* GetAllShowsGrandTotalTitle()
+        {
+            const auto count = GetCount();
+            
+            bfast::byte* showsGrandTotalTitleData = new bfast::byte[count];
+            if (mEntityTable.column_exists("byte:ShowsGrandTotalTitle")) {
+                memcpy(showsGrandTotalTitleData, mEntityTable.mDataColumns["byte:ShowsGrandTotalTitle"].begin(), count * sizeof(bfast::byte));
+            }
+            
+            std::vector<bool>* result = new std::vector<bool>(showsGrandTotalTitleData, showsGrandTotalTitleData + count);
+            
+            delete[] showsGrandTotalTitleData;
+            
+            return result;
+        }
+        
+        bool GetShowsGrandTotalCount(int scheduleIndex)
+        {
+            if (scheduleIndex < 0 || scheduleIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("byte:ShowsGrandTotalCount")) {
+                return static_cast<bool>(*reinterpret_cast<bfast::byte*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["byte:ShowsGrandTotalCount"].begin() + scheduleIndex * sizeof(bfast::byte))));
+            }
+            
+            return {};
+        }
+        
+        std::vector<bool>* GetAllShowsGrandTotalCount()
+        {
+            const auto count = GetCount();
+            
+            bfast::byte* showsGrandTotalCountData = new bfast::byte[count];
+            if (mEntityTable.column_exists("byte:ShowsGrandTotalCount")) {
+                memcpy(showsGrandTotalCountData, mEntityTable.mDataColumns["byte:ShowsGrandTotalCount"].begin(), count * sizeof(bfast::byte));
+            }
+            
+            std::vector<bool>* result = new std::vector<bool>(showsGrandTotalCountData, showsGrandTotalCountData + count);
+            
+            delete[] showsGrandTotalCountData;
+            
+            return result;
+        }
+        
+        std::string GetGrandTotalTitle(int scheduleIndex)
+        {
+            if (scheduleIndex < 0 || scheduleIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("string:GrandTotalTitle")) {
+                return std::string(reinterpret_cast<const char*>(mStrings[mEntityTable.mStringColumns["string:GrandTotalTitle"][scheduleIndex]]));
+            }
+            
+            return {};
+        }
+        
+        std::vector<std::string>* GetAllGrandTotalTitle()
+        {
+            const auto count = GetCount();
+            
+            const std::vector<int>& grandTotalTitleData = mEntityTable.column_exists("string:GrandTotalTitle") ? mEntityTable.mStringColumns["string:GrandTotalTitle"] : std::vector<int>();
+            
+            std::vector<std::string>* result = new std::vector<std::string>();
+            result->reserve(count);
+            
+            for (int i = 0; i < count; ++i)
+            {
+                result->push_back(std::string(reinterpret_cast<const char*>(mStrings[grandTotalTitleData[i]])));
+            }
+            
+            return result;
+        }
+        
+        bool GetIsFilteredBySheet(int scheduleIndex)
+        {
+            if (scheduleIndex < 0 || scheduleIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("byte:IsFilteredBySheet")) {
+                return static_cast<bool>(*reinterpret_cast<bfast::byte*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["byte:IsFilteredBySheet"].begin() + scheduleIndex * sizeof(bfast::byte))));
+            }
+            
+            return {};
+        }
+        
+        std::vector<bool>* GetAllIsFilteredBySheet()
+        {
+            const auto count = GetCount();
+            
+            bfast::byte* isFilteredBySheetData = new bfast::byte[count];
+            if (mEntityTable.column_exists("byte:IsFilteredBySheet")) {
+                memcpy(isFilteredBySheetData, mEntityTable.mDataColumns["byte:IsFilteredBySheet"].begin(), count * sizeof(bfast::byte));
+            }
+            
+            std::vector<bool>* result = new std::vector<bool>(isFilteredBySheetData, isFilteredBySheetData + count);
+            
+            delete[] isFilteredBySheetData;
+            
+            return result;
+        }
+        
         int GetCategoryIndex(int scheduleIndex)
         {
             if (!mEntityTable.column_exists("index:Vim.Category:Category")) {
@@ -31404,6 +31740,42 @@ namespace Vim
                 return -1;
             
             return mEntityTable.mIndexColumns["index:Vim.Category:Category"][scheduleIndex];
+        }
+        
+        int GetPhaseIndex(int scheduleIndex)
+        {
+            if (!mEntityTable.column_exists("index:Vim.Phase:Phase")) {
+                return -1;
+            }
+            
+            if (scheduleIndex < 0 || scheduleIndex >= GetCount())
+                return -1;
+            
+            return mEntityTable.mIndexColumns["index:Vim.Phase:Phase"][scheduleIndex];
+        }
+        
+        int GetPhaseFilterIndex(int scheduleIndex)
+        {
+            if (!mEntityTable.column_exists("index:Vim.PhaseFilter:PhaseFilter")) {
+                return -1;
+            }
+            
+            if (scheduleIndex < 0 || scheduleIndex >= GetCount())
+                return -1;
+            
+            return mEntityTable.mIndexColumns["index:Vim.PhaseFilter:PhaseFilter"][scheduleIndex];
+        }
+        
+        int GetAreaSchemeIndex(int scheduleIndex)
+        {
+            if (!mEntityTable.column_exists("index:Vim.AreaScheme:AreaScheme")) {
+                return -1;
+            }
+            
+            if (scheduleIndex < 0 || scheduleIndex >= GetCount())
+                return -1;
+            
+            return mEntityTable.mIndexColumns["index:Vim.AreaScheme:AreaScheme"][scheduleIndex];
         }
         
         int GetElementIndex(int scheduleIndex)
@@ -32152,6 +32524,1614 @@ namespace Vim
             return {};
         
         return new ScheduleHeadingTable(scene.mEntityTables["Vim.ScheduleHeading"], scene.mStrings);
+    }
+    
+    class ScheduleField
+    {
+    public:
+        int mIndex;
+        int mOrderIndex;
+        int mFieldId;
+        int mKind;
+        std::string mName;
+        std::string mHeading;
+        std::string mParameterGuid;
+        bool mIsHidden;
+        int mDisplay;
+        std::string mSeveralValuesText;
+        int mPercentageOfFieldId;
+        int mPercentageByFieldId;
+        std::string mSpec;
+        std::string mUnit;
+        std::string mSymbol;
+        double mAccuracy;
+        std::string mRounding;
+        bool mUsesDigitGrouping;
+        bool mSuppressesLeadingZeros;
+        bool mSuppressesTrailingZeros;
+        bool mUsesPlusPrefix;
+        bool mSuppressesSpaces;
+        
+        int mScheduleIndex;
+        Schedule* mSchedule;
+        
+        ScheduleField() {}
+    };
+    
+    class ScheduleFieldTable
+    {
+        EntityTable& mEntityTable;
+        std::vector<const bfast::byte*>& mStrings;
+    public:
+        ScheduleFieldTable(EntityTable& entityTable, std::vector<const bfast::byte*>& strings):
+            mEntityTable(entityTable), mStrings(strings) {}
+        
+        size_t GetCount()
+        {
+            return mEntityTable.get_count();
+        }
+        
+        ScheduleField* Get(int scheduleFieldIndex)
+        {
+            ScheduleField* scheduleField = new ScheduleField();
+            scheduleField->mIndex = scheduleFieldIndex;
+            scheduleField->mOrderIndex = GetOrderIndex(scheduleFieldIndex);
+            scheduleField->mFieldId = GetFieldId(scheduleFieldIndex);
+            scheduleField->mKind = GetKind(scheduleFieldIndex);
+            scheduleField->mName = GetName(scheduleFieldIndex);
+            scheduleField->mHeading = GetHeading(scheduleFieldIndex);
+            scheduleField->mParameterGuid = GetParameterGuid(scheduleFieldIndex);
+            scheduleField->mIsHidden = GetIsHidden(scheduleFieldIndex);
+            scheduleField->mDisplay = GetDisplay(scheduleFieldIndex);
+            scheduleField->mSeveralValuesText = GetSeveralValuesText(scheduleFieldIndex);
+            scheduleField->mPercentageOfFieldId = GetPercentageOfFieldId(scheduleFieldIndex);
+            scheduleField->mPercentageByFieldId = GetPercentageByFieldId(scheduleFieldIndex);
+            scheduleField->mSpec = GetSpec(scheduleFieldIndex);
+            scheduleField->mUnit = GetUnit(scheduleFieldIndex);
+            scheduleField->mSymbol = GetSymbol(scheduleFieldIndex);
+            scheduleField->mAccuracy = GetAccuracy(scheduleFieldIndex);
+            scheduleField->mRounding = GetRounding(scheduleFieldIndex);
+            scheduleField->mUsesDigitGrouping = GetUsesDigitGrouping(scheduleFieldIndex);
+            scheduleField->mSuppressesLeadingZeros = GetSuppressesLeadingZeros(scheduleFieldIndex);
+            scheduleField->mSuppressesTrailingZeros = GetSuppressesTrailingZeros(scheduleFieldIndex);
+            scheduleField->mUsesPlusPrefix = GetUsesPlusPrefix(scheduleFieldIndex);
+            scheduleField->mSuppressesSpaces = GetSuppressesSpaces(scheduleFieldIndex);
+            scheduleField->mScheduleIndex = GetScheduleIndex(scheduleFieldIndex);
+            return scheduleField;
+        }
+        
+        std::vector<ScheduleField>* GetAll()
+        {
+            bool existsOrderIndex = mEntityTable.column_exists("int:OrderIndex");
+            bool existsFieldId = mEntityTable.column_exists("int:FieldId");
+            bool existsKind = mEntityTable.column_exists("int:Kind");
+            bool existsName = mEntityTable.column_exists("string:Name");
+            bool existsHeading = mEntityTable.column_exists("string:Heading");
+            bool existsParameterGuid = mEntityTable.column_exists("string:ParameterGuid");
+            bool existsIsHidden = mEntityTable.column_exists("byte:IsHidden");
+            bool existsDisplay = mEntityTable.column_exists("int:Display");
+            bool existsSeveralValuesText = mEntityTable.column_exists("string:SeveralValuesText");
+            bool existsPercentageOfFieldId = mEntityTable.column_exists("int:PercentageOfFieldId");
+            bool existsPercentageByFieldId = mEntityTable.column_exists("int:PercentageByFieldId");
+            bool existsSpec = mEntityTable.column_exists("string:Spec");
+            bool existsUnit = mEntityTable.column_exists("string:Unit");
+            bool existsSymbol = mEntityTable.column_exists("string:Symbol");
+            bool existsAccuracy = mEntityTable.column_exists("double:Accuracy");
+            bool existsRounding = mEntityTable.column_exists("string:Rounding");
+            bool existsUsesDigitGrouping = mEntityTable.column_exists("byte:UsesDigitGrouping");
+            bool existsSuppressesLeadingZeros = mEntityTable.column_exists("byte:SuppressesLeadingZeros");
+            bool existsSuppressesTrailingZeros = mEntityTable.column_exists("byte:SuppressesTrailingZeros");
+            bool existsUsesPlusPrefix = mEntityTable.column_exists("byte:UsesPlusPrefix");
+            bool existsSuppressesSpaces = mEntityTable.column_exists("byte:SuppressesSpaces");
+            bool existsSchedule = mEntityTable.column_exists("index:Vim.Schedule:Schedule");
+            
+            const auto count = GetCount();
+            
+            std::vector<ScheduleField>* scheduleField = new std::vector<ScheduleField>();
+            scheduleField->reserve(count);
+            
+            int* orderIndexData = new int[count];
+            if (mEntityTable.column_exists("int:OrderIndex")) {
+                memcpy(orderIndexData, mEntityTable.mDataColumns["int:OrderIndex"].begin(), count * sizeof(int));
+            }
+            
+            int* fieldIdData = new int[count];
+            if (mEntityTable.column_exists("int:FieldId")) {
+                memcpy(fieldIdData, mEntityTable.mDataColumns["int:FieldId"].begin(), count * sizeof(int));
+            }
+            
+            int* kindData = new int[count];
+            if (mEntityTable.column_exists("int:Kind")) {
+                memcpy(kindData, mEntityTable.mDataColumns["int:Kind"].begin(), count * sizeof(int));
+            }
+            
+            const std::vector<int>& nameData = mEntityTable.column_exists("string:Name") ? mEntityTable.mStringColumns["string:Name"] : std::vector<int>();
+            
+            const std::vector<int>& headingData = mEntityTable.column_exists("string:Heading") ? mEntityTable.mStringColumns["string:Heading"] : std::vector<int>();
+            
+            const std::vector<int>& parameterGuidData = mEntityTable.column_exists("string:ParameterGuid") ? mEntityTable.mStringColumns["string:ParameterGuid"] : std::vector<int>();
+            
+            bfast::byte* isHiddenData = new bfast::byte[count];
+            if (mEntityTable.column_exists("byte:IsHidden")) {
+                memcpy(isHiddenData, mEntityTable.mDataColumns["byte:IsHidden"].begin(), count * sizeof(bfast::byte));
+            }
+            
+            int* displayData = new int[count];
+            if (mEntityTable.column_exists("int:Display")) {
+                memcpy(displayData, mEntityTable.mDataColumns["int:Display"].begin(), count * sizeof(int));
+            }
+            
+            const std::vector<int>& severalValuesTextData = mEntityTable.column_exists("string:SeveralValuesText") ? mEntityTable.mStringColumns["string:SeveralValuesText"] : std::vector<int>();
+            
+            int* percentageOfFieldIdData = new int[count];
+            if (mEntityTable.column_exists("int:PercentageOfFieldId")) {
+                memcpy(percentageOfFieldIdData, mEntityTable.mDataColumns["int:PercentageOfFieldId"].begin(), count * sizeof(int));
+            }
+            
+            int* percentageByFieldIdData = new int[count];
+            if (mEntityTable.column_exists("int:PercentageByFieldId")) {
+                memcpy(percentageByFieldIdData, mEntityTable.mDataColumns["int:PercentageByFieldId"].begin(), count * sizeof(int));
+            }
+            
+            const std::vector<int>& specData = mEntityTable.column_exists("string:Spec") ? mEntityTable.mStringColumns["string:Spec"] : std::vector<int>();
+            
+            const std::vector<int>& unitData = mEntityTable.column_exists("string:Unit") ? mEntityTable.mStringColumns["string:Unit"] : std::vector<int>();
+            
+            const std::vector<int>& symbolData = mEntityTable.column_exists("string:Symbol") ? mEntityTable.mStringColumns["string:Symbol"] : std::vector<int>();
+            
+            double* accuracyData = new double[count];
+            if (mEntityTable.column_exists("double:Accuracy")) {
+                memcpy(accuracyData, mEntityTable.mDataColumns["double:Accuracy"].begin(), count * sizeof(double));
+            }
+            
+            const std::vector<int>& roundingData = mEntityTable.column_exists("string:Rounding") ? mEntityTable.mStringColumns["string:Rounding"] : std::vector<int>();
+            
+            bfast::byte* usesDigitGroupingData = new bfast::byte[count];
+            if (mEntityTable.column_exists("byte:UsesDigitGrouping")) {
+                memcpy(usesDigitGroupingData, mEntityTable.mDataColumns["byte:UsesDigitGrouping"].begin(), count * sizeof(bfast::byte));
+            }
+            
+            bfast::byte* suppressesLeadingZerosData = new bfast::byte[count];
+            if (mEntityTable.column_exists("byte:SuppressesLeadingZeros")) {
+                memcpy(suppressesLeadingZerosData, mEntityTable.mDataColumns["byte:SuppressesLeadingZeros"].begin(), count * sizeof(bfast::byte));
+            }
+            
+            bfast::byte* suppressesTrailingZerosData = new bfast::byte[count];
+            if (mEntityTable.column_exists("byte:SuppressesTrailingZeros")) {
+                memcpy(suppressesTrailingZerosData, mEntityTable.mDataColumns["byte:SuppressesTrailingZeros"].begin(), count * sizeof(bfast::byte));
+            }
+            
+            bfast::byte* usesPlusPrefixData = new bfast::byte[count];
+            if (mEntityTable.column_exists("byte:UsesPlusPrefix")) {
+                memcpy(usesPlusPrefixData, mEntityTable.mDataColumns["byte:UsesPlusPrefix"].begin(), count * sizeof(bfast::byte));
+            }
+            
+            bfast::byte* suppressesSpacesData = new bfast::byte[count];
+            if (mEntityTable.column_exists("byte:SuppressesSpaces")) {
+                memcpy(suppressesSpacesData, mEntityTable.mDataColumns["byte:SuppressesSpaces"].begin(), count * sizeof(bfast::byte));
+            }
+            
+            const std::vector<int>& scheduleData = mEntityTable.column_exists("index:Vim.Schedule:Schedule") ? mEntityTable.mIndexColumns["index:Vim.Schedule:Schedule"] : std::vector<int>();
+            
+            for (int i = 0; i < count; ++i)
+            {
+                ScheduleField entity;
+                entity.mIndex = i;
+                if (existsOrderIndex)
+                    entity.mOrderIndex = orderIndexData[i];
+                if (existsFieldId)
+                    entity.mFieldId = fieldIdData[i];
+                if (existsKind)
+                    entity.mKind = kindData[i];
+                if (existsName)
+                    entity.mName = std::string(reinterpret_cast<const char*>(mStrings[nameData[i]]));
+                if (existsHeading)
+                    entity.mHeading = std::string(reinterpret_cast<const char*>(mStrings[headingData[i]]));
+                if (existsParameterGuid)
+                    entity.mParameterGuid = std::string(reinterpret_cast<const char*>(mStrings[parameterGuidData[i]]));
+                if (existsIsHidden)
+                    entity.mIsHidden = isHiddenData[i];
+                if (existsDisplay)
+                    entity.mDisplay = displayData[i];
+                if (existsSeveralValuesText)
+                    entity.mSeveralValuesText = std::string(reinterpret_cast<const char*>(mStrings[severalValuesTextData[i]]));
+                if (existsPercentageOfFieldId)
+                    entity.mPercentageOfFieldId = percentageOfFieldIdData[i];
+                if (existsPercentageByFieldId)
+                    entity.mPercentageByFieldId = percentageByFieldIdData[i];
+                if (existsSpec)
+                    entity.mSpec = std::string(reinterpret_cast<const char*>(mStrings[specData[i]]));
+                if (existsUnit)
+                    entity.mUnit = std::string(reinterpret_cast<const char*>(mStrings[unitData[i]]));
+                if (existsSymbol)
+                    entity.mSymbol = std::string(reinterpret_cast<const char*>(mStrings[symbolData[i]]));
+                if (existsAccuracy)
+                    entity.mAccuracy = accuracyData[i];
+                if (existsRounding)
+                    entity.mRounding = std::string(reinterpret_cast<const char*>(mStrings[roundingData[i]]));
+                if (existsUsesDigitGrouping)
+                    entity.mUsesDigitGrouping = usesDigitGroupingData[i];
+                if (existsSuppressesLeadingZeros)
+                    entity.mSuppressesLeadingZeros = suppressesLeadingZerosData[i];
+                if (existsSuppressesTrailingZeros)
+                    entity.mSuppressesTrailingZeros = suppressesTrailingZerosData[i];
+                if (existsUsesPlusPrefix)
+                    entity.mUsesPlusPrefix = usesPlusPrefixData[i];
+                if (existsSuppressesSpaces)
+                    entity.mSuppressesSpaces = suppressesSpacesData[i];
+                entity.mScheduleIndex = existsSchedule ? scheduleData[i] : -1;
+                scheduleField->push_back(entity);
+            }
+            
+            delete[] orderIndexData;
+            delete[] fieldIdData;
+            delete[] kindData;
+            delete[] isHiddenData;
+            delete[] displayData;
+            delete[] percentageOfFieldIdData;
+            delete[] percentageByFieldIdData;
+            delete[] accuracyData;
+            delete[] usesDigitGroupingData;
+            delete[] suppressesLeadingZerosData;
+            delete[] suppressesTrailingZerosData;
+            delete[] usesPlusPrefixData;
+            delete[] suppressesSpacesData;
+            
+            return scheduleField;
+        }
+        
+        int GetOrderIndex(int scheduleFieldIndex)
+        {
+            if (scheduleFieldIndex < 0 || scheduleFieldIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("int:OrderIndex")) {
+                return *reinterpret_cast<int*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["int:OrderIndex"].begin() + scheduleFieldIndex * sizeof(int)));
+            }
+            
+            return {};
+        }
+        
+        std::vector<int>* GetAllOrderIndex()
+        {
+            const auto count = GetCount();
+            
+            int* orderIndexData = new int[count];
+            if (mEntityTable.column_exists("int:OrderIndex")) {
+                memcpy(orderIndexData, mEntityTable.mDataColumns["int:OrderIndex"].begin(), count * sizeof(int));
+            }
+            
+            std::vector<int>* result = new std::vector<int>(orderIndexData, orderIndexData + count);
+            
+            delete[] orderIndexData;
+            
+            return result;
+        }
+        
+        int GetFieldId(int scheduleFieldIndex)
+        {
+            if (scheduleFieldIndex < 0 || scheduleFieldIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("int:FieldId")) {
+                return *reinterpret_cast<int*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["int:FieldId"].begin() + scheduleFieldIndex * sizeof(int)));
+            }
+            
+            return {};
+        }
+        
+        std::vector<int>* GetAllFieldId()
+        {
+            const auto count = GetCount();
+            
+            int* fieldIdData = new int[count];
+            if (mEntityTable.column_exists("int:FieldId")) {
+                memcpy(fieldIdData, mEntityTable.mDataColumns["int:FieldId"].begin(), count * sizeof(int));
+            }
+            
+            std::vector<int>* result = new std::vector<int>(fieldIdData, fieldIdData + count);
+            
+            delete[] fieldIdData;
+            
+            return result;
+        }
+        
+        int GetKind(int scheduleFieldIndex)
+        {
+            if (scheduleFieldIndex < 0 || scheduleFieldIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("int:Kind")) {
+                return *reinterpret_cast<int*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["int:Kind"].begin() + scheduleFieldIndex * sizeof(int)));
+            }
+            
+            return {};
+        }
+        
+        std::vector<int>* GetAllKind()
+        {
+            const auto count = GetCount();
+            
+            int* kindData = new int[count];
+            if (mEntityTable.column_exists("int:Kind")) {
+                memcpy(kindData, mEntityTable.mDataColumns["int:Kind"].begin(), count * sizeof(int));
+            }
+            
+            std::vector<int>* result = new std::vector<int>(kindData, kindData + count);
+            
+            delete[] kindData;
+            
+            return result;
+        }
+        
+        std::string GetName(int scheduleFieldIndex)
+        {
+            if (scheduleFieldIndex < 0 || scheduleFieldIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("string:Name")) {
+                return std::string(reinterpret_cast<const char*>(mStrings[mEntityTable.mStringColumns["string:Name"][scheduleFieldIndex]]));
+            }
+            
+            return {};
+        }
+        
+        std::vector<std::string>* GetAllName()
+        {
+            const auto count = GetCount();
+            
+            const std::vector<int>& nameData = mEntityTable.column_exists("string:Name") ? mEntityTable.mStringColumns["string:Name"] : std::vector<int>();
+            
+            std::vector<std::string>* result = new std::vector<std::string>();
+            result->reserve(count);
+            
+            for (int i = 0; i < count; ++i)
+            {
+                result->push_back(std::string(reinterpret_cast<const char*>(mStrings[nameData[i]])));
+            }
+            
+            return result;
+        }
+        
+        std::string GetHeading(int scheduleFieldIndex)
+        {
+            if (scheduleFieldIndex < 0 || scheduleFieldIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("string:Heading")) {
+                return std::string(reinterpret_cast<const char*>(mStrings[mEntityTable.mStringColumns["string:Heading"][scheduleFieldIndex]]));
+            }
+            
+            return {};
+        }
+        
+        std::vector<std::string>* GetAllHeading()
+        {
+            const auto count = GetCount();
+            
+            const std::vector<int>& headingData = mEntityTable.column_exists("string:Heading") ? mEntityTable.mStringColumns["string:Heading"] : std::vector<int>();
+            
+            std::vector<std::string>* result = new std::vector<std::string>();
+            result->reserve(count);
+            
+            for (int i = 0; i < count; ++i)
+            {
+                result->push_back(std::string(reinterpret_cast<const char*>(mStrings[headingData[i]])));
+            }
+            
+            return result;
+        }
+        
+        std::string GetParameterGuid(int scheduleFieldIndex)
+        {
+            if (scheduleFieldIndex < 0 || scheduleFieldIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("string:ParameterGuid")) {
+                return std::string(reinterpret_cast<const char*>(mStrings[mEntityTable.mStringColumns["string:ParameterGuid"][scheduleFieldIndex]]));
+            }
+            
+            return {};
+        }
+        
+        std::vector<std::string>* GetAllParameterGuid()
+        {
+            const auto count = GetCount();
+            
+            const std::vector<int>& parameterGuidData = mEntityTable.column_exists("string:ParameterGuid") ? mEntityTable.mStringColumns["string:ParameterGuid"] : std::vector<int>();
+            
+            std::vector<std::string>* result = new std::vector<std::string>();
+            result->reserve(count);
+            
+            for (int i = 0; i < count; ++i)
+            {
+                result->push_back(std::string(reinterpret_cast<const char*>(mStrings[parameterGuidData[i]])));
+            }
+            
+            return result;
+        }
+        
+        bool GetIsHidden(int scheduleFieldIndex)
+        {
+            if (scheduleFieldIndex < 0 || scheduleFieldIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("byte:IsHidden")) {
+                return static_cast<bool>(*reinterpret_cast<bfast::byte*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["byte:IsHidden"].begin() + scheduleFieldIndex * sizeof(bfast::byte))));
+            }
+            
+            return {};
+        }
+        
+        std::vector<bool>* GetAllIsHidden()
+        {
+            const auto count = GetCount();
+            
+            bfast::byte* isHiddenData = new bfast::byte[count];
+            if (mEntityTable.column_exists("byte:IsHidden")) {
+                memcpy(isHiddenData, mEntityTable.mDataColumns["byte:IsHidden"].begin(), count * sizeof(bfast::byte));
+            }
+            
+            std::vector<bool>* result = new std::vector<bool>(isHiddenData, isHiddenData + count);
+            
+            delete[] isHiddenData;
+            
+            return result;
+        }
+        
+        int GetDisplay(int scheduleFieldIndex)
+        {
+            if (scheduleFieldIndex < 0 || scheduleFieldIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("int:Display")) {
+                return *reinterpret_cast<int*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["int:Display"].begin() + scheduleFieldIndex * sizeof(int)));
+            }
+            
+            return {};
+        }
+        
+        std::vector<int>* GetAllDisplay()
+        {
+            const auto count = GetCount();
+            
+            int* displayData = new int[count];
+            if (mEntityTable.column_exists("int:Display")) {
+                memcpy(displayData, mEntityTable.mDataColumns["int:Display"].begin(), count * sizeof(int));
+            }
+            
+            std::vector<int>* result = new std::vector<int>(displayData, displayData + count);
+            
+            delete[] displayData;
+            
+            return result;
+        }
+        
+        std::string GetSeveralValuesText(int scheduleFieldIndex)
+        {
+            if (scheduleFieldIndex < 0 || scheduleFieldIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("string:SeveralValuesText")) {
+                return std::string(reinterpret_cast<const char*>(mStrings[mEntityTable.mStringColumns["string:SeveralValuesText"][scheduleFieldIndex]]));
+            }
+            
+            return {};
+        }
+        
+        std::vector<std::string>* GetAllSeveralValuesText()
+        {
+            const auto count = GetCount();
+            
+            const std::vector<int>& severalValuesTextData = mEntityTable.column_exists("string:SeveralValuesText") ? mEntityTable.mStringColumns["string:SeveralValuesText"] : std::vector<int>();
+            
+            std::vector<std::string>* result = new std::vector<std::string>();
+            result->reserve(count);
+            
+            for (int i = 0; i < count; ++i)
+            {
+                result->push_back(std::string(reinterpret_cast<const char*>(mStrings[severalValuesTextData[i]])));
+            }
+            
+            return result;
+        }
+        
+        int GetPercentageOfFieldId(int scheduleFieldIndex)
+        {
+            if (scheduleFieldIndex < 0 || scheduleFieldIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("int:PercentageOfFieldId")) {
+                return *reinterpret_cast<int*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["int:PercentageOfFieldId"].begin() + scheduleFieldIndex * sizeof(int)));
+            }
+            
+            return {};
+        }
+        
+        std::vector<int>* GetAllPercentageOfFieldId()
+        {
+            const auto count = GetCount();
+            
+            int* percentageOfFieldIdData = new int[count];
+            if (mEntityTable.column_exists("int:PercentageOfFieldId")) {
+                memcpy(percentageOfFieldIdData, mEntityTable.mDataColumns["int:PercentageOfFieldId"].begin(), count * sizeof(int));
+            }
+            
+            std::vector<int>* result = new std::vector<int>(percentageOfFieldIdData, percentageOfFieldIdData + count);
+            
+            delete[] percentageOfFieldIdData;
+            
+            return result;
+        }
+        
+        int GetPercentageByFieldId(int scheduleFieldIndex)
+        {
+            if (scheduleFieldIndex < 0 || scheduleFieldIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("int:PercentageByFieldId")) {
+                return *reinterpret_cast<int*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["int:PercentageByFieldId"].begin() + scheduleFieldIndex * sizeof(int)));
+            }
+            
+            return {};
+        }
+        
+        std::vector<int>* GetAllPercentageByFieldId()
+        {
+            const auto count = GetCount();
+            
+            int* percentageByFieldIdData = new int[count];
+            if (mEntityTable.column_exists("int:PercentageByFieldId")) {
+                memcpy(percentageByFieldIdData, mEntityTable.mDataColumns["int:PercentageByFieldId"].begin(), count * sizeof(int));
+            }
+            
+            std::vector<int>* result = new std::vector<int>(percentageByFieldIdData, percentageByFieldIdData + count);
+            
+            delete[] percentageByFieldIdData;
+            
+            return result;
+        }
+        
+        std::string GetSpec(int scheduleFieldIndex)
+        {
+            if (scheduleFieldIndex < 0 || scheduleFieldIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("string:Spec")) {
+                return std::string(reinterpret_cast<const char*>(mStrings[mEntityTable.mStringColumns["string:Spec"][scheduleFieldIndex]]));
+            }
+            
+            return {};
+        }
+        
+        std::vector<std::string>* GetAllSpec()
+        {
+            const auto count = GetCount();
+            
+            const std::vector<int>& specData = mEntityTable.column_exists("string:Spec") ? mEntityTable.mStringColumns["string:Spec"] : std::vector<int>();
+            
+            std::vector<std::string>* result = new std::vector<std::string>();
+            result->reserve(count);
+            
+            for (int i = 0; i < count; ++i)
+            {
+                result->push_back(std::string(reinterpret_cast<const char*>(mStrings[specData[i]])));
+            }
+            
+            return result;
+        }
+        
+        std::string GetUnit(int scheduleFieldIndex)
+        {
+            if (scheduleFieldIndex < 0 || scheduleFieldIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("string:Unit")) {
+                return std::string(reinterpret_cast<const char*>(mStrings[mEntityTable.mStringColumns["string:Unit"][scheduleFieldIndex]]));
+            }
+            
+            return {};
+        }
+        
+        std::vector<std::string>* GetAllUnit()
+        {
+            const auto count = GetCount();
+            
+            const std::vector<int>& unitData = mEntityTable.column_exists("string:Unit") ? mEntityTable.mStringColumns["string:Unit"] : std::vector<int>();
+            
+            std::vector<std::string>* result = new std::vector<std::string>();
+            result->reserve(count);
+            
+            for (int i = 0; i < count; ++i)
+            {
+                result->push_back(std::string(reinterpret_cast<const char*>(mStrings[unitData[i]])));
+            }
+            
+            return result;
+        }
+        
+        std::string GetSymbol(int scheduleFieldIndex)
+        {
+            if (scheduleFieldIndex < 0 || scheduleFieldIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("string:Symbol")) {
+                return std::string(reinterpret_cast<const char*>(mStrings[mEntityTable.mStringColumns["string:Symbol"][scheduleFieldIndex]]));
+            }
+            
+            return {};
+        }
+        
+        std::vector<std::string>* GetAllSymbol()
+        {
+            const auto count = GetCount();
+            
+            const std::vector<int>& symbolData = mEntityTable.column_exists("string:Symbol") ? mEntityTable.mStringColumns["string:Symbol"] : std::vector<int>();
+            
+            std::vector<std::string>* result = new std::vector<std::string>();
+            result->reserve(count);
+            
+            for (int i = 0; i < count; ++i)
+            {
+                result->push_back(std::string(reinterpret_cast<const char*>(mStrings[symbolData[i]])));
+            }
+            
+            return result;
+        }
+        
+        double GetAccuracy(int scheduleFieldIndex)
+        {
+            if (scheduleFieldIndex < 0 || scheduleFieldIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("double:Accuracy")) {
+                return *reinterpret_cast<double*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["double:Accuracy"].begin() + scheduleFieldIndex * sizeof(double)));
+            }
+            
+            return {};
+        }
+        
+        std::vector<double>* GetAllAccuracy()
+        {
+            const auto count = GetCount();
+            
+            double* accuracyData = new double[count];
+            if (mEntityTable.column_exists("double:Accuracy")) {
+                memcpy(accuracyData, mEntityTable.mDataColumns["double:Accuracy"].begin(), count * sizeof(double));
+            }
+            
+            std::vector<double>* result = new std::vector<double>(accuracyData, accuracyData + count);
+            
+            delete[] accuracyData;
+            
+            return result;
+        }
+        
+        std::string GetRounding(int scheduleFieldIndex)
+        {
+            if (scheduleFieldIndex < 0 || scheduleFieldIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("string:Rounding")) {
+                return std::string(reinterpret_cast<const char*>(mStrings[mEntityTable.mStringColumns["string:Rounding"][scheduleFieldIndex]]));
+            }
+            
+            return {};
+        }
+        
+        std::vector<std::string>* GetAllRounding()
+        {
+            const auto count = GetCount();
+            
+            const std::vector<int>& roundingData = mEntityTable.column_exists("string:Rounding") ? mEntityTable.mStringColumns["string:Rounding"] : std::vector<int>();
+            
+            std::vector<std::string>* result = new std::vector<std::string>();
+            result->reserve(count);
+            
+            for (int i = 0; i < count; ++i)
+            {
+                result->push_back(std::string(reinterpret_cast<const char*>(mStrings[roundingData[i]])));
+            }
+            
+            return result;
+        }
+        
+        bool GetUsesDigitGrouping(int scheduleFieldIndex)
+        {
+            if (scheduleFieldIndex < 0 || scheduleFieldIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("byte:UsesDigitGrouping")) {
+                return static_cast<bool>(*reinterpret_cast<bfast::byte*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["byte:UsesDigitGrouping"].begin() + scheduleFieldIndex * sizeof(bfast::byte))));
+            }
+            
+            return {};
+        }
+        
+        std::vector<bool>* GetAllUsesDigitGrouping()
+        {
+            const auto count = GetCount();
+            
+            bfast::byte* usesDigitGroupingData = new bfast::byte[count];
+            if (mEntityTable.column_exists("byte:UsesDigitGrouping")) {
+                memcpy(usesDigitGroupingData, mEntityTable.mDataColumns["byte:UsesDigitGrouping"].begin(), count * sizeof(bfast::byte));
+            }
+            
+            std::vector<bool>* result = new std::vector<bool>(usesDigitGroupingData, usesDigitGroupingData + count);
+            
+            delete[] usesDigitGroupingData;
+            
+            return result;
+        }
+        
+        bool GetSuppressesLeadingZeros(int scheduleFieldIndex)
+        {
+            if (scheduleFieldIndex < 0 || scheduleFieldIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("byte:SuppressesLeadingZeros")) {
+                return static_cast<bool>(*reinterpret_cast<bfast::byte*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["byte:SuppressesLeadingZeros"].begin() + scheduleFieldIndex * sizeof(bfast::byte))));
+            }
+            
+            return {};
+        }
+        
+        std::vector<bool>* GetAllSuppressesLeadingZeros()
+        {
+            const auto count = GetCount();
+            
+            bfast::byte* suppressesLeadingZerosData = new bfast::byte[count];
+            if (mEntityTable.column_exists("byte:SuppressesLeadingZeros")) {
+                memcpy(suppressesLeadingZerosData, mEntityTable.mDataColumns["byte:SuppressesLeadingZeros"].begin(), count * sizeof(bfast::byte));
+            }
+            
+            std::vector<bool>* result = new std::vector<bool>(suppressesLeadingZerosData, suppressesLeadingZerosData + count);
+            
+            delete[] suppressesLeadingZerosData;
+            
+            return result;
+        }
+        
+        bool GetSuppressesTrailingZeros(int scheduleFieldIndex)
+        {
+            if (scheduleFieldIndex < 0 || scheduleFieldIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("byte:SuppressesTrailingZeros")) {
+                return static_cast<bool>(*reinterpret_cast<bfast::byte*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["byte:SuppressesTrailingZeros"].begin() + scheduleFieldIndex * sizeof(bfast::byte))));
+            }
+            
+            return {};
+        }
+        
+        std::vector<bool>* GetAllSuppressesTrailingZeros()
+        {
+            const auto count = GetCount();
+            
+            bfast::byte* suppressesTrailingZerosData = new bfast::byte[count];
+            if (mEntityTable.column_exists("byte:SuppressesTrailingZeros")) {
+                memcpy(suppressesTrailingZerosData, mEntityTable.mDataColumns["byte:SuppressesTrailingZeros"].begin(), count * sizeof(bfast::byte));
+            }
+            
+            std::vector<bool>* result = new std::vector<bool>(suppressesTrailingZerosData, suppressesTrailingZerosData + count);
+            
+            delete[] suppressesTrailingZerosData;
+            
+            return result;
+        }
+        
+        bool GetUsesPlusPrefix(int scheduleFieldIndex)
+        {
+            if (scheduleFieldIndex < 0 || scheduleFieldIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("byte:UsesPlusPrefix")) {
+                return static_cast<bool>(*reinterpret_cast<bfast::byte*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["byte:UsesPlusPrefix"].begin() + scheduleFieldIndex * sizeof(bfast::byte))));
+            }
+            
+            return {};
+        }
+        
+        std::vector<bool>* GetAllUsesPlusPrefix()
+        {
+            const auto count = GetCount();
+            
+            bfast::byte* usesPlusPrefixData = new bfast::byte[count];
+            if (mEntityTable.column_exists("byte:UsesPlusPrefix")) {
+                memcpy(usesPlusPrefixData, mEntityTable.mDataColumns["byte:UsesPlusPrefix"].begin(), count * sizeof(bfast::byte));
+            }
+            
+            std::vector<bool>* result = new std::vector<bool>(usesPlusPrefixData, usesPlusPrefixData + count);
+            
+            delete[] usesPlusPrefixData;
+            
+            return result;
+        }
+        
+        bool GetSuppressesSpaces(int scheduleFieldIndex)
+        {
+            if (scheduleFieldIndex < 0 || scheduleFieldIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("byte:SuppressesSpaces")) {
+                return static_cast<bool>(*reinterpret_cast<bfast::byte*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["byte:SuppressesSpaces"].begin() + scheduleFieldIndex * sizeof(bfast::byte))));
+            }
+            
+            return {};
+        }
+        
+        std::vector<bool>* GetAllSuppressesSpaces()
+        {
+            const auto count = GetCount();
+            
+            bfast::byte* suppressesSpacesData = new bfast::byte[count];
+            if (mEntityTable.column_exists("byte:SuppressesSpaces")) {
+                memcpy(suppressesSpacesData, mEntityTable.mDataColumns["byte:SuppressesSpaces"].begin(), count * sizeof(bfast::byte));
+            }
+            
+            std::vector<bool>* result = new std::vector<bool>(suppressesSpacesData, suppressesSpacesData + count);
+            
+            delete[] suppressesSpacesData;
+            
+            return result;
+        }
+        
+        int GetScheduleIndex(int scheduleFieldIndex)
+        {
+            if (!mEntityTable.column_exists("index:Vim.Schedule:Schedule")) {
+                return -1;
+            }
+            
+            if (scheduleFieldIndex < 0 || scheduleFieldIndex >= GetCount())
+                return -1;
+            
+            return mEntityTable.mIndexColumns["index:Vim.Schedule:Schedule"][scheduleFieldIndex];
+        }
+        
+    };
+    
+    static ScheduleFieldTable* GetScheduleFieldTable(Scene& scene)
+    {
+        if (scene.mEntityTables.find("Vim.ScheduleField") == scene.mEntityTables.end())
+            return {};
+        
+        return new ScheduleFieldTable(scene.mEntityTables["Vim.ScheduleField"], scene.mStrings);
+    }
+    
+    class ScheduleFilter
+    {
+    public:
+        int mIndex;
+        int mOrderIndex;
+        int mFieldId;
+        int mCondition;
+        int mValueKind;
+        std::string mTextValue;
+        double mNumberValue;
+        long long mElementIdValue;
+        
+        int mScheduleIndex;
+        Schedule* mSchedule;
+        
+        ScheduleFilter() {}
+    };
+    
+    class ScheduleFilterTable
+    {
+        EntityTable& mEntityTable;
+        std::vector<const bfast::byte*>& mStrings;
+    public:
+        ScheduleFilterTable(EntityTable& entityTable, std::vector<const bfast::byte*>& strings):
+            mEntityTable(entityTable), mStrings(strings) {}
+        
+        size_t GetCount()
+        {
+            return mEntityTable.get_count();
+        }
+        
+        ScheduleFilter* Get(int scheduleFilterIndex)
+        {
+            ScheduleFilter* scheduleFilter = new ScheduleFilter();
+            scheduleFilter->mIndex = scheduleFilterIndex;
+            scheduleFilter->mOrderIndex = GetOrderIndex(scheduleFilterIndex);
+            scheduleFilter->mFieldId = GetFieldId(scheduleFilterIndex);
+            scheduleFilter->mCondition = GetCondition(scheduleFilterIndex);
+            scheduleFilter->mValueKind = GetValueKind(scheduleFilterIndex);
+            scheduleFilter->mTextValue = GetTextValue(scheduleFilterIndex);
+            scheduleFilter->mNumberValue = GetNumberValue(scheduleFilterIndex);
+            scheduleFilter->mElementIdValue = GetElementIdValue(scheduleFilterIndex);
+            scheduleFilter->mScheduleIndex = GetScheduleIndex(scheduleFilterIndex);
+            return scheduleFilter;
+        }
+        
+        std::vector<ScheduleFilter>* GetAll()
+        {
+            bool existsOrderIndex = mEntityTable.column_exists("int:OrderIndex");
+            bool existsFieldId = mEntityTable.column_exists("int:FieldId");
+            bool existsCondition = mEntityTable.column_exists("int:Condition");
+            bool existsValueKind = mEntityTable.column_exists("int:ValueKind");
+            bool existsTextValue = mEntityTable.column_exists("string:TextValue");
+            bool existsNumberValue = mEntityTable.column_exists("double:NumberValue");
+            bool existsElementIdValue = mEntityTable.column_exists("long:ElementIdValue");
+            bool existsSchedule = mEntityTable.column_exists("index:Vim.Schedule:Schedule");
+            
+            const auto count = GetCount();
+            
+            std::vector<ScheduleFilter>* scheduleFilter = new std::vector<ScheduleFilter>();
+            scheduleFilter->reserve(count);
+            
+            int* orderIndexData = new int[count];
+            if (mEntityTable.column_exists("int:OrderIndex")) {
+                memcpy(orderIndexData, mEntityTable.mDataColumns["int:OrderIndex"].begin(), count * sizeof(int));
+            }
+            
+            int* fieldIdData = new int[count];
+            if (mEntityTable.column_exists("int:FieldId")) {
+                memcpy(fieldIdData, mEntityTable.mDataColumns["int:FieldId"].begin(), count * sizeof(int));
+            }
+            
+            int* conditionData = new int[count];
+            if (mEntityTable.column_exists("int:Condition")) {
+                memcpy(conditionData, mEntityTable.mDataColumns["int:Condition"].begin(), count * sizeof(int));
+            }
+            
+            int* valueKindData = new int[count];
+            if (mEntityTable.column_exists("int:ValueKind")) {
+                memcpy(valueKindData, mEntityTable.mDataColumns["int:ValueKind"].begin(), count * sizeof(int));
+            }
+            
+            const std::vector<int>& textValueData = mEntityTable.column_exists("string:TextValue") ? mEntityTable.mStringColumns["string:TextValue"] : std::vector<int>();
+            
+            double* numberValueData = new double[count];
+            if (mEntityTable.column_exists("double:NumberValue")) {
+                memcpy(numberValueData, mEntityTable.mDataColumns["double:NumberValue"].begin(), count * sizeof(double));
+            }
+            
+            long long* elementIdValueData = new long long[count];
+            if (mEntityTable.column_exists("long:ElementIdValue")) {
+                memcpy(elementIdValueData, mEntityTable.mDataColumns["long:ElementIdValue"].begin(), count * sizeof(long long));
+            }
+            
+            const std::vector<int>& scheduleData = mEntityTable.column_exists("index:Vim.Schedule:Schedule") ? mEntityTable.mIndexColumns["index:Vim.Schedule:Schedule"] : std::vector<int>();
+            
+            for (int i = 0; i < count; ++i)
+            {
+                ScheduleFilter entity;
+                entity.mIndex = i;
+                if (existsOrderIndex)
+                    entity.mOrderIndex = orderIndexData[i];
+                if (existsFieldId)
+                    entity.mFieldId = fieldIdData[i];
+                if (existsCondition)
+                    entity.mCondition = conditionData[i];
+                if (existsValueKind)
+                    entity.mValueKind = valueKindData[i];
+                if (existsTextValue)
+                    entity.mTextValue = std::string(reinterpret_cast<const char*>(mStrings[textValueData[i]]));
+                if (existsNumberValue)
+                    entity.mNumberValue = numberValueData[i];
+                if (existsElementIdValue)
+                    entity.mElementIdValue = elementIdValueData[i];
+                entity.mScheduleIndex = existsSchedule ? scheduleData[i] : -1;
+                scheduleFilter->push_back(entity);
+            }
+            
+            delete[] orderIndexData;
+            delete[] fieldIdData;
+            delete[] conditionData;
+            delete[] valueKindData;
+            delete[] numberValueData;
+            delete[] elementIdValueData;
+            
+            return scheduleFilter;
+        }
+        
+        int GetOrderIndex(int scheduleFilterIndex)
+        {
+            if (scheduleFilterIndex < 0 || scheduleFilterIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("int:OrderIndex")) {
+                return *reinterpret_cast<int*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["int:OrderIndex"].begin() + scheduleFilterIndex * sizeof(int)));
+            }
+            
+            return {};
+        }
+        
+        std::vector<int>* GetAllOrderIndex()
+        {
+            const auto count = GetCount();
+            
+            int* orderIndexData = new int[count];
+            if (mEntityTable.column_exists("int:OrderIndex")) {
+                memcpy(orderIndexData, mEntityTable.mDataColumns["int:OrderIndex"].begin(), count * sizeof(int));
+            }
+            
+            std::vector<int>* result = new std::vector<int>(orderIndexData, orderIndexData + count);
+            
+            delete[] orderIndexData;
+            
+            return result;
+        }
+        
+        int GetFieldId(int scheduleFilterIndex)
+        {
+            if (scheduleFilterIndex < 0 || scheduleFilterIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("int:FieldId")) {
+                return *reinterpret_cast<int*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["int:FieldId"].begin() + scheduleFilterIndex * sizeof(int)));
+            }
+            
+            return {};
+        }
+        
+        std::vector<int>* GetAllFieldId()
+        {
+            const auto count = GetCount();
+            
+            int* fieldIdData = new int[count];
+            if (mEntityTable.column_exists("int:FieldId")) {
+                memcpy(fieldIdData, mEntityTable.mDataColumns["int:FieldId"].begin(), count * sizeof(int));
+            }
+            
+            std::vector<int>* result = new std::vector<int>(fieldIdData, fieldIdData + count);
+            
+            delete[] fieldIdData;
+            
+            return result;
+        }
+        
+        int GetCondition(int scheduleFilterIndex)
+        {
+            if (scheduleFilterIndex < 0 || scheduleFilterIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("int:Condition")) {
+                return *reinterpret_cast<int*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["int:Condition"].begin() + scheduleFilterIndex * sizeof(int)));
+            }
+            
+            return {};
+        }
+        
+        std::vector<int>* GetAllCondition()
+        {
+            const auto count = GetCount();
+            
+            int* conditionData = new int[count];
+            if (mEntityTable.column_exists("int:Condition")) {
+                memcpy(conditionData, mEntityTable.mDataColumns["int:Condition"].begin(), count * sizeof(int));
+            }
+            
+            std::vector<int>* result = new std::vector<int>(conditionData, conditionData + count);
+            
+            delete[] conditionData;
+            
+            return result;
+        }
+        
+        int GetValueKind(int scheduleFilterIndex)
+        {
+            if (scheduleFilterIndex < 0 || scheduleFilterIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("int:ValueKind")) {
+                return *reinterpret_cast<int*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["int:ValueKind"].begin() + scheduleFilterIndex * sizeof(int)));
+            }
+            
+            return {};
+        }
+        
+        std::vector<int>* GetAllValueKind()
+        {
+            const auto count = GetCount();
+            
+            int* valueKindData = new int[count];
+            if (mEntityTable.column_exists("int:ValueKind")) {
+                memcpy(valueKindData, mEntityTable.mDataColumns["int:ValueKind"].begin(), count * sizeof(int));
+            }
+            
+            std::vector<int>* result = new std::vector<int>(valueKindData, valueKindData + count);
+            
+            delete[] valueKindData;
+            
+            return result;
+        }
+        
+        std::string GetTextValue(int scheduleFilterIndex)
+        {
+            if (scheduleFilterIndex < 0 || scheduleFilterIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("string:TextValue")) {
+                return std::string(reinterpret_cast<const char*>(mStrings[mEntityTable.mStringColumns["string:TextValue"][scheduleFilterIndex]]));
+            }
+            
+            return {};
+        }
+        
+        std::vector<std::string>* GetAllTextValue()
+        {
+            const auto count = GetCount();
+            
+            const std::vector<int>& textValueData = mEntityTable.column_exists("string:TextValue") ? mEntityTable.mStringColumns["string:TextValue"] : std::vector<int>();
+            
+            std::vector<std::string>* result = new std::vector<std::string>();
+            result->reserve(count);
+            
+            for (int i = 0; i < count; ++i)
+            {
+                result->push_back(std::string(reinterpret_cast<const char*>(mStrings[textValueData[i]])));
+            }
+            
+            return result;
+        }
+        
+        double GetNumberValue(int scheduleFilterIndex)
+        {
+            if (scheduleFilterIndex < 0 || scheduleFilterIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("double:NumberValue")) {
+                return *reinterpret_cast<double*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["double:NumberValue"].begin() + scheduleFilterIndex * sizeof(double)));
+            }
+            
+            return {};
+        }
+        
+        std::vector<double>* GetAllNumberValue()
+        {
+            const auto count = GetCount();
+            
+            double* numberValueData = new double[count];
+            if (mEntityTable.column_exists("double:NumberValue")) {
+                memcpy(numberValueData, mEntityTable.mDataColumns["double:NumberValue"].begin(), count * sizeof(double));
+            }
+            
+            std::vector<double>* result = new std::vector<double>(numberValueData, numberValueData + count);
+            
+            delete[] numberValueData;
+            
+            return result;
+        }
+        
+        long long GetElementIdValue(int scheduleFilterIndex)
+        {
+            if (scheduleFilterIndex < 0 || scheduleFilterIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("long:ElementIdValue")) {
+                return *reinterpret_cast<long long*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["long:ElementIdValue"].begin() + scheduleFilterIndex * sizeof(long long)));
+            }
+            
+            return {};
+        }
+        
+        std::vector<long long>* GetAllElementIdValue()
+        {
+            const auto count = GetCount();
+            
+            long long* elementIdValueData = new long long[count];
+            if (mEntityTable.column_exists("long:ElementIdValue")) {
+                memcpy(elementIdValueData, mEntityTable.mDataColumns["long:ElementIdValue"].begin(), count * sizeof(long long));
+            }
+            
+            std::vector<long long>* result = new std::vector<long long>(elementIdValueData, elementIdValueData + count);
+            
+            delete[] elementIdValueData;
+            
+            return result;
+        }
+        
+        int GetScheduleIndex(int scheduleFilterIndex)
+        {
+            if (!mEntityTable.column_exists("index:Vim.Schedule:Schedule")) {
+                return -1;
+            }
+            
+            if (scheduleFilterIndex < 0 || scheduleFilterIndex >= GetCount())
+                return -1;
+            
+            return mEntityTable.mIndexColumns["index:Vim.Schedule:Schedule"][scheduleFilterIndex];
+        }
+        
+    };
+    
+    static ScheduleFilterTable* GetScheduleFilterTable(Scene& scene)
+    {
+        if (scene.mEntityTables.find("Vim.ScheduleFilter") == scene.mEntityTables.end())
+            return {};
+        
+        return new ScheduleFilterTable(scene.mEntityTables["Vim.ScheduleFilter"], scene.mStrings);
+    }
+    
+    class ScheduleSortGroup
+    {
+    public:
+        int mIndex;
+        int mOrderIndex;
+        int mFieldId;
+        bool mIsDescending;
+        bool mShowsHeader;
+        bool mShowsFooter;
+        bool mShowsFooterTitle;
+        bool mShowsFooterCount;
+        bool mShowsBlankLine;
+        
+        int mScheduleIndex;
+        Schedule* mSchedule;
+        
+        ScheduleSortGroup() {}
+    };
+    
+    class ScheduleSortGroupTable
+    {
+        EntityTable& mEntityTable;
+        std::vector<const bfast::byte*>& mStrings;
+    public:
+        ScheduleSortGroupTable(EntityTable& entityTable, std::vector<const bfast::byte*>& strings):
+            mEntityTable(entityTable), mStrings(strings) {}
+        
+        size_t GetCount()
+        {
+            return mEntityTable.get_count();
+        }
+        
+        ScheduleSortGroup* Get(int scheduleSortGroupIndex)
+        {
+            ScheduleSortGroup* scheduleSortGroup = new ScheduleSortGroup();
+            scheduleSortGroup->mIndex = scheduleSortGroupIndex;
+            scheduleSortGroup->mOrderIndex = GetOrderIndex(scheduleSortGroupIndex);
+            scheduleSortGroup->mFieldId = GetFieldId(scheduleSortGroupIndex);
+            scheduleSortGroup->mIsDescending = GetIsDescending(scheduleSortGroupIndex);
+            scheduleSortGroup->mShowsHeader = GetShowsHeader(scheduleSortGroupIndex);
+            scheduleSortGroup->mShowsFooter = GetShowsFooter(scheduleSortGroupIndex);
+            scheduleSortGroup->mShowsFooterTitle = GetShowsFooterTitle(scheduleSortGroupIndex);
+            scheduleSortGroup->mShowsFooterCount = GetShowsFooterCount(scheduleSortGroupIndex);
+            scheduleSortGroup->mShowsBlankLine = GetShowsBlankLine(scheduleSortGroupIndex);
+            scheduleSortGroup->mScheduleIndex = GetScheduleIndex(scheduleSortGroupIndex);
+            return scheduleSortGroup;
+        }
+        
+        std::vector<ScheduleSortGroup>* GetAll()
+        {
+            bool existsOrderIndex = mEntityTable.column_exists("int:OrderIndex");
+            bool existsFieldId = mEntityTable.column_exists("int:FieldId");
+            bool existsIsDescending = mEntityTable.column_exists("byte:IsDescending");
+            bool existsShowsHeader = mEntityTable.column_exists("byte:ShowsHeader");
+            bool existsShowsFooter = mEntityTable.column_exists("byte:ShowsFooter");
+            bool existsShowsFooterTitle = mEntityTable.column_exists("byte:ShowsFooterTitle");
+            bool existsShowsFooterCount = mEntityTable.column_exists("byte:ShowsFooterCount");
+            bool existsShowsBlankLine = mEntityTable.column_exists("byte:ShowsBlankLine");
+            bool existsSchedule = mEntityTable.column_exists("index:Vim.Schedule:Schedule");
+            
+            const auto count = GetCount();
+            
+            std::vector<ScheduleSortGroup>* scheduleSortGroup = new std::vector<ScheduleSortGroup>();
+            scheduleSortGroup->reserve(count);
+            
+            int* orderIndexData = new int[count];
+            if (mEntityTable.column_exists("int:OrderIndex")) {
+                memcpy(orderIndexData, mEntityTable.mDataColumns["int:OrderIndex"].begin(), count * sizeof(int));
+            }
+            
+            int* fieldIdData = new int[count];
+            if (mEntityTable.column_exists("int:FieldId")) {
+                memcpy(fieldIdData, mEntityTable.mDataColumns["int:FieldId"].begin(), count * sizeof(int));
+            }
+            
+            bfast::byte* isDescendingData = new bfast::byte[count];
+            if (mEntityTable.column_exists("byte:IsDescending")) {
+                memcpy(isDescendingData, mEntityTable.mDataColumns["byte:IsDescending"].begin(), count * sizeof(bfast::byte));
+            }
+            
+            bfast::byte* showsHeaderData = new bfast::byte[count];
+            if (mEntityTable.column_exists("byte:ShowsHeader")) {
+                memcpy(showsHeaderData, mEntityTable.mDataColumns["byte:ShowsHeader"].begin(), count * sizeof(bfast::byte));
+            }
+            
+            bfast::byte* showsFooterData = new bfast::byte[count];
+            if (mEntityTable.column_exists("byte:ShowsFooter")) {
+                memcpy(showsFooterData, mEntityTable.mDataColumns["byte:ShowsFooter"].begin(), count * sizeof(bfast::byte));
+            }
+            
+            bfast::byte* showsFooterTitleData = new bfast::byte[count];
+            if (mEntityTable.column_exists("byte:ShowsFooterTitle")) {
+                memcpy(showsFooterTitleData, mEntityTable.mDataColumns["byte:ShowsFooterTitle"].begin(), count * sizeof(bfast::byte));
+            }
+            
+            bfast::byte* showsFooterCountData = new bfast::byte[count];
+            if (mEntityTable.column_exists("byte:ShowsFooterCount")) {
+                memcpy(showsFooterCountData, mEntityTable.mDataColumns["byte:ShowsFooterCount"].begin(), count * sizeof(bfast::byte));
+            }
+            
+            bfast::byte* showsBlankLineData = new bfast::byte[count];
+            if (mEntityTable.column_exists("byte:ShowsBlankLine")) {
+                memcpy(showsBlankLineData, mEntityTable.mDataColumns["byte:ShowsBlankLine"].begin(), count * sizeof(bfast::byte));
+            }
+            
+            const std::vector<int>& scheduleData = mEntityTable.column_exists("index:Vim.Schedule:Schedule") ? mEntityTable.mIndexColumns["index:Vim.Schedule:Schedule"] : std::vector<int>();
+            
+            for (int i = 0; i < count; ++i)
+            {
+                ScheduleSortGroup entity;
+                entity.mIndex = i;
+                if (existsOrderIndex)
+                    entity.mOrderIndex = orderIndexData[i];
+                if (existsFieldId)
+                    entity.mFieldId = fieldIdData[i];
+                if (existsIsDescending)
+                    entity.mIsDescending = isDescendingData[i];
+                if (existsShowsHeader)
+                    entity.mShowsHeader = showsHeaderData[i];
+                if (existsShowsFooter)
+                    entity.mShowsFooter = showsFooterData[i];
+                if (existsShowsFooterTitle)
+                    entity.mShowsFooterTitle = showsFooterTitleData[i];
+                if (existsShowsFooterCount)
+                    entity.mShowsFooterCount = showsFooterCountData[i];
+                if (existsShowsBlankLine)
+                    entity.mShowsBlankLine = showsBlankLineData[i];
+                entity.mScheduleIndex = existsSchedule ? scheduleData[i] : -1;
+                scheduleSortGroup->push_back(entity);
+            }
+            
+            delete[] orderIndexData;
+            delete[] fieldIdData;
+            delete[] isDescendingData;
+            delete[] showsHeaderData;
+            delete[] showsFooterData;
+            delete[] showsFooterTitleData;
+            delete[] showsFooterCountData;
+            delete[] showsBlankLineData;
+            
+            return scheduleSortGroup;
+        }
+        
+        int GetOrderIndex(int scheduleSortGroupIndex)
+        {
+            if (scheduleSortGroupIndex < 0 || scheduleSortGroupIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("int:OrderIndex")) {
+                return *reinterpret_cast<int*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["int:OrderIndex"].begin() + scheduleSortGroupIndex * sizeof(int)));
+            }
+            
+            return {};
+        }
+        
+        std::vector<int>* GetAllOrderIndex()
+        {
+            const auto count = GetCount();
+            
+            int* orderIndexData = new int[count];
+            if (mEntityTable.column_exists("int:OrderIndex")) {
+                memcpy(orderIndexData, mEntityTable.mDataColumns["int:OrderIndex"].begin(), count * sizeof(int));
+            }
+            
+            std::vector<int>* result = new std::vector<int>(orderIndexData, orderIndexData + count);
+            
+            delete[] orderIndexData;
+            
+            return result;
+        }
+        
+        int GetFieldId(int scheduleSortGroupIndex)
+        {
+            if (scheduleSortGroupIndex < 0 || scheduleSortGroupIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("int:FieldId")) {
+                return *reinterpret_cast<int*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["int:FieldId"].begin() + scheduleSortGroupIndex * sizeof(int)));
+            }
+            
+            return {};
+        }
+        
+        std::vector<int>* GetAllFieldId()
+        {
+            const auto count = GetCount();
+            
+            int* fieldIdData = new int[count];
+            if (mEntityTable.column_exists("int:FieldId")) {
+                memcpy(fieldIdData, mEntityTable.mDataColumns["int:FieldId"].begin(), count * sizeof(int));
+            }
+            
+            std::vector<int>* result = new std::vector<int>(fieldIdData, fieldIdData + count);
+            
+            delete[] fieldIdData;
+            
+            return result;
+        }
+        
+        bool GetIsDescending(int scheduleSortGroupIndex)
+        {
+            if (scheduleSortGroupIndex < 0 || scheduleSortGroupIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("byte:IsDescending")) {
+                return static_cast<bool>(*reinterpret_cast<bfast::byte*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["byte:IsDescending"].begin() + scheduleSortGroupIndex * sizeof(bfast::byte))));
+            }
+            
+            return {};
+        }
+        
+        std::vector<bool>* GetAllIsDescending()
+        {
+            const auto count = GetCount();
+            
+            bfast::byte* isDescendingData = new bfast::byte[count];
+            if (mEntityTable.column_exists("byte:IsDescending")) {
+                memcpy(isDescendingData, mEntityTable.mDataColumns["byte:IsDescending"].begin(), count * sizeof(bfast::byte));
+            }
+            
+            std::vector<bool>* result = new std::vector<bool>(isDescendingData, isDescendingData + count);
+            
+            delete[] isDescendingData;
+            
+            return result;
+        }
+        
+        bool GetShowsHeader(int scheduleSortGroupIndex)
+        {
+            if (scheduleSortGroupIndex < 0 || scheduleSortGroupIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("byte:ShowsHeader")) {
+                return static_cast<bool>(*reinterpret_cast<bfast::byte*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["byte:ShowsHeader"].begin() + scheduleSortGroupIndex * sizeof(bfast::byte))));
+            }
+            
+            return {};
+        }
+        
+        std::vector<bool>* GetAllShowsHeader()
+        {
+            const auto count = GetCount();
+            
+            bfast::byte* showsHeaderData = new bfast::byte[count];
+            if (mEntityTable.column_exists("byte:ShowsHeader")) {
+                memcpy(showsHeaderData, mEntityTable.mDataColumns["byte:ShowsHeader"].begin(), count * sizeof(bfast::byte));
+            }
+            
+            std::vector<bool>* result = new std::vector<bool>(showsHeaderData, showsHeaderData + count);
+            
+            delete[] showsHeaderData;
+            
+            return result;
+        }
+        
+        bool GetShowsFooter(int scheduleSortGroupIndex)
+        {
+            if (scheduleSortGroupIndex < 0 || scheduleSortGroupIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("byte:ShowsFooter")) {
+                return static_cast<bool>(*reinterpret_cast<bfast::byte*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["byte:ShowsFooter"].begin() + scheduleSortGroupIndex * sizeof(bfast::byte))));
+            }
+            
+            return {};
+        }
+        
+        std::vector<bool>* GetAllShowsFooter()
+        {
+            const auto count = GetCount();
+            
+            bfast::byte* showsFooterData = new bfast::byte[count];
+            if (mEntityTable.column_exists("byte:ShowsFooter")) {
+                memcpy(showsFooterData, mEntityTable.mDataColumns["byte:ShowsFooter"].begin(), count * sizeof(bfast::byte));
+            }
+            
+            std::vector<bool>* result = new std::vector<bool>(showsFooterData, showsFooterData + count);
+            
+            delete[] showsFooterData;
+            
+            return result;
+        }
+        
+        bool GetShowsFooterTitle(int scheduleSortGroupIndex)
+        {
+            if (scheduleSortGroupIndex < 0 || scheduleSortGroupIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("byte:ShowsFooterTitle")) {
+                return static_cast<bool>(*reinterpret_cast<bfast::byte*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["byte:ShowsFooterTitle"].begin() + scheduleSortGroupIndex * sizeof(bfast::byte))));
+            }
+            
+            return {};
+        }
+        
+        std::vector<bool>* GetAllShowsFooterTitle()
+        {
+            const auto count = GetCount();
+            
+            bfast::byte* showsFooterTitleData = new bfast::byte[count];
+            if (mEntityTable.column_exists("byte:ShowsFooterTitle")) {
+                memcpy(showsFooterTitleData, mEntityTable.mDataColumns["byte:ShowsFooterTitle"].begin(), count * sizeof(bfast::byte));
+            }
+            
+            std::vector<bool>* result = new std::vector<bool>(showsFooterTitleData, showsFooterTitleData + count);
+            
+            delete[] showsFooterTitleData;
+            
+            return result;
+        }
+        
+        bool GetShowsFooterCount(int scheduleSortGroupIndex)
+        {
+            if (scheduleSortGroupIndex < 0 || scheduleSortGroupIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("byte:ShowsFooterCount")) {
+                return static_cast<bool>(*reinterpret_cast<bfast::byte*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["byte:ShowsFooterCount"].begin() + scheduleSortGroupIndex * sizeof(bfast::byte))));
+            }
+            
+            return {};
+        }
+        
+        std::vector<bool>* GetAllShowsFooterCount()
+        {
+            const auto count = GetCount();
+            
+            bfast::byte* showsFooterCountData = new bfast::byte[count];
+            if (mEntityTable.column_exists("byte:ShowsFooterCount")) {
+                memcpy(showsFooterCountData, mEntityTable.mDataColumns["byte:ShowsFooterCount"].begin(), count * sizeof(bfast::byte));
+            }
+            
+            std::vector<bool>* result = new std::vector<bool>(showsFooterCountData, showsFooterCountData + count);
+            
+            delete[] showsFooterCountData;
+            
+            return result;
+        }
+        
+        bool GetShowsBlankLine(int scheduleSortGroupIndex)
+        {
+            if (scheduleSortGroupIndex < 0 || scheduleSortGroupIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("byte:ShowsBlankLine")) {
+                return static_cast<bool>(*reinterpret_cast<bfast::byte*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["byte:ShowsBlankLine"].begin() + scheduleSortGroupIndex * sizeof(bfast::byte))));
+            }
+            
+            return {};
+        }
+        
+        std::vector<bool>* GetAllShowsBlankLine()
+        {
+            const auto count = GetCount();
+            
+            bfast::byte* showsBlankLineData = new bfast::byte[count];
+            if (mEntityTable.column_exists("byte:ShowsBlankLine")) {
+                memcpy(showsBlankLineData, mEntityTable.mDataColumns["byte:ShowsBlankLine"].begin(), count * sizeof(bfast::byte));
+            }
+            
+            std::vector<bool>* result = new std::vector<bool>(showsBlankLineData, showsBlankLineData + count);
+            
+            delete[] showsBlankLineData;
+            
+            return result;
+        }
+        
+        int GetScheduleIndex(int scheduleSortGroupIndex)
+        {
+            if (!mEntityTable.column_exists("index:Vim.Schedule:Schedule")) {
+                return -1;
+            }
+            
+            if (scheduleSortGroupIndex < 0 || scheduleSortGroupIndex >= GetCount())
+                return -1;
+            
+            return mEntityTable.mIndexColumns["index:Vim.Schedule:Schedule"][scheduleSortGroupIndex];
+        }
+        
+    };
+    
+    static ScheduleSortGroupTable* GetScheduleSortGroupTable(Scene& scene)
+    {
+        if (scene.mEntityTables.find("Vim.ScheduleSortGroup") == scene.mEntityTables.end())
+            return {};
+        
+        return new ScheduleSortGroupTable(scene.mEntityTables["Vim.ScheduleSortGroup"], scene.mStrings);
     }
     
     class ElementInSchedule
@@ -38648,6 +40628,9 @@ namespace Vim
         mScheduleColumn = GetScheduleColumnTable(scene);
         mScheduleCell = GetScheduleCellTable(scene);
         mScheduleHeading = GetScheduleHeadingTable(scene);
+        mScheduleField = GetScheduleFieldTable(scene);
+        mScheduleFilter = GetScheduleFilterTable(scene);
+        mScheduleSortGroup = GetScheduleSortGroupTable(scene);
         mElementInSchedule = GetElementInScheduleTable(scene);
         mViewSheetSet = GetViewSheetSetTable(scene);
         mViewSheet = GetViewSheetTable(scene);
@@ -38749,6 +40732,9 @@ namespace Vim
         delete mScheduleColumn;
         delete mScheduleCell;
         delete mScheduleHeading;
+        delete mScheduleField;
+        delete mScheduleFilter;
+        delete mScheduleSortGroup;
         delete mElementInSchedule;
         delete mViewSheetSet;
         delete mViewSheet;

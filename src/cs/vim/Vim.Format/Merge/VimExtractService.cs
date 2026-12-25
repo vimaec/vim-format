@@ -121,7 +121,8 @@ namespace Vim.Format.Merge
 
             // Associations (and rows owned through their first relation) whose ends are all written.
             var assoc = tables.Where(t => !src.IsElementOwned(t) && t != TableNames.Element
-                && (AssociationTableName.IsMatch(t) || t == TableNames.ScheduleColumn || t == TableNames.ScheduleCell || t == TableNames.ScheduleHeading || t == TableNames.CompoundStructureLayer)).ToArray();
+                && (AssociationTableName.IsMatch(t) || t == TableNames.ScheduleColumn || t == TableNames.ScheduleCell || t == TableNames.ScheduleHeading
+                    || t == TableNames.ScheduleField || t == TableNames.ScheduleFilter || t == TableNames.ScheduleSortGroup || t == TableNames.CompoundStructureLayer)).ToArray();
             bool changed;
             do
             {

@@ -197,6 +197,9 @@ namespace Vim.Format.Tests
             {
                 var schedule = b.Omb.ScheduleBuilder.Add(new Schedule { ElementsAreKnown = true, _Element = { Index = b.AddElement(100, name, name) } }).Entity;
                 b.Omb.ScheduleHeadingBuilder.AddUntracked(new ScheduleHeading { Value = name, RowSpan = 1, ColumnSpan = 1, _Schedule = { Index = schedule.Index } });
+                b.Omb.ScheduleFieldBuilder.AddUntracked(new ScheduleField { Name = name + " field", FieldId = 7, _Schedule = { Index = schedule.Index } });
+                b.Omb.ScheduleFilterBuilder.AddUntracked(new ScheduleFilter { TextValue = name + " filter", FieldId = 7, _Schedule = { Index = schedule.Index } });
+                b.Omb.ScheduleSortGroupBuilder.AddUntracked(new ScheduleSortGroup { FieldId = 7, _Schedule = { Index = schedule.Index } });
                 foreach (var e in listed)
                     b.Omb.ElementInScheduleBuilder.AddUntracked(new ElementInSchedule { _Element = { Index = e }, _Schedule = { Index = schedule.Index } });
             }
@@ -219,6 +222,9 @@ namespace Vim.Format.Tests
                 .Select(x => x.Schedule.Element.Name + ": " + x.Element.UniqueId).ToArray();
             CollectionAssert.AreEquivalent(new[] { "Doors: door", "Doors: other", "Doors 2: door", "Doors 2: other" }, rows);
             CollectionAssert.AreEquivalent(new[] { "Doors", "Doors 2" }, Enumerable.Range(0, dm.NumScheduleHeading).Select(i => dm.GetScheduleHeading(i).Value).ToArray());
+            CollectionAssert.AreEquivalent(new[] { "Doors: Doors field", "Doors 2: Doors 2 field" }, Enumerable.Range(0, dm.NumScheduleField).Select(dm.GetScheduleField).Select(x => x.Schedule.Element.Name + ": " + x.Name).ToArray());
+            CollectionAssert.AreEquivalent(new[] { "Doors: Doors filter", "Doors 2: Doors 2 filter" }, Enumerable.Range(0, dm.NumScheduleFilter).Select(dm.GetScheduleFilter).Select(x => x.Schedule.Element.Name + ": " + x.TextValue).ToArray());
+            CollectionAssert.AreEquivalent(new[] { "Doors", "Doors 2" }, Enumerable.Range(0, dm.NumScheduleSortGroup).Select(dm.GetScheduleSortGroup).Select(x => x.Schedule.Element.Name).ToArray());
         }
 
         /// <summary>

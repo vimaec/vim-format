@@ -86,6 +86,9 @@ namespace Vim.Format
         public const string ScheduleColumn = "Vim.ScheduleColumn";
         public const string ScheduleCell = "Vim.ScheduleCell";
         public const string ScheduleHeading = "Vim.ScheduleHeading";
+        public const string ScheduleField = "Vim.ScheduleField";
+        public const string ScheduleFilter = "Vim.ScheduleFilter";
+        public const string ScheduleSortGroup = "Vim.ScheduleSortGroup";
         public const string ElementInSchedule = "Vim.ElementInSchedule";
         public const string ViewSheetSet = "Vim.ViewSheetSet";
         public const string ViewSheet = "Vim.ViewSheet";
