@@ -222,6 +222,7 @@ namespace Vim.Format.Merge
         {
             TableNames.Node, TableNames.Shape, TableNames.Parameter, TableNames.ElementInView, TableNames.MaterialInElement,
             TableNames.ElementInSystem, TableNames.ElementInWarning, TableNames.LightSource, TableNames.ShapeCollection,
+            TableNames.ElementRelation,
         };
 
         /// <summary>Patches the files and writes the result. Returns the counts and timings.</summary>

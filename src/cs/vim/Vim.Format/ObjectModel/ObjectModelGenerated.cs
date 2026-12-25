@@ -2857,6 +2857,40 @@ namespace Vim.Format.ObjectModel {
     } // end of class
     
     // AUTO-GENERATED
+    public partial class ElementRelation
+    {
+        public Vim.Format.ObjectModel.Element RelatedElement => _RelatedElement?.Value;
+        public int RelatedElementIndex => _RelatedElement?.Index ?? EntityRelation.None;
+        public Vim.Format.ObjectModel.Element Element => _Element?.Value;
+        public int ElementIndex => _Element?.Index ?? EntityRelation.None;
+        public ElementRelation()
+        {
+            _RelatedElement = new Relation<Vim.Format.ObjectModel.Element>();
+            _Element = new Relation<Vim.Format.ObjectModel.Element>();
+        }
+        
+        public override bool FieldsAreEqual(object obj)
+        {
+            if ((obj is ElementRelation other))
+            {
+                var fieldsAreEqual =
+                    (Index == other.Index) &&
+                    (Kind == other.Kind) &&
+                    (_RelatedElement?.Index == other._RelatedElement?.Index) &&
+                    (_Element?.Index == other._Element?.Index);
+                if (!fieldsAreEqual)
+                {
+                    return false;
+                }
+                
+                return true;
+            }
+            return false;
+        }
+        
+    } // end of class
+    
+    // AUTO-GENERATED
     public partial class BasePoint
     {
         public Vim.Format.ObjectModel.Element Element => _Element?.Value;
@@ -7162,6 +7196,31 @@ namespace Vim.Format.ObjectModel {
         }
         
         
+        // ElementRelation
+        
+        public EntityTable ElementRelationEntityTable { get; }
+        
+        public IArray<Int32> ElementRelationKind { get; }
+        public Int32 GetElementRelationKind(int index, Int32 defaultValue = default) => ElementRelationKind?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<int> ElementRelationRelatedElementIndex { get; }
+        public int GetElementRelationRelatedElementIndex(int index) => ElementRelationRelatedElementIndex?.ElementAtOrDefault(index, EntityRelation.None) ?? EntityRelation.None;
+        public IArray<int> ElementRelationElementIndex { get; }
+        public int GetElementRelationElementIndex(int index) => ElementRelationElementIndex?.ElementAtOrDefault(index, EntityRelation.None) ?? EntityRelation.None;
+        public int NumElementRelation => ElementRelationEntityTable?.NumRows ?? 0;
+        public IArray<ElementRelation> ElementRelationList { get; }
+        public ElementRelation GetElementRelation(int n)
+        {
+            if (n < 0) return null;
+            var r = new ElementRelation();
+            r.Document = Document;
+            r.Index = n;
+            r.Kind = ElementRelationKind.ElementAtOrDefault(n);
+            r._RelatedElement = new Relation<Vim.Format.ObjectModel.Element>(GetElementRelationRelatedElementIndex(n), GetElement);
+            r._Element = new Relation<Vim.Format.ObjectModel.Element>(GetElementRelationElementIndex(n), GetElement);
+            return r;
+        }
+        
+        
         // BasePoint
         
         public EntityTable BasePointEntityTable { get; }
@@ -8304,6 +8363,7 @@ namespace Vim.Format.ObjectModel {
             {"Vim.ElementInSystem", ElementInSystemList.ToEnumerable()},
             {"Vim.Warning", WarningList.ToEnumerable()},
             {"Vim.ElementInWarning", ElementInWarningList.ToEnumerable()},
+            {"Vim.ElementRelation", ElementRelationList.ToEnumerable()},
             {"Vim.BasePoint", BasePointList.ToEnumerable()},
             {"Vim.PhaseFilter", PhaseFilterList.ToEnumerable()},
             {"Vim.Grid", GridList.ToEnumerable()},
@@ -8402,6 +8462,7 @@ namespace Vim.Format.ObjectModel {
             {"Vim.ElementInSystem", typeof(ElementInSystem)},
             {"Vim.Warning", typeof(Warning)},
             {"Vim.ElementInWarning", typeof(ElementInWarning)},
+            {"Vim.ElementRelation", typeof(ElementRelation)},
             {"Vim.BasePoint", typeof(BasePoint)},
             {"Vim.PhaseFilter", typeof(PhaseFilter)},
             {"Vim.Grid", typeof(Grid)},
@@ -8502,6 +8563,7 @@ namespace Vim.Format.ObjectModel {
             ElementInSystemEntityTable = Document.GetTable("Vim.ElementInSystem");
             WarningEntityTable = Document.GetTable("Vim.Warning");
             ElementInWarningEntityTable = Document.GetTable("Vim.ElementInWarning");
+            ElementRelationEntityTable = Document.GetTable("Vim.ElementRelation");
             BasePointEntityTable = Document.GetTable("Vim.BasePoint");
             PhaseFilterEntityTable = Document.GetTable("Vim.PhaseFilter");
             GridEntityTable = Document.GetTable("Vim.Grid");
@@ -9105,6 +9167,7 @@ namespace Vim.Format.ObjectModel {
             WarningDescription = WarningEntityTable?.GetStringColumnValues("string:Description") ?? Array.Empty<String>().ToIArray();
             WarningKey = WarningEntityTable?.GetStringColumnValues("string:Key") ?? Array.Empty<String>().ToIArray();
             WarningFailingElementCount = WarningEntityTable?.GetDataColumnValues<Int32>("int:FailingElementCount") ?? Array.Empty<Int32>().ToIArray();
+            ElementRelationKind = ElementRelationEntityTable?.GetDataColumnValues<Int32>("int:Kind") ?? Array.Empty<Int32>().ToIArray();
             BasePointIsSurveyPoint = BasePointEntityTable?.GetDataColumnValues<Boolean>("byte:IsSurveyPoint") ?? Array.Empty<Boolean>().ToIArray();
             BasePointIsClipped = BasePointEntityTable?.GetDataColumnValues<Boolean>("byte:IsClipped") ?? Array.Empty<Boolean>().ToIArray();
             BasePointNorthSouth = BasePointEntityTable?.GetDataColumnValues<Double>("double:NorthSouth") ?? Array.Empty<Double>().ToIArray();
@@ -9422,6 +9485,8 @@ namespace Vim.Format.ObjectModel {
             WarningBimDocumentIndex = WarningEntityTable?.GetIndexColumnValues("index:Vim.BimDocument:BimDocument") ?? Array.Empty<int>().ToIArray();
             ElementInWarningWarningIndex = ElementInWarningEntityTable?.GetIndexColumnValues("index:Vim.Warning:Warning") ?? Array.Empty<int>().ToIArray();
             ElementInWarningElementIndex = ElementInWarningEntityTable?.GetIndexColumnValues("index:Vim.Element:Element") ?? Array.Empty<int>().ToIArray();
+            ElementRelationRelatedElementIndex = ElementRelationEntityTable?.GetIndexColumnValues("index:Vim.Element:RelatedElement") ?? Array.Empty<int>().ToIArray();
+            ElementRelationElementIndex = ElementRelationEntityTable?.GetIndexColumnValues("index:Vim.Element:Element") ?? Array.Empty<int>().ToIArray();
             BasePointElementIndex = BasePointEntityTable?.GetIndexColumnValues("index:Vim.Element:Element") ?? Array.Empty<int>().ToIArray();
             PhaseFilterElementIndex = PhaseFilterEntityTable?.GetIndexColumnValues("index:Vim.Element:Element") ?? Array.Empty<int>().ToIArray();
             GridFamilyTypeIndex = GridEntityTable?.GetIndexColumnValues("index:Vim.FamilyType:FamilyType") ?? Array.Empty<int>().ToIArray();
@@ -9540,6 +9605,7 @@ namespace Vim.Format.ObjectModel {
             ElementInSystemList = NumElementInSystem.Select(i => GetElementInSystem(i));
             WarningList = NumWarning.Select(i => GetWarning(i));
             ElementInWarningList = NumElementInWarning.Select(i => GetElementInWarning(i));
+            ElementRelationList = NumElementRelation.Select(i => GetElementRelation(i));
             BasePointList = NumBasePoint.Select(i => GetBasePoint(i));
             PhaseFilterList = NumPhaseFilter.Select(i => GetPhaseFilter(i));
             GridList = NumGrid.Select(i => GetGrid(i));
@@ -9661,6 +9727,7 @@ namespace Vim.Format.ObjectModel {
             Tables[TableNames.ElementInSystem] = ElementInSystemTable = new ElementInSystemTable(GetSerializableTableOrEmpty(TableNames.ElementInSystem), stringTable, this);
             Tables[TableNames.Warning] = WarningTable = new WarningTable(GetSerializableTableOrEmpty(TableNames.Warning), stringTable, this);
             Tables[TableNames.ElementInWarning] = ElementInWarningTable = new ElementInWarningTable(GetSerializableTableOrEmpty(TableNames.ElementInWarning), stringTable, this);
+            Tables[TableNames.ElementRelation] = ElementRelationTable = new ElementRelationTable(GetSerializableTableOrEmpty(TableNames.ElementRelation), stringTable, this);
             Tables[TableNames.BasePoint] = BasePointTable = new BasePointTable(GetSerializableTableOrEmpty(TableNames.BasePoint), stringTable, this);
             Tables[TableNames.PhaseFilter] = PhaseFilterTable = new PhaseFilterTable(GetSerializableTableOrEmpty(TableNames.PhaseFilter), stringTable, this);
             Tables[TableNames.Grid] = GridTable = new GridTable(GetSerializableTableOrEmpty(TableNames.Grid), stringTable, this);
@@ -9827,6 +9894,8 @@ namespace Vim.Format.ObjectModel {
         public Warning GetWarning(int index) => WarningTable?.Get(index);
         public ElementInWarningTable ElementInWarningTable { get; } // can be null
         public ElementInWarning GetElementInWarning(int index) => ElementInWarningTable?.Get(index);
+        public ElementRelationTable ElementRelationTable { get; } // can be null
+        public ElementRelation GetElementRelation(int index) => ElementRelationTable?.Get(index);
         public BasePointTable BasePointTable { get; } // can be null
         public BasePoint GetBasePoint(int index) => BasePointTable?.Get(index);
         public PhaseFilterTable PhaseFilterTable { get; } // can be null
@@ -15390,6 +15459,51 @@ namespace Vim.Format.ObjectModel {
                 yield return Get(i);
         }
     } // class ElementInWarningTable 
+    
+    public partial class ElementRelationTable : EntityTable_v2, IEnumerable<ElementRelation>
+    {
+        
+        public const string TableName = TableNames.ElementRelation;
+        
+        public EntityTableSet ParentTableSet { get; } // can be null
+        
+        public ElementRelationTable(SerializableEntityTable rawTable, string[] stringTable, EntityTableSet parentTableSet = null) : base(rawTable, stringTable)
+        {
+            ParentTableSet = parentTableSet;
+            Column_Kind = GetDataColumnValues<Int32>("int:Kind") ?? Array.Empty<Int32>();
+            Column_RelatedElementIndex = GetIndexColumnValues("index:Vim.Element:RelatedElement") ?? Array.Empty<int>();
+            Column_ElementIndex = GetIndexColumnValues("index:Vim.Element:Element") ?? Array.Empty<int>();
+        }
+        
+        public Int32[] Column_Kind { get; }
+        public Int32 GetKind(int index, Int32 @default = default) => Column_Kind.ElementAtOrDefault(index, @default);
+        public int[] Column_RelatedElementIndex { get; }
+        public int GetRelatedElementIndex(int index) => Column_RelatedElementIndex.ElementAtOrDefault(index, EntityRelation.None);
+        public Element GetRelatedElement(int index) => _GetReferencedRelatedElement(GetRelatedElementIndex(index));
+        private Element _GetReferencedRelatedElement(int referencedIndex) => ParentTableSet.GetElement(referencedIndex);
+        public int[] Column_ElementIndex { get; }
+        public int GetElementIndex(int index) => Column_ElementIndex.ElementAtOrDefault(index, EntityRelation.None);
+        public Element GetElement(int index) => _GetReferencedElement(GetElementIndex(index));
+        private Element _GetReferencedElement(int referencedIndex) => ParentTableSet.GetElement(referencedIndex);
+        // Object Getter
+        public ElementRelation Get(int index)
+        {
+            if (index < 0) return null;
+            var r = new ElementRelation();
+            r.Index = index;
+            r.Kind = GetKind(index);
+            r._RelatedElement = new Relation<Vim.Format.ObjectModel.Element>(GetRelatedElementIndex(index), _GetReferencedRelatedElement);
+            r._Element = new Relation<Vim.Format.ObjectModel.Element>(GetElementIndex(index), _GetReferencedElement);
+            return r;
+        }
+        // Enumerator
+        IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
+        public IEnumerator<ElementRelation> GetEnumerator()
+        {
+            for (var i = 0; i < RowCount; ++i)
+                yield return Get(i);
+        }
+    } // class ElementRelationTable 
     
     public partial class BasePointTable : EntityTable_v2, IEnumerable<BasePoint> , IElementKindTable
     {
@@ -21248,6 +21362,28 @@ namespace Vim.Format.ObjectModel {
             }
             return tb;
         }
+        public static EntityTableBuilder ToElementRelationTableBuilder(this EntitySetBuilder<ElementRelation> entitySet)
+        {
+            var tb = new EntityTableBuilder(TableNames.ElementRelation);
+            var entities = entitySet.Entities;
+            var entityCount = entities.Count;
+            {
+                var columnData = new Int32[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].Kind; }
+                tb.AddDataColumn("int:Kind", columnData);
+            }
+            {
+                var columnData = new int[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i]._RelatedElement?.Index ?? EntityRelation.None; }
+                tb.AddIndexColumn("index:Vim.Element:RelatedElement", columnData);
+            }
+            {
+                var columnData = new int[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i]._Element?.Index ?? EntityRelation.None; }
+                tb.AddIndexColumn("index:Vim.Element:Element", columnData);
+            }
+            return tb;
+        }
         public static EntityTableBuilder ToBasePointTableBuilder(this EntitySetBuilder<BasePoint> entitySet)
         {
             var tb = new EntityTableBuilder(TableNames.BasePoint);
@@ -22559,6 +22695,7 @@ namespace Vim.Format.ObjectModel {
         public readonly EntitySetBuilder<ElementInSystem> ElementInSystemBuilder = new EntitySetBuilder<ElementInSystem>(TableNames.ElementInSystem);
         public readonly EntitySetBuilder<Warning> WarningBuilder = new EntitySetBuilder<Warning>(TableNames.Warning);
         public readonly EntitySetBuilder<ElementInWarning> ElementInWarningBuilder = new EntitySetBuilder<ElementInWarning>(TableNames.ElementInWarning);
+        public readonly EntitySetBuilder<ElementRelation> ElementRelationBuilder = new EntitySetBuilder<ElementRelation>(TableNames.ElementRelation);
         public readonly EntitySetBuilder<BasePoint> BasePointBuilder = new EntitySetBuilder<BasePoint>(TableNames.BasePoint);
         public readonly EntitySetBuilder<PhaseFilter> PhaseFilterBuilder = new EntitySetBuilder<PhaseFilter>(TableNames.PhaseFilter);
         public readonly EntitySetBuilder<Grid> GridBuilder = new EntitySetBuilder<Grid>(TableNames.Grid);
@@ -22656,6 +22793,7 @@ namespace Vim.Format.ObjectModel {
             db.Tables.Add(ElementInSystemBuilder.EntityTableName, ElementInSystemBuilder.ToElementInSystemTableBuilder());
             db.Tables.Add(WarningBuilder.EntityTableName, WarningBuilder.ToWarningTableBuilder());
             db.Tables.Add(ElementInWarningBuilder.EntityTableName, ElementInWarningBuilder.ToElementInWarningTableBuilder());
+            db.Tables.Add(ElementRelationBuilder.EntityTableName, ElementRelationBuilder.ToElementRelationTableBuilder());
             db.Tables.Add(BasePointBuilder.EntityTableName, BasePointBuilder.ToBasePointTableBuilder());
             db.Tables.Add(PhaseFilterBuilder.EntityTableName, PhaseFilterBuilder.ToPhaseFilterTableBuilder());
             db.Tables.Add(GridBuilder.EntityTableName, GridBuilder.ToGridTableBuilder());
@@ -22756,6 +22894,7 @@ namespace Vim.Format.ObjectModel {
             ElementInSystemBuilder.Clear();
             WarningBuilder.Clear();
             ElementInWarningBuilder.Clear();
+            ElementRelationBuilder.Clear();
             BasePointBuilder.Clear();
             PhaseFilterBuilder.Clear();
             GridBuilder.Clear();

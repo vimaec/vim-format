@@ -18618,6 +18618,155 @@ export class ElementInWarningTable implements IElementInWarningTable {
     
 }
 
+export interface IElementRelation {
+    index: number
+    kind?: number
+    
+    relatedElementIndex?: number
+    relatedElement?: IElement
+    elementIndex?: number
+    element?: IElement
+}
+
+export interface IElementRelationTable {
+    getCount(): Promise<number>
+    get(elementRelationIndex: number): Promise<IElementRelation>
+    getAll(): Promise<IElementRelation[]>
+    
+    getKind(elementRelationIndex: number): Promise<number | undefined>
+    getAllKind(): Promise<number[] | undefined>
+    
+    getRelatedElementIndex(elementRelationIndex: number): Promise<number | undefined>
+    getAllRelatedElementIndex(): Promise<number[] | undefined>
+    getRelatedElement(elementRelationIndex: number): Promise<IElement | undefined>
+    getElementIndex(elementRelationIndex: number): Promise<number | undefined>
+    getAllElementIndex(): Promise<number[] | undefined>
+    getElement(elementRelationIndex: number): Promise<IElement | undefined>
+}
+
+export class ElementRelation implements IElementRelation {
+    index: number
+    kind?: number
+    
+    relatedElementIndex?: number
+    relatedElement?: IElement
+    elementIndex?: number
+    element?: IElement
+    
+    static async createFromTable(table: IElementRelationTable, index: number): Promise<IElementRelation> {
+        let result = new ElementRelation()
+        result.index = index
+        
+        await Promise.all([
+            table.getKind(index).then(v => result.kind = v),
+            table.getRelatedElementIndex(index).then(v => result.relatedElementIndex = v),
+            table.getElementIndex(index).then(v => result.elementIndex = v),
+        ])
+        
+        return result
+    }
+}
+
+export class ElementRelationTable implements IElementRelationTable {
+    private document: VimDocument
+    private entityTable: EntityTable
+    
+    static async createFromDocument(document: VimDocument): Promise<IElementRelationTable | undefined> {
+        const entity = await document.entities.getBfast("Vim.ElementRelation")
+        
+        if (!entity) {
+            return undefined
+        }
+        
+        let table = new ElementRelationTable()
+        table.document = document
+        table.entityTable = new EntityTable(entity, document.strings)
+        
+        return table
+    }
+    
+    getCount(): Promise<number> {
+        return this.entityTable.getCount()
+    }
+    
+    async get(elementRelationIndex: number): Promise<IElementRelation> {
+        return await ElementRelation.createFromTable(this, elementRelationIndex)
+    }
+    
+    async getAll(): Promise<IElementRelation[]> {
+        const localTable = await this.entityTable.getLocal()
+        
+        let kind: number[] | undefined
+        let relatedElementIndex: number[] | undefined
+        let elementIndex: number[] | undefined
+        
+        await Promise.all([
+            (async () => { kind = (await localTable.getNumberArray("int:Kind")) })(),
+            (async () => { relatedElementIndex = (await localTable.getNumberArray("index:Vim.Element:RelatedElement")) })(),
+            (async () => { elementIndex = (await localTable.getNumberArray("index:Vim.Element:Element")) })(),
+        ])
+        
+        let elementRelation: IElementRelation[] = []
+        
+        const rowCount = await this.getCount()
+        for (let i = 0; i < rowCount; i++) {
+            elementRelation.push({
+                index: i,
+                kind: kind ? kind[i] : undefined,
+                relatedElementIndex: relatedElementIndex ? relatedElementIndex[i] : undefined,
+                elementIndex: elementIndex ? elementIndex[i] : undefined
+            })
+        }
+        
+        return elementRelation
+    }
+    
+    async getKind(elementRelationIndex: number): Promise<number | undefined> {
+        return (await this.entityTable.getNumber(elementRelationIndex, "int:Kind"))
+    }
+    
+    async getAllKind(): Promise<number[] | undefined> {
+        return (await this.entityTable.getNumberArray("int:Kind"))
+    }
+    
+    async getRelatedElementIndex(elementRelationIndex: number): Promise<number | undefined> {
+        return await this.entityTable.getNumber(elementRelationIndex, "index:Vim.Element:RelatedElement")
+    }
+    
+    async getAllRelatedElementIndex(): Promise<number[] | undefined> {
+        return await this.entityTable.getNumberArray("index:Vim.Element:RelatedElement")
+    }
+    
+    async getRelatedElement(elementRelationIndex: number): Promise<IElement | undefined> {
+        const index = await this.getRelatedElementIndex(elementRelationIndex)
+        
+        if (index === undefined) {
+            return undefined
+        }
+        
+        return await this.document.element?.get(index)
+    }
+    
+    async getElementIndex(elementRelationIndex: number): Promise<number | undefined> {
+        return await this.entityTable.getNumber(elementRelationIndex, "index:Vim.Element:Element")
+    }
+    
+    async getAllElementIndex(): Promise<number[] | undefined> {
+        return await this.entityTable.getNumberArray("index:Vim.Element:Element")
+    }
+    
+    async getElement(elementRelationIndex: number): Promise<IElement | undefined> {
+        const index = await this.getElementIndex(elementRelationIndex)
+        
+        if (index === undefined) {
+            return undefined
+        }
+        
+        return await this.document.element?.get(index)
+    }
+    
+}
+
 export interface IBasePoint {
     index: number
     isSurveyPoint?: boolean
@@ -24767,6 +24916,7 @@ export class VimDocument {
     elementInSystem: IElementInSystemTable | undefined
     warning: IWarningTable | undefined
     elementInWarning: IElementInWarningTable | undefined
+    elementRelation: IElementRelationTable | undefined
     basePoint: IBasePointTable | undefined
     phaseFilter: IPhaseFilterTable | undefined
     grid: IGridTable | undefined
@@ -24878,6 +25028,7 @@ export class VimDocument {
         doc.elementInSystem = await ElementInSystemTable.createFromDocument(doc)
         doc.warning = await WarningTable.createFromDocument(doc)
         doc.elementInWarning = await ElementInWarningTable.createFromDocument(doc)
+        doc.elementRelation = await ElementRelationTable.createFromDocument(doc)
         doc.basePoint = await BasePointTable.createFromDocument(doc)
         doc.phaseFilter = await PhaseFilterTable.createFromDocument(doc)
         doc.grid = await GridTable.createFromDocument(doc)

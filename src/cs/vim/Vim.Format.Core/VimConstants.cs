@@ -74,6 +74,7 @@ namespace Vim.Format
         public const string ElementInSystem = "Vim.ElementInSystem";
         public const string Warning = "Vim.Warning";
         public const string ElementInWarning = "Vim.ElementInWarning";
+        public const string ElementRelation = "Vim.ElementRelation";
         public const string MaterialInElement = "Vim.MaterialInElement";
         public const string ProceduralTexture = "Vim.ProceduralTexture";
         public const string BasePoint = "Vim.BasePoint";

@@ -144,6 +144,8 @@ namespace Vim
     class WarningTable;
     class ElementInWarning;
     class ElementInWarningTable;
+    class ElementRelation;
+    class ElementRelationTable;
     class BasePoint;
     class BasePointTable;
     class PhaseFilter;
@@ -270,6 +272,7 @@ namespace Vim
         ElementInSystemTable* mElementInSystem;
         WarningTable* mWarning;
         ElementInWarningTable* mElementInWarning;
+        ElementRelationTable* mElementRelation;
         BasePointTable* mBasePoint;
         PhaseFilterTable* mPhaseFilter;
         GridTable* mGrid;
@@ -29005,6 +29008,140 @@ namespace Vim
         return new ElementInWarningTable(scene.mEntityTables["Vim.ElementInWarning"], scene.mStrings);
     }
     
+    class ElementRelation
+    {
+    public:
+        int mIndex;
+        int mKind;
+        
+        int mRelatedElementIndex;
+        Element* mRelatedElement;
+        int mElementIndex;
+        Element* mElement;
+        
+        ElementRelation() {}
+    };
+    
+    class ElementRelationTable
+    {
+        EntityTable& mEntityTable;
+        std::vector<const bfast::byte*>& mStrings;
+    public:
+        ElementRelationTable(EntityTable& entityTable, std::vector<const bfast::byte*>& strings):
+            mEntityTable(entityTable), mStrings(strings) {}
+        
+        size_t GetCount()
+        {
+            return mEntityTable.get_count();
+        }
+        
+        ElementRelation* Get(int elementRelationIndex)
+        {
+            ElementRelation* elementRelation = new ElementRelation();
+            elementRelation->mIndex = elementRelationIndex;
+            elementRelation->mKind = GetKind(elementRelationIndex);
+            elementRelation->mRelatedElementIndex = GetRelatedElementIndex(elementRelationIndex);
+            elementRelation->mElementIndex = GetElementIndex(elementRelationIndex);
+            return elementRelation;
+        }
+        
+        std::vector<ElementRelation>* GetAll()
+        {
+            bool existsKind = mEntityTable.column_exists("int:Kind");
+            bool existsRelatedElement = mEntityTable.column_exists("index:Vim.Element:RelatedElement");
+            bool existsElement = mEntityTable.column_exists("index:Vim.Element:Element");
+            
+            const auto count = GetCount();
+            
+            std::vector<ElementRelation>* elementRelation = new std::vector<ElementRelation>();
+            elementRelation->reserve(count);
+            
+            int* kindData = new int[count];
+            if (mEntityTable.column_exists("int:Kind")) {
+                memcpy(kindData, mEntityTable.mDataColumns["int:Kind"].begin(), count * sizeof(int));
+            }
+            
+            const std::vector<int>& relatedElementData = mEntityTable.column_exists("index:Vim.Element:RelatedElement") ? mEntityTable.mIndexColumns["index:Vim.Element:RelatedElement"] : std::vector<int>();
+            const std::vector<int>& elementData = mEntityTable.column_exists("index:Vim.Element:Element") ? mEntityTable.mIndexColumns["index:Vim.Element:Element"] : std::vector<int>();
+            
+            for (int i = 0; i < count; ++i)
+            {
+                ElementRelation entity;
+                entity.mIndex = i;
+                if (existsKind)
+                    entity.mKind = kindData[i];
+                entity.mRelatedElementIndex = existsRelatedElement ? relatedElementData[i] : -1;
+                entity.mElementIndex = existsElement ? elementData[i] : -1;
+                elementRelation->push_back(entity);
+            }
+            
+            delete[] kindData;
+            
+            return elementRelation;
+        }
+        
+        int GetKind(int elementRelationIndex)
+        {
+            if (elementRelationIndex < 0 || elementRelationIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("int:Kind")) {
+                return *reinterpret_cast<int*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["int:Kind"].begin() + elementRelationIndex * sizeof(int)));
+            }
+            
+            return {};
+        }
+        
+        std::vector<int>* GetAllKind()
+        {
+            const auto count = GetCount();
+            
+            int* kindData = new int[count];
+            if (mEntityTable.column_exists("int:Kind")) {
+                memcpy(kindData, mEntityTable.mDataColumns["int:Kind"].begin(), count * sizeof(int));
+            }
+            
+            std::vector<int>* result = new std::vector<int>(kindData, kindData + count);
+            
+            delete[] kindData;
+            
+            return result;
+        }
+        
+        int GetRelatedElementIndex(int elementRelationIndex)
+        {
+            if (!mEntityTable.column_exists("index:Vim.Element:RelatedElement")) {
+                return -1;
+            }
+            
+            if (elementRelationIndex < 0 || elementRelationIndex >= GetCount())
+                return -1;
+            
+            return mEntityTable.mIndexColumns["index:Vim.Element:RelatedElement"][elementRelationIndex];
+        }
+        
+        int GetElementIndex(int elementRelationIndex)
+        {
+            if (!mEntityTable.column_exists("index:Vim.Element:Element")) {
+                return -1;
+            }
+            
+            if (elementRelationIndex < 0 || elementRelationIndex >= GetCount())
+                return -1;
+            
+            return mEntityTable.mIndexColumns["index:Vim.Element:Element"][elementRelationIndex];
+        }
+        
+    };
+    
+    static ElementRelationTable* GetElementRelationTable(Scene& scene)
+    {
+        if (scene.mEntityTables.find("Vim.ElementRelation") == scene.mEntityTables.end())
+            return {};
+        
+        return new ElementRelationTable(scene.mEntityTables["Vim.ElementRelation"], scene.mStrings);
+    }
+    
     class BasePoint
     {
     public:
@@ -37693,6 +37830,7 @@ namespace Vim
         mElementInSystem = GetElementInSystemTable(scene);
         mWarning = GetWarningTable(scene);
         mElementInWarning = GetElementInWarningTable(scene);
+        mElementRelation = GetElementRelationTable(scene);
         mBasePoint = GetBasePointTable(scene);
         mPhaseFilter = GetPhaseFilterTable(scene);
         mGrid = GetGridTable(scene);
@@ -37791,6 +37929,7 @@ namespace Vim
         delete mElementInSystem;
         delete mWarning;
         delete mElementInWarning;
+        delete mElementRelation;
         delete mBasePoint;
         delete mPhaseFilter;
         delete mGrid;

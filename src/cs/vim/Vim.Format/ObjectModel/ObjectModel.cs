@@ -14,6 +14,13 @@ namespace Vim.Format.ObjectModel
         // ReSharper disable MemberHidesStaticFromOuterClass
         public static class History
         {
+            // Schema 5.22.0 = 5.21.0 + which element another element belongs to, beyond systems, groups and family hosts.
+            // Schema additions
+            //   Vim.ElementRelation__index:Vim.Element:Element
+            //   Vim.ElementRelation__index:Vim.Element:RelatedElement
+            //   Vim.ElementRelation__int:Kind
+            public const string v5_22_0 = "5.22.0";
+
             // Schema 5.21.0 = 5.20.0 + the solid procedural textures of realistic materials (the exporter's "Realistic
             // materials" option with textures; 5.8.0 on sam/exporter-realistic-materials as commit 4ee2a5e). The Material
             // appearance columns that commit also added (AppearanceColor, Metalness, Reflectivity) were already in 5.18.0.
@@ -504,7 +511,8 @@ namespace Vim.Format.ObjectModel
         // ReSharper enable MemberHidesStaticFromOuterClass
 
         // [MAINTAIN] Add more object model SerializableVersions below and update the current one.
-        public static SerializableVersion Current => v5_21_0;
+        public static SerializableVersion Current => v5_22_0;
+        public static SerializableVersion v5_22_0 => SerializableVersion.Parse(History.v5_22_0);
         public static SerializableVersion v5_21_0 => SerializableVersion.Parse(History.v5_21_0);
         public static SerializableVersion v5_20_0 => SerializableVersion.Parse(History.v5_20_0);
         public static SerializableVersion v5_19_0 => SerializableVersion.Parse(History.v5_19_0);
@@ -3786,6 +3794,56 @@ namespace Vim.Format.ObjectModel
 
         public object GetStorageKey()
             => _Element.CombineAsStorageKey(_Warning);
+    }
+
+    /// <summary>
+    /// What an ElementRelation says about its Element and its RelatedElement.
+    /// </summary>
+    public enum ElementRelationKind
+    {
+        Unknown = 0,
+
+        /// <summary>The element is the insulation or lining of the related pipe, duct, fitting or accessory.</summary>
+        InsulationOrLining = 1,
+
+        /// <summary>The element is an opening which cuts the related wall, floor, roof, ceiling or beam.</summary>
+        Opening = 2,
+
+        /// <summary>The element is a slab edge, gutter or fascia of the related floor or roof.</summary>
+        HostedSweep = 3,
+
+        /// <summary>The element is a member of the related beam system or truss.</summary>
+        StructuralMember = 4,
+
+        /// <summary>The element is reinforcement (rebar, fabric, area or path reinforcement) of the related element.</summary>
+        Reinforcement = 5,
+
+        /// <summary>The element is a Revit Part made from the related element.</summary>
+        Part = 6,
+    }
+
+    /// <summary>
+    /// The element belongs to the related element (5.22.0). An element can have several: a merged Part has several sources.
+    /// </summary>
+    [TableName(TableNames.ElementRelation)]
+    [CascadeElementRemap]
+    public partial class ElementRelation : EntityWithElement, IStorageKey
+    {
+        /// <summary>
+        /// The integer representation of the ElementRelationKind enum.
+        /// </summary>
+        public int Kind;
+
+        /// <summary>
+        /// The element which the element belongs to.
+        /// </summary>
+        public Relation<Element> _RelatedElement;
+
+        public ElementRelationKind GetKind()
+            => (ElementRelationKind) Kind;
+
+        public object GetStorageKey()
+            => _Element.CombineAsStorageKey(_RelatedElement);
     }
 
     /// <summary>
