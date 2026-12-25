@@ -162,6 +162,10 @@ namespace Vim
     class ScheduleColumnTable;
     class ScheduleCell;
     class ScheduleCellTable;
+    class ScheduleHeading;
+    class ScheduleHeadingTable;
+    class ElementInSchedule;
+    class ElementInScheduleTable;
     class ViewSheetSet;
     class ViewSheetSetTable;
     class ViewSheet;
@@ -281,6 +285,8 @@ namespace Vim
         ScheduleTable* mSchedule;
         ScheduleColumnTable* mScheduleColumn;
         ScheduleCellTable* mScheduleCell;
+        ScheduleHeadingTable* mScheduleHeading;
+        ElementInScheduleTable* mElementInSchedule;
         ViewSheetSetTable* mViewSheetSet;
         ViewSheetTable* mViewSheet;
         ViewSheetInViewSheetSetTable* mViewSheetInViewSheetSet;
@@ -31064,7 +31070,16 @@ namespace Vim
     {
     public:
         int mIndex;
+        int mKind;
+        bool mIsItemized;
+        bool mIncludesLinkedFiles;
+        bool mElementsAreKnown;
+        std::string mReadUtc;
+        int mHeadingRowCount;
+        std::string mReadProblem;
         
+        int mCategoryIndex;
+        Category* mCategory;
         int mElementIndex;
         Element* mElement;
         
@@ -31088,12 +31103,28 @@ namespace Vim
         {
             Schedule* schedule = new Schedule();
             schedule->mIndex = scheduleIndex;
+            schedule->mKind = GetKind(scheduleIndex);
+            schedule->mIsItemized = GetIsItemized(scheduleIndex);
+            schedule->mIncludesLinkedFiles = GetIncludesLinkedFiles(scheduleIndex);
+            schedule->mElementsAreKnown = GetElementsAreKnown(scheduleIndex);
+            schedule->mReadUtc = GetReadUtc(scheduleIndex);
+            schedule->mHeadingRowCount = GetHeadingRowCount(scheduleIndex);
+            schedule->mReadProblem = GetReadProblem(scheduleIndex);
+            schedule->mCategoryIndex = GetCategoryIndex(scheduleIndex);
             schedule->mElementIndex = GetElementIndex(scheduleIndex);
             return schedule;
         }
         
         std::vector<Schedule>* GetAll()
         {
+            bool existsKind = mEntityTable.column_exists("int:Kind");
+            bool existsIsItemized = mEntityTable.column_exists("byte:IsItemized");
+            bool existsIncludesLinkedFiles = mEntityTable.column_exists("byte:IncludesLinkedFiles");
+            bool existsElementsAreKnown = mEntityTable.column_exists("byte:ElementsAreKnown");
+            bool existsReadUtc = mEntityTable.column_exists("string:ReadUtc");
+            bool existsHeadingRowCount = mEntityTable.column_exists("int:HeadingRowCount");
+            bool existsReadProblem = mEntityTable.column_exists("string:ReadProblem");
+            bool existsCategory = mEntityTable.column_exists("index:Vim.Category:Category");
             bool existsElement = mEntityTable.column_exists("index:Vim.Element:Element");
             
             const auto count = GetCount();
@@ -31101,17 +31132,278 @@ namespace Vim
             std::vector<Schedule>* schedule = new std::vector<Schedule>();
             schedule->reserve(count);
             
+            int* kindData = new int[count];
+            if (mEntityTable.column_exists("int:Kind")) {
+                memcpy(kindData, mEntityTable.mDataColumns["int:Kind"].begin(), count * sizeof(int));
+            }
+            
+            bfast::byte* isItemizedData = new bfast::byte[count];
+            if (mEntityTable.column_exists("byte:IsItemized")) {
+                memcpy(isItemizedData, mEntityTable.mDataColumns["byte:IsItemized"].begin(), count * sizeof(bfast::byte));
+            }
+            
+            bfast::byte* includesLinkedFilesData = new bfast::byte[count];
+            if (mEntityTable.column_exists("byte:IncludesLinkedFiles")) {
+                memcpy(includesLinkedFilesData, mEntityTable.mDataColumns["byte:IncludesLinkedFiles"].begin(), count * sizeof(bfast::byte));
+            }
+            
+            bfast::byte* elementsAreKnownData = new bfast::byte[count];
+            if (mEntityTable.column_exists("byte:ElementsAreKnown")) {
+                memcpy(elementsAreKnownData, mEntityTable.mDataColumns["byte:ElementsAreKnown"].begin(), count * sizeof(bfast::byte));
+            }
+            
+            const std::vector<int>& readUtcData = mEntityTable.column_exists("string:ReadUtc") ? mEntityTable.mStringColumns["string:ReadUtc"] : std::vector<int>();
+            
+            int* headingRowCountData = new int[count];
+            if (mEntityTable.column_exists("int:HeadingRowCount")) {
+                memcpy(headingRowCountData, mEntityTable.mDataColumns["int:HeadingRowCount"].begin(), count * sizeof(int));
+            }
+            
+            const std::vector<int>& readProblemData = mEntityTable.column_exists("string:ReadProblem") ? mEntityTable.mStringColumns["string:ReadProblem"] : std::vector<int>();
+            
+            const std::vector<int>& categoryData = mEntityTable.column_exists("index:Vim.Category:Category") ? mEntityTable.mIndexColumns["index:Vim.Category:Category"] : std::vector<int>();
             const std::vector<int>& elementData = mEntityTable.column_exists("index:Vim.Element:Element") ? mEntityTable.mIndexColumns["index:Vim.Element:Element"] : std::vector<int>();
             
             for (int i = 0; i < count; ++i)
             {
                 Schedule entity;
                 entity.mIndex = i;
+                if (existsKind)
+                    entity.mKind = kindData[i];
+                if (existsIsItemized)
+                    entity.mIsItemized = isItemizedData[i];
+                if (existsIncludesLinkedFiles)
+                    entity.mIncludesLinkedFiles = includesLinkedFilesData[i];
+                if (existsElementsAreKnown)
+                    entity.mElementsAreKnown = elementsAreKnownData[i];
+                if (existsReadUtc)
+                    entity.mReadUtc = std::string(reinterpret_cast<const char*>(mStrings[readUtcData[i]]));
+                if (existsHeadingRowCount)
+                    entity.mHeadingRowCount = headingRowCountData[i];
+                if (existsReadProblem)
+                    entity.mReadProblem = std::string(reinterpret_cast<const char*>(mStrings[readProblemData[i]]));
+                entity.mCategoryIndex = existsCategory ? categoryData[i] : -1;
                 entity.mElementIndex = existsElement ? elementData[i] : -1;
                 schedule->push_back(entity);
             }
             
+            delete[] kindData;
+            delete[] isItemizedData;
+            delete[] includesLinkedFilesData;
+            delete[] elementsAreKnownData;
+            delete[] headingRowCountData;
+            
             return schedule;
+        }
+        
+        int GetKind(int scheduleIndex)
+        {
+            if (scheduleIndex < 0 || scheduleIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("int:Kind")) {
+                return *reinterpret_cast<int*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["int:Kind"].begin() + scheduleIndex * sizeof(int)));
+            }
+            
+            return {};
+        }
+        
+        std::vector<int>* GetAllKind()
+        {
+            const auto count = GetCount();
+            
+            int* kindData = new int[count];
+            if (mEntityTable.column_exists("int:Kind")) {
+                memcpy(kindData, mEntityTable.mDataColumns["int:Kind"].begin(), count * sizeof(int));
+            }
+            
+            std::vector<int>* result = new std::vector<int>(kindData, kindData + count);
+            
+            delete[] kindData;
+            
+            return result;
+        }
+        
+        bool GetIsItemized(int scheduleIndex)
+        {
+            if (scheduleIndex < 0 || scheduleIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("byte:IsItemized")) {
+                return static_cast<bool>(*reinterpret_cast<bfast::byte*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["byte:IsItemized"].begin() + scheduleIndex * sizeof(bfast::byte))));
+            }
+            
+            return {};
+        }
+        
+        std::vector<bool>* GetAllIsItemized()
+        {
+            const auto count = GetCount();
+            
+            bfast::byte* isItemizedData = new bfast::byte[count];
+            if (mEntityTable.column_exists("byte:IsItemized")) {
+                memcpy(isItemizedData, mEntityTable.mDataColumns["byte:IsItemized"].begin(), count * sizeof(bfast::byte));
+            }
+            
+            std::vector<bool>* result = new std::vector<bool>(isItemizedData, isItemizedData + count);
+            
+            delete[] isItemizedData;
+            
+            return result;
+        }
+        
+        bool GetIncludesLinkedFiles(int scheduleIndex)
+        {
+            if (scheduleIndex < 0 || scheduleIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("byte:IncludesLinkedFiles")) {
+                return static_cast<bool>(*reinterpret_cast<bfast::byte*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["byte:IncludesLinkedFiles"].begin() + scheduleIndex * sizeof(bfast::byte))));
+            }
+            
+            return {};
+        }
+        
+        std::vector<bool>* GetAllIncludesLinkedFiles()
+        {
+            const auto count = GetCount();
+            
+            bfast::byte* includesLinkedFilesData = new bfast::byte[count];
+            if (mEntityTable.column_exists("byte:IncludesLinkedFiles")) {
+                memcpy(includesLinkedFilesData, mEntityTable.mDataColumns["byte:IncludesLinkedFiles"].begin(), count * sizeof(bfast::byte));
+            }
+            
+            std::vector<bool>* result = new std::vector<bool>(includesLinkedFilesData, includesLinkedFilesData + count);
+            
+            delete[] includesLinkedFilesData;
+            
+            return result;
+        }
+        
+        bool GetElementsAreKnown(int scheduleIndex)
+        {
+            if (scheduleIndex < 0 || scheduleIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("byte:ElementsAreKnown")) {
+                return static_cast<bool>(*reinterpret_cast<bfast::byte*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["byte:ElementsAreKnown"].begin() + scheduleIndex * sizeof(bfast::byte))));
+            }
+            
+            return {};
+        }
+        
+        std::vector<bool>* GetAllElementsAreKnown()
+        {
+            const auto count = GetCount();
+            
+            bfast::byte* elementsAreKnownData = new bfast::byte[count];
+            if (mEntityTable.column_exists("byte:ElementsAreKnown")) {
+                memcpy(elementsAreKnownData, mEntityTable.mDataColumns["byte:ElementsAreKnown"].begin(), count * sizeof(bfast::byte));
+            }
+            
+            std::vector<bool>* result = new std::vector<bool>(elementsAreKnownData, elementsAreKnownData + count);
+            
+            delete[] elementsAreKnownData;
+            
+            return result;
+        }
+        
+        std::string GetReadUtc(int scheduleIndex)
+        {
+            if (scheduleIndex < 0 || scheduleIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("string:ReadUtc")) {
+                return std::string(reinterpret_cast<const char*>(mStrings[mEntityTable.mStringColumns["string:ReadUtc"][scheduleIndex]]));
+            }
+            
+            return {};
+        }
+        
+        std::vector<std::string>* GetAllReadUtc()
+        {
+            const auto count = GetCount();
+            
+            const std::vector<int>& readUtcData = mEntityTable.column_exists("string:ReadUtc") ? mEntityTable.mStringColumns["string:ReadUtc"] : std::vector<int>();
+            
+            std::vector<std::string>* result = new std::vector<std::string>();
+            result->reserve(count);
+            
+            for (int i = 0; i < count; ++i)
+            {
+                result->push_back(std::string(reinterpret_cast<const char*>(mStrings[readUtcData[i]])));
+            }
+            
+            return result;
+        }
+        
+        int GetHeadingRowCount(int scheduleIndex)
+        {
+            if (scheduleIndex < 0 || scheduleIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("int:HeadingRowCount")) {
+                return *reinterpret_cast<int*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["int:HeadingRowCount"].begin() + scheduleIndex * sizeof(int)));
+            }
+            
+            return {};
+        }
+        
+        std::vector<int>* GetAllHeadingRowCount()
+        {
+            const auto count = GetCount();
+            
+            int* headingRowCountData = new int[count];
+            if (mEntityTable.column_exists("int:HeadingRowCount")) {
+                memcpy(headingRowCountData, mEntityTable.mDataColumns["int:HeadingRowCount"].begin(), count * sizeof(int));
+            }
+            
+            std::vector<int>* result = new std::vector<int>(headingRowCountData, headingRowCountData + count);
+            
+            delete[] headingRowCountData;
+            
+            return result;
+        }
+        
+        std::string GetReadProblem(int scheduleIndex)
+        {
+            if (scheduleIndex < 0 || scheduleIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("string:ReadProblem")) {
+                return std::string(reinterpret_cast<const char*>(mStrings[mEntityTable.mStringColumns["string:ReadProblem"][scheduleIndex]]));
+            }
+            
+            return {};
+        }
+        
+        std::vector<std::string>* GetAllReadProblem()
+        {
+            const auto count = GetCount();
+            
+            const std::vector<int>& readProblemData = mEntityTable.column_exists("string:ReadProblem") ? mEntityTable.mStringColumns["string:ReadProblem"] : std::vector<int>();
+            
+            std::vector<std::string>* result = new std::vector<std::string>();
+            result->reserve(count);
+            
+            for (int i = 0; i < count; ++i)
+            {
+                result->push_back(std::string(reinterpret_cast<const char*>(mStrings[readProblemData[i]])));
+            }
+            
+            return result;
+        }
+        
+        int GetCategoryIndex(int scheduleIndex)
+        {
+            if (!mEntityTable.column_exists("index:Vim.Category:Category")) {
+                return -1;
+            }
+            
+            if (scheduleIndex < 0 || scheduleIndex >= GetCount())
+                return -1;
+            
+            return mEntityTable.mIndexColumns["index:Vim.Category:Category"][scheduleIndex];
         }
         
         int GetElementIndex(int scheduleIndex)
@@ -31294,6 +31586,9 @@ namespace Vim
         int mIndex;
         std::string mValue;
         int mRowIndex;
+        int mRowSpan;
+        int mColumnSpan;
+        std::string mReadProblem;
         
         int mScheduleColumnIndex;
         ScheduleColumn* mScheduleColumn;
@@ -31320,6 +31615,9 @@ namespace Vim
             scheduleCell->mIndex = scheduleCellIndex;
             scheduleCell->mValue = GetValue(scheduleCellIndex);
             scheduleCell->mRowIndex = GetRowIndex(scheduleCellIndex);
+            scheduleCell->mRowSpan = GetRowSpan(scheduleCellIndex);
+            scheduleCell->mColumnSpan = GetColumnSpan(scheduleCellIndex);
+            scheduleCell->mReadProblem = GetReadProblem(scheduleCellIndex);
             scheduleCell->mScheduleColumnIndex = GetScheduleColumnIndex(scheduleCellIndex);
             return scheduleCell;
         }
@@ -31328,6 +31626,9 @@ namespace Vim
         {
             bool existsValue = mEntityTable.column_exists("string:Value");
             bool existsRowIndex = mEntityTable.column_exists("int:RowIndex");
+            bool existsRowSpan = mEntityTable.column_exists("int:RowSpan");
+            bool existsColumnSpan = mEntityTable.column_exists("int:ColumnSpan");
+            bool existsReadProblem = mEntityTable.column_exists("string:ReadProblem");
             bool existsScheduleColumn = mEntityTable.column_exists("index:Vim.ScheduleColumn:ScheduleColumn");
             
             const auto count = GetCount();
@@ -31342,6 +31643,18 @@ namespace Vim
                 memcpy(rowIndexData, mEntityTable.mDataColumns["int:RowIndex"].begin(), count * sizeof(int));
             }
             
+            int* rowSpanData = new int[count];
+            if (mEntityTable.column_exists("int:RowSpan")) {
+                memcpy(rowSpanData, mEntityTable.mDataColumns["int:RowSpan"].begin(), count * sizeof(int));
+            }
+            
+            int* columnSpanData = new int[count];
+            if (mEntityTable.column_exists("int:ColumnSpan")) {
+                memcpy(columnSpanData, mEntityTable.mDataColumns["int:ColumnSpan"].begin(), count * sizeof(int));
+            }
+            
+            const std::vector<int>& readProblemData = mEntityTable.column_exists("string:ReadProblem") ? mEntityTable.mStringColumns["string:ReadProblem"] : std::vector<int>();
+            
             const std::vector<int>& scheduleColumnData = mEntityTable.column_exists("index:Vim.ScheduleColumn:ScheduleColumn") ? mEntityTable.mIndexColumns["index:Vim.ScheduleColumn:ScheduleColumn"] : std::vector<int>();
             
             for (int i = 0; i < count; ++i)
@@ -31352,11 +31665,19 @@ namespace Vim
                     entity.mValue = std::string(reinterpret_cast<const char*>(mStrings[valueData[i]]));
                 if (existsRowIndex)
                     entity.mRowIndex = rowIndexData[i];
+                if (existsRowSpan)
+                    entity.mRowSpan = rowSpanData[i];
+                if (existsColumnSpan)
+                    entity.mColumnSpan = columnSpanData[i];
+                if (existsReadProblem)
+                    entity.mReadProblem = std::string(reinterpret_cast<const char*>(mStrings[readProblemData[i]]));
                 entity.mScheduleColumnIndex = existsScheduleColumn ? scheduleColumnData[i] : -1;
                 scheduleCell->push_back(entity);
             }
             
             delete[] rowIndexData;
+            delete[] rowSpanData;
+            delete[] columnSpanData;
             
             return scheduleCell;
         }
@@ -31418,6 +31739,91 @@ namespace Vim
             return result;
         }
         
+        int GetRowSpan(int scheduleCellIndex)
+        {
+            if (scheduleCellIndex < 0 || scheduleCellIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("int:RowSpan")) {
+                return *reinterpret_cast<int*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["int:RowSpan"].begin() + scheduleCellIndex * sizeof(int)));
+            }
+            
+            return {};
+        }
+        
+        std::vector<int>* GetAllRowSpan()
+        {
+            const auto count = GetCount();
+            
+            int* rowSpanData = new int[count];
+            if (mEntityTable.column_exists("int:RowSpan")) {
+                memcpy(rowSpanData, mEntityTable.mDataColumns["int:RowSpan"].begin(), count * sizeof(int));
+            }
+            
+            std::vector<int>* result = new std::vector<int>(rowSpanData, rowSpanData + count);
+            
+            delete[] rowSpanData;
+            
+            return result;
+        }
+        
+        int GetColumnSpan(int scheduleCellIndex)
+        {
+            if (scheduleCellIndex < 0 || scheduleCellIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("int:ColumnSpan")) {
+                return *reinterpret_cast<int*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["int:ColumnSpan"].begin() + scheduleCellIndex * sizeof(int)));
+            }
+            
+            return {};
+        }
+        
+        std::vector<int>* GetAllColumnSpan()
+        {
+            const auto count = GetCount();
+            
+            int* columnSpanData = new int[count];
+            if (mEntityTable.column_exists("int:ColumnSpan")) {
+                memcpy(columnSpanData, mEntityTable.mDataColumns["int:ColumnSpan"].begin(), count * sizeof(int));
+            }
+            
+            std::vector<int>* result = new std::vector<int>(columnSpanData, columnSpanData + count);
+            
+            delete[] columnSpanData;
+            
+            return result;
+        }
+        
+        std::string GetReadProblem(int scheduleCellIndex)
+        {
+            if (scheduleCellIndex < 0 || scheduleCellIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("string:ReadProblem")) {
+                return std::string(reinterpret_cast<const char*>(mStrings[mEntityTable.mStringColumns["string:ReadProblem"][scheduleCellIndex]]));
+            }
+            
+            return {};
+        }
+        
+        std::vector<std::string>* GetAllReadProblem()
+        {
+            const auto count = GetCount();
+            
+            const std::vector<int>& readProblemData = mEntityTable.column_exists("string:ReadProblem") ? mEntityTable.mStringColumns["string:ReadProblem"] : std::vector<int>();
+            
+            std::vector<std::string>* result = new std::vector<std::string>();
+            result->reserve(count);
+            
+            for (int i = 0; i < count; ++i)
+            {
+                result->push_back(std::string(reinterpret_cast<const char*>(mStrings[readProblemData[i]])));
+            }
+            
+            return result;
+        }
+        
         int GetScheduleColumnIndex(int scheduleCellIndex)
         {
             if (!mEntityTable.column_exists("index:Vim.ScheduleColumn:ScheduleColumn")) {
@@ -31438,6 +31844,408 @@ namespace Vim
             return {};
         
         return new ScheduleCellTable(scene.mEntityTables["Vim.ScheduleCell"], scene.mStrings);
+    }
+    
+    class ScheduleHeading
+    {
+    public:
+        int mIndex;
+        int mSection;
+        int mRowIndex;
+        int mColumnIndex;
+        int mRowSpan;
+        int mColumnSpan;
+        std::string mValue;
+        
+        int mScheduleIndex;
+        Schedule* mSchedule;
+        
+        ScheduleHeading() {}
+    };
+    
+    class ScheduleHeadingTable
+    {
+        EntityTable& mEntityTable;
+        std::vector<const bfast::byte*>& mStrings;
+    public:
+        ScheduleHeadingTable(EntityTable& entityTable, std::vector<const bfast::byte*>& strings):
+            mEntityTable(entityTable), mStrings(strings) {}
+        
+        size_t GetCount()
+        {
+            return mEntityTable.get_count();
+        }
+        
+        ScheduleHeading* Get(int scheduleHeadingIndex)
+        {
+            ScheduleHeading* scheduleHeading = new ScheduleHeading();
+            scheduleHeading->mIndex = scheduleHeadingIndex;
+            scheduleHeading->mSection = GetSection(scheduleHeadingIndex);
+            scheduleHeading->mRowIndex = GetRowIndex(scheduleHeadingIndex);
+            scheduleHeading->mColumnIndex = GetColumnIndex(scheduleHeadingIndex);
+            scheduleHeading->mRowSpan = GetRowSpan(scheduleHeadingIndex);
+            scheduleHeading->mColumnSpan = GetColumnSpan(scheduleHeadingIndex);
+            scheduleHeading->mValue = GetValue(scheduleHeadingIndex);
+            scheduleHeading->mScheduleIndex = GetScheduleIndex(scheduleHeadingIndex);
+            return scheduleHeading;
+        }
+        
+        std::vector<ScheduleHeading>* GetAll()
+        {
+            bool existsSection = mEntityTable.column_exists("int:Section");
+            bool existsRowIndex = mEntityTable.column_exists("int:RowIndex");
+            bool existsColumnIndex = mEntityTable.column_exists("int:ColumnIndex");
+            bool existsRowSpan = mEntityTable.column_exists("int:RowSpan");
+            bool existsColumnSpan = mEntityTable.column_exists("int:ColumnSpan");
+            bool existsValue = mEntityTable.column_exists("string:Value");
+            bool existsSchedule = mEntityTable.column_exists("index:Vim.Schedule:Schedule");
+            
+            const auto count = GetCount();
+            
+            std::vector<ScheduleHeading>* scheduleHeading = new std::vector<ScheduleHeading>();
+            scheduleHeading->reserve(count);
+            
+            int* sectionData = new int[count];
+            if (mEntityTable.column_exists("int:Section")) {
+                memcpy(sectionData, mEntityTable.mDataColumns["int:Section"].begin(), count * sizeof(int));
+            }
+            
+            int* rowIndexData = new int[count];
+            if (mEntityTable.column_exists("int:RowIndex")) {
+                memcpy(rowIndexData, mEntityTable.mDataColumns["int:RowIndex"].begin(), count * sizeof(int));
+            }
+            
+            int* columnIndexData = new int[count];
+            if (mEntityTable.column_exists("int:ColumnIndex")) {
+                memcpy(columnIndexData, mEntityTable.mDataColumns["int:ColumnIndex"].begin(), count * sizeof(int));
+            }
+            
+            int* rowSpanData = new int[count];
+            if (mEntityTable.column_exists("int:RowSpan")) {
+                memcpy(rowSpanData, mEntityTable.mDataColumns["int:RowSpan"].begin(), count * sizeof(int));
+            }
+            
+            int* columnSpanData = new int[count];
+            if (mEntityTable.column_exists("int:ColumnSpan")) {
+                memcpy(columnSpanData, mEntityTable.mDataColumns["int:ColumnSpan"].begin(), count * sizeof(int));
+            }
+            
+            const std::vector<int>& valueData = mEntityTable.column_exists("string:Value") ? mEntityTable.mStringColumns["string:Value"] : std::vector<int>();
+            
+            const std::vector<int>& scheduleData = mEntityTable.column_exists("index:Vim.Schedule:Schedule") ? mEntityTable.mIndexColumns["index:Vim.Schedule:Schedule"] : std::vector<int>();
+            
+            for (int i = 0; i < count; ++i)
+            {
+                ScheduleHeading entity;
+                entity.mIndex = i;
+                if (existsSection)
+                    entity.mSection = sectionData[i];
+                if (existsRowIndex)
+                    entity.mRowIndex = rowIndexData[i];
+                if (existsColumnIndex)
+                    entity.mColumnIndex = columnIndexData[i];
+                if (existsRowSpan)
+                    entity.mRowSpan = rowSpanData[i];
+                if (existsColumnSpan)
+                    entity.mColumnSpan = columnSpanData[i];
+                if (existsValue)
+                    entity.mValue = std::string(reinterpret_cast<const char*>(mStrings[valueData[i]]));
+                entity.mScheduleIndex = existsSchedule ? scheduleData[i] : -1;
+                scheduleHeading->push_back(entity);
+            }
+            
+            delete[] sectionData;
+            delete[] rowIndexData;
+            delete[] columnIndexData;
+            delete[] rowSpanData;
+            delete[] columnSpanData;
+            
+            return scheduleHeading;
+        }
+        
+        int GetSection(int scheduleHeadingIndex)
+        {
+            if (scheduleHeadingIndex < 0 || scheduleHeadingIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("int:Section")) {
+                return *reinterpret_cast<int*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["int:Section"].begin() + scheduleHeadingIndex * sizeof(int)));
+            }
+            
+            return {};
+        }
+        
+        std::vector<int>* GetAllSection()
+        {
+            const auto count = GetCount();
+            
+            int* sectionData = new int[count];
+            if (mEntityTable.column_exists("int:Section")) {
+                memcpy(sectionData, mEntityTable.mDataColumns["int:Section"].begin(), count * sizeof(int));
+            }
+            
+            std::vector<int>* result = new std::vector<int>(sectionData, sectionData + count);
+            
+            delete[] sectionData;
+            
+            return result;
+        }
+        
+        int GetRowIndex(int scheduleHeadingIndex)
+        {
+            if (scheduleHeadingIndex < 0 || scheduleHeadingIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("int:RowIndex")) {
+                return *reinterpret_cast<int*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["int:RowIndex"].begin() + scheduleHeadingIndex * sizeof(int)));
+            }
+            
+            return {};
+        }
+        
+        std::vector<int>* GetAllRowIndex()
+        {
+            const auto count = GetCount();
+            
+            int* rowIndexData = new int[count];
+            if (mEntityTable.column_exists("int:RowIndex")) {
+                memcpy(rowIndexData, mEntityTable.mDataColumns["int:RowIndex"].begin(), count * sizeof(int));
+            }
+            
+            std::vector<int>* result = new std::vector<int>(rowIndexData, rowIndexData + count);
+            
+            delete[] rowIndexData;
+            
+            return result;
+        }
+        
+        int GetColumnIndex(int scheduleHeadingIndex)
+        {
+            if (scheduleHeadingIndex < 0 || scheduleHeadingIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("int:ColumnIndex")) {
+                return *reinterpret_cast<int*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["int:ColumnIndex"].begin() + scheduleHeadingIndex * sizeof(int)));
+            }
+            
+            return {};
+        }
+        
+        std::vector<int>* GetAllColumnIndex()
+        {
+            const auto count = GetCount();
+            
+            int* columnIndexData = new int[count];
+            if (mEntityTable.column_exists("int:ColumnIndex")) {
+                memcpy(columnIndexData, mEntityTable.mDataColumns["int:ColumnIndex"].begin(), count * sizeof(int));
+            }
+            
+            std::vector<int>* result = new std::vector<int>(columnIndexData, columnIndexData + count);
+            
+            delete[] columnIndexData;
+            
+            return result;
+        }
+        
+        int GetRowSpan(int scheduleHeadingIndex)
+        {
+            if (scheduleHeadingIndex < 0 || scheduleHeadingIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("int:RowSpan")) {
+                return *reinterpret_cast<int*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["int:RowSpan"].begin() + scheduleHeadingIndex * sizeof(int)));
+            }
+            
+            return {};
+        }
+        
+        std::vector<int>* GetAllRowSpan()
+        {
+            const auto count = GetCount();
+            
+            int* rowSpanData = new int[count];
+            if (mEntityTable.column_exists("int:RowSpan")) {
+                memcpy(rowSpanData, mEntityTable.mDataColumns["int:RowSpan"].begin(), count * sizeof(int));
+            }
+            
+            std::vector<int>* result = new std::vector<int>(rowSpanData, rowSpanData + count);
+            
+            delete[] rowSpanData;
+            
+            return result;
+        }
+        
+        int GetColumnSpan(int scheduleHeadingIndex)
+        {
+            if (scheduleHeadingIndex < 0 || scheduleHeadingIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("int:ColumnSpan")) {
+                return *reinterpret_cast<int*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["int:ColumnSpan"].begin() + scheduleHeadingIndex * sizeof(int)));
+            }
+            
+            return {};
+        }
+        
+        std::vector<int>* GetAllColumnSpan()
+        {
+            const auto count = GetCount();
+            
+            int* columnSpanData = new int[count];
+            if (mEntityTable.column_exists("int:ColumnSpan")) {
+                memcpy(columnSpanData, mEntityTable.mDataColumns["int:ColumnSpan"].begin(), count * sizeof(int));
+            }
+            
+            std::vector<int>* result = new std::vector<int>(columnSpanData, columnSpanData + count);
+            
+            delete[] columnSpanData;
+            
+            return result;
+        }
+        
+        std::string GetValue(int scheduleHeadingIndex)
+        {
+            if (scheduleHeadingIndex < 0 || scheduleHeadingIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("string:Value")) {
+                return std::string(reinterpret_cast<const char*>(mStrings[mEntityTable.mStringColumns["string:Value"][scheduleHeadingIndex]]));
+            }
+            
+            return {};
+        }
+        
+        std::vector<std::string>* GetAllValue()
+        {
+            const auto count = GetCount();
+            
+            const std::vector<int>& valueData = mEntityTable.column_exists("string:Value") ? mEntityTable.mStringColumns["string:Value"] : std::vector<int>();
+            
+            std::vector<std::string>* result = new std::vector<std::string>();
+            result->reserve(count);
+            
+            for (int i = 0; i < count; ++i)
+            {
+                result->push_back(std::string(reinterpret_cast<const char*>(mStrings[valueData[i]])));
+            }
+            
+            return result;
+        }
+        
+        int GetScheduleIndex(int scheduleHeadingIndex)
+        {
+            if (!mEntityTable.column_exists("index:Vim.Schedule:Schedule")) {
+                return -1;
+            }
+            
+            if (scheduleHeadingIndex < 0 || scheduleHeadingIndex >= GetCount())
+                return -1;
+            
+            return mEntityTable.mIndexColumns["index:Vim.Schedule:Schedule"][scheduleHeadingIndex];
+        }
+        
+    };
+    
+    static ScheduleHeadingTable* GetScheduleHeadingTable(Scene& scene)
+    {
+        if (scene.mEntityTables.find("Vim.ScheduleHeading") == scene.mEntityTables.end())
+            return {};
+        
+        return new ScheduleHeadingTable(scene.mEntityTables["Vim.ScheduleHeading"], scene.mStrings);
+    }
+    
+    class ElementInSchedule
+    {
+    public:
+        int mIndex;
+        
+        int mScheduleIndex;
+        Schedule* mSchedule;
+        int mElementIndex;
+        Element* mElement;
+        
+        ElementInSchedule() {}
+    };
+    
+    class ElementInScheduleTable
+    {
+        EntityTable& mEntityTable;
+        std::vector<const bfast::byte*>& mStrings;
+    public:
+        ElementInScheduleTable(EntityTable& entityTable, std::vector<const bfast::byte*>& strings):
+            mEntityTable(entityTable), mStrings(strings) {}
+        
+        size_t GetCount()
+        {
+            return mEntityTable.get_count();
+        }
+        
+        ElementInSchedule* Get(int elementInScheduleIndex)
+        {
+            ElementInSchedule* elementInSchedule = new ElementInSchedule();
+            elementInSchedule->mIndex = elementInScheduleIndex;
+            elementInSchedule->mScheduleIndex = GetScheduleIndex(elementInScheduleIndex);
+            elementInSchedule->mElementIndex = GetElementIndex(elementInScheduleIndex);
+            return elementInSchedule;
+        }
+        
+        std::vector<ElementInSchedule>* GetAll()
+        {
+            bool existsSchedule = mEntityTable.column_exists("index:Vim.Schedule:Schedule");
+            bool existsElement = mEntityTable.column_exists("index:Vim.Element:Element");
+            
+            const auto count = GetCount();
+            
+            std::vector<ElementInSchedule>* elementInSchedule = new std::vector<ElementInSchedule>();
+            elementInSchedule->reserve(count);
+            
+            const std::vector<int>& scheduleData = mEntityTable.column_exists("index:Vim.Schedule:Schedule") ? mEntityTable.mIndexColumns["index:Vim.Schedule:Schedule"] : std::vector<int>();
+            const std::vector<int>& elementData = mEntityTable.column_exists("index:Vim.Element:Element") ? mEntityTable.mIndexColumns["index:Vim.Element:Element"] : std::vector<int>();
+            
+            for (int i = 0; i < count; ++i)
+            {
+                ElementInSchedule entity;
+                entity.mIndex = i;
+                entity.mScheduleIndex = existsSchedule ? scheduleData[i] : -1;
+                entity.mElementIndex = existsElement ? elementData[i] : -1;
+                elementInSchedule->push_back(entity);
+            }
+            
+            return elementInSchedule;
+        }
+        
+        int GetScheduleIndex(int elementInScheduleIndex)
+        {
+            if (!mEntityTable.column_exists("index:Vim.Schedule:Schedule")) {
+                return -1;
+            }
+            
+            if (elementInScheduleIndex < 0 || elementInScheduleIndex >= GetCount())
+                return -1;
+            
+            return mEntityTable.mIndexColumns["index:Vim.Schedule:Schedule"][elementInScheduleIndex];
+        }
+        
+        int GetElementIndex(int elementInScheduleIndex)
+        {
+            if (!mEntityTable.column_exists("index:Vim.Element:Element")) {
+                return -1;
+            }
+            
+            if (elementInScheduleIndex < 0 || elementInScheduleIndex >= GetCount())
+                return -1;
+            
+            return mEntityTable.mIndexColumns["index:Vim.Element:Element"][elementInScheduleIndex];
+        }
+        
+    };
+    
+    static ElementInScheduleTable* GetElementInScheduleTable(Scene& scene)
+    {
+        if (scene.mEntityTables.find("Vim.ElementInSchedule") == scene.mEntityTables.end())
+            return {};
+        
+        return new ElementInScheduleTable(scene.mEntityTables["Vim.ElementInSchedule"], scene.mStrings);
     }
     
     class ViewSheetSet
@@ -37839,6 +38647,8 @@ namespace Vim
         mSchedule = GetScheduleTable(scene);
         mScheduleColumn = GetScheduleColumnTable(scene);
         mScheduleCell = GetScheduleCellTable(scene);
+        mScheduleHeading = GetScheduleHeadingTable(scene);
+        mElementInSchedule = GetElementInScheduleTable(scene);
         mViewSheetSet = GetViewSheetSetTable(scene);
         mViewSheet = GetViewSheetTable(scene);
         mViewSheetInViewSheetSet = GetViewSheetInViewSheetSetTable(scene);
@@ -37938,6 +38748,8 @@ namespace Vim
         delete mSchedule;
         delete mScheduleColumn;
         delete mScheduleCell;
+        delete mScheduleHeading;
+        delete mElementInSchedule;
         delete mViewSheetSet;
         delete mViewSheet;
         delete mViewSheetInViewSheetSet;

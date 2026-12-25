@@ -14,6 +14,30 @@ namespace Vim.Format.ObjectModel
         // ReSharper disable MemberHidesStaticFromOuterClass
         public static class History
         {
+            // Schema 5.23.0 = 5.22.0 + Revit schedules as Revit shows them: title and headings, which elements a schedule lists.
+            // Schema additions
+            //   Vim.ElementInSchedule__index:Vim.Element:Element
+            //   Vim.ElementInSchedule__index:Vim.Schedule:Schedule
+            //   Vim.Schedule__byte:ElementsAreKnown
+            //   Vim.Schedule__byte:IncludesLinkedFiles
+            //   Vim.Schedule__byte:IsItemized
+            //   Vim.Schedule__index:Vim.Category:Category
+            //   Vim.Schedule__int:HeadingRowCount
+            //   Vim.Schedule__int:Kind
+            //   Vim.Schedule__string:ReadProblem
+            //   Vim.Schedule__string:ReadUtc
+            //   Vim.ScheduleCell__int:ColumnSpan
+            //   Vim.ScheduleCell__int:RowSpan
+            //   Vim.ScheduleCell__string:ReadProblem
+            //   Vim.ScheduleHeading__index:Vim.Schedule:Schedule
+            //   Vim.ScheduleHeading__int:ColumnIndex
+            //   Vim.ScheduleHeading__int:ColumnSpan
+            //   Vim.ScheduleHeading__int:RowIndex
+            //   Vim.ScheduleHeading__int:RowSpan
+            //   Vim.ScheduleHeading__int:Section
+            //   Vim.ScheduleHeading__string:Value
+            public const string v5_23_0 = "5.23.0";
+
             // Schema 5.22.0 = 5.21.0 + which element another element belongs to, beyond systems, groups and family hosts.
             // Schema additions
             //   Vim.ElementRelation__index:Vim.Element:Element
@@ -511,7 +535,8 @@ namespace Vim.Format.ObjectModel
         // ReSharper enable MemberHidesStaticFromOuterClass
 
         // [MAINTAIN] Add more object model SerializableVersions below and update the current one.
-        public static SerializableVersion Current => v5_22_0;
+        public static SerializableVersion Current => v5_23_0;
+        public static SerializableVersion v5_23_0 => SerializableVersion.Parse(History.v5_23_0);
         public static SerializableVersion v5_22_0 => SerializableVersion.Parse(History.v5_22_0);
         public static SerializableVersion v5_21_0 => SerializableVersion.Parse(History.v5_21_0);
         public static SerializableVersion v5_20_0 => SerializableVersion.Parse(History.v5_20_0);
@@ -4112,13 +4137,78 @@ namespace Vim.Format.ObjectModel
     }
 
     /// <summary>
+    /// What a Schedule lists.
+    /// </summary>
+    public enum ScheduleKind
+    {
+        Unknown = 0,
+
+        /// <summary>The elements of one category.</summary>
+        Category = 1,
+        MultiCategory = 2,
+        MaterialTakeoff = 3,
+        Key = 4,
+        SheetList = 5,
+        ViewList = 6,
+        NoteBlock = 7,
+        KeynoteLegend = 8,
+        Revision = 9,
+    }
+
+    /// <summary>
     /// Represents tabular data composed of named columns and cells containing string values.
     /// </summary>
     [TableName(TableNames.Schedule)]
     [ElementKind(ElementKind.Schedule)]
 
     public partial class Schedule : EntityWithElement
-    { }
+    {
+        /// <summary>
+        /// The integer representation of the ScheduleKind enum (5.23.0).
+        /// </summary>
+        public int Kind;
+
+        /// <summary>
+        /// True if the schedule has one row per element ("Itemize every instance").
+        /// </summary>
+        public bool IsItemized;
+
+        /// <summary>
+        /// True if the schedule includes elements in linked files.
+        /// </summary>
+        public bool IncludesLinkedFiles;
+
+        /// <summary>
+        /// True if the ElementInSchedule rows are the elements the schedule lists. False if Revit does not say which:
+        /// a schedule of several categories with a filter, or a schedule whose elements could not be read.
+        /// Elements in linked files are never among them.
+        /// </summary>
+        public bool ElementsAreKnown;
+
+        /// <summary>
+        /// When the schedule was read from Revit (UTC, ISO 8601). A sync which updates only the changed elements leaves it as it is.
+        /// </summary>
+        public string ReadUtc;
+
+        /// <summary>
+        /// The number of rows at the top of the body which are headings: 0 when the headings are hidden.
+        /// The name of a ScheduleColumn is the text of the first body row, so with 0 it is the first row of data.
+        /// </summary>
+        public int HeadingRowCount;
+
+        /// <summary>
+        /// Why the schedule could not be read whole. Empty if it was.
+        /// </summary>
+        public string ReadProblem;
+
+        /// <summary>
+        /// The category of the schedule. None for a schedule of several categories.
+        /// </summary>
+        public Relation<Category> _Category;
+
+        public ScheduleKind GetKind()
+            => (ScheduleKind) Kind;
+    }
 
     /// <summary>
     /// Represents a column in a Schedule.
@@ -4159,9 +4249,94 @@ namespace Vim.Format.ObjectModel
         public int RowIndex;
 
         /// <summary>
+        /// The number of rows the cell covers. 0 if it is not a merged cell, or if another cell covers it (5.23.0).
+        /// </summary>
+        public int RowSpan;
+
+        /// <summary>
+        /// The number of columns the cell covers. 0 if it is not a merged cell, or if another cell covers it (5.23.0).
+        /// </summary>
+        public int ColumnSpan;
+
+        /// <summary>
+        /// Why the text of the cell could not be read. Empty if it was (5.23.0).
+        /// </summary>
+        public string ReadProblem;
+
+        /// <summary>
         /// The ScheduleColumn to which the cell belongs.
         /// </summary>
         public Relation<ScheduleColumn> _ScheduleColumn;
+    }
+
+    /// <summary>
+    /// The part of a Schedule a ScheduleHeading is in.
+    /// </summary>
+    public enum ScheduleSection
+    {
+        /// <summary>The title, and any text added around it.</summary>
+        Header = 0,
+
+        /// <summary>The headings of the columns.</summary>
+        Body = 1,
+    }
+
+    /// <summary>
+    /// A cell of the title or of the column headings of a Schedule, with the rows and columns it covers (5.23.0).
+    /// </summary>
+    [TableName(TableNames.ScheduleHeading)]
+    public partial class ScheduleHeading : Entity
+    {
+        /// <summary>
+        /// The integer representation of the ScheduleSection enum.
+        /// </summary>
+        public int Section;
+
+        /// <summary>
+        /// The row in the section, from 0.
+        /// </summary>
+        public int RowIndex;
+
+        /// <summary>
+        /// The column in the section, from 0.
+        /// </summary>
+        public int ColumnIndex;
+
+        /// <summary>
+        /// The number of rows the cell covers, at least 1.
+        /// </summary>
+        public int RowSpan;
+
+        /// <summary>
+        /// The number of columns the cell covers, at least 1.
+        /// </summary>
+        public int ColumnSpan;
+
+        /// <summary>
+        /// The text of the cell.
+        /// </summary>
+        public string Value;
+
+        /// <summary>
+        /// The Schedule to which the heading belongs.
+        /// </summary>
+        public Relation<Schedule> _Schedule;
+    }
+
+    /// <summary>
+    /// An element which a Schedule lists (5.23.0). Revit does not say in which row.
+    /// </summary>
+    [TableName(TableNames.ElementInSchedule)]
+    [CascadeElementRemap]
+    public partial class ElementInSchedule : EntityWithElement, IStorageKey
+    {
+        /// <summary>
+        /// The Schedule which lists the element.
+        /// </summary>
+        public Relation<Schedule> _Schedule;
+
+        public object GetStorageKey()
+            => _Element.CombineAsStorageKey(_Schedule);
     }
 
     /// <summary>

@@ -195,7 +195,7 @@ namespace Vim.Format.Merge
         /// <summary>Non-element tables whose rows belong to the row their first relation points at.</summary>
         private static readonly HashSet<string> OwnerChainedTables = new HashSet<string>
         {
-            TableNames.ScheduleColumn, TableNames.ScheduleCell, TableNames.CompoundStructureLayer,
+            TableNames.ScheduleColumn, TableNames.ScheduleCell, TableNames.ScheduleHeading, TableNames.CompoundStructureLayer,
         };
 
         /// <summary>
@@ -494,12 +494,14 @@ namespace Vim.Format.Merge
                 }
                 else
                 {
+                    // A partial without schedules says nothing about what they list: the base's rows stay.
+                    var keepsBaseRows = table == TableNames.ElementInSchedule && partialVim.NumRows(TableNames.Schedule) == 0;
                     for (var r = 0; r < baseOwner.Length; ++r)
                     {
                         var e = baseOwner[r];
                         if (e < 0) { plan.Add(0, r); continue; }
                         if (elementPlan.Lookup(0, e) < 0) continue; // element deleted
-                        if (baseChanged[e] && inScope(0, r)) continue; // replaced by the partial's rows
+                        if (baseChanged[e] && inScope(0, r) && !keepsBaseRows) continue; // replaced by the partial's rows
                         plan.Add(0, r);
                     }
                     for (var r = 0; r < partialOwner.Length; ++r)

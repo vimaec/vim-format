@@ -183,6 +183,45 @@ namespace Vim.Format.Tests
         }
 
         /// <summary>
+        /// A partial export leaves the schedules out: a changed element stays in the schedules which list it, a deleted one goes.
+        /// </summary>
+        [Test]
+        public static void TestPatchKeepsWhatTheSchedulesList()
+        {
+            var ctx = new CallerTestContext();
+            var dir = ctx.PrepareDirectory();
+
+            var b = new Doc("view-all", "VIM-ALL");
+            var listed = new[] { b.AddBox(1, "door", 0, "A"), b.AddBox(2, "other", 5, "D"), b.AddBox(3, "old", 9, "O") };
+            foreach (var name in new[] { "Doors", "Doors 2" })
+            {
+                var schedule = b.Omb.ScheduleBuilder.Add(new Schedule { ElementsAreKnown = true, _Element = { Index = b.AddElement(100, name, name) } }).Entity;
+                b.Omb.ScheduleHeadingBuilder.AddUntracked(new ScheduleHeading { Value = name, RowSpan = 1, ColumnSpan = 1, _Schedule = { Index = schedule.Index } });
+                foreach (var e in listed)
+                    b.Omb.ElementInScheduleBuilder.AddUntracked(new ElementInSchedule { _Element = { Index = e }, _Schedule = { Index = schedule.Index } });
+            }
+            var basePath = b.Write(dir, "base.vim");
+
+            var p = new Doc("temp-view", "_VIM_EXPORT_1234");
+            p.AddBox(1, "door", 2, "B");
+            var partialPath = p.Write(dir, "partial.vim");
+
+            var outPath = Path.Combine(dir, "patched.vim");
+            VimPatchService.Patch(basePath, partialPath, outPath, new VimPatchOptions
+            {
+                ChangedUniqueIds = new HashSet<string> { "door" },
+                DeletedUniqueIds = new HashSet<string> { "old" },
+                UniqueIdAliases = new Dictionary<string, string> { { "temp-view", "view-all" } },
+            });
+
+            var dm = VimScene.LoadVim(outPath).DocumentModel;
+            var rows = Enumerable.Range(0, dm.NumElementInSchedule).Select(dm.GetElementInSchedule)
+                .Select(x => x.Schedule.Element.Name + ": " + x.Element.UniqueId).ToArray();
+            CollectionAssert.AreEquivalent(new[] { "Doors: door", "Doors: other", "Doors 2: door", "Doors 2: other" }, rows);
+            CollectionAssert.AreEquivalent(new[] { "Doors", "Doors 2" }, Enumerable.Range(0, dm.NumScheduleHeading).Select(i => dm.GetScheduleHeading(i).Value).ToArray());
+        }
+
+        /// <summary>
         /// A sync from another local file of the same central: its host document has another Title and PathName.
         /// Matched by title and path, every element of the partial was a new element next to the old one, which stayed
         /// stale (Sync to VIM, 2026-10-12); with <see cref="PatchDocumentMatch.HostAndLinkTitles"/> the host is the host.
