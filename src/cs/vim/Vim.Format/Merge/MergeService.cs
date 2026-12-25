@@ -165,6 +165,12 @@ namespace Vim.Format.Merge
             var meshCounts = vims.Select(v => v.Meshes.Count);
             var meshOffsets = meshCounts.ToIArray().PartialSums().DropLast();
 
+            // The design option shapes name their mesh in a plain column, which the merged entity tables do not offset.
+            var designOptionShapeMeshOffsets = vims
+                .SelectMany((vim, vimIndex) => Enumerable.Repeat(meshOffsets[vimIndex], vim.DocumentModel.NumDesignOptionShape))
+                .ToArray();
+            DesignOptionShapeMeshes.Renumber(db, (row, mesh) => mesh < 0 ? mesh : mesh + designOptionShapeMeshOffsets[row]);
+
             // Merge the instances
             progress?.Report("Merging instances");
             ct.ThrowIfCancellationRequested();

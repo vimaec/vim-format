@@ -1783,6 +1783,8 @@ export interface IDesignOption {
     index: number
     isPrimary?: boolean
     
+    designOptionSetIndex?: number
+    designOptionSet?: IDesignOptionSet
     elementIndex?: number
     element?: IElement
 }
@@ -1795,6 +1797,9 @@ export interface IDesignOptionTable {
     getIsPrimary(designOptionIndex: number): Promise<boolean | undefined>
     getAllIsPrimary(): Promise<boolean[] | undefined>
     
+    getDesignOptionSetIndex(designOptionIndex: number): Promise<number | undefined>
+    getAllDesignOptionSetIndex(): Promise<number[] | undefined>
+    getDesignOptionSet(designOptionIndex: number): Promise<IDesignOptionSet | undefined>
     getElementIndex(designOptionIndex: number): Promise<number | undefined>
     getAllElementIndex(): Promise<number[] | undefined>
     getElement(designOptionIndex: number): Promise<IElement | undefined>
@@ -1804,6 +1809,8 @@ export class DesignOption implements IDesignOption {
     index: number
     isPrimary?: boolean
     
+    designOptionSetIndex?: number
+    designOptionSet?: IDesignOptionSet
     elementIndex?: number
     element?: IElement
     
@@ -1813,6 +1820,7 @@ export class DesignOption implements IDesignOption {
         
         await Promise.all([
             table.getIsPrimary(index).then(v => result.isPrimary = v),
+            table.getDesignOptionSetIndex(index).then(v => result.designOptionSetIndex = v),
             table.getElementIndex(index).then(v => result.elementIndex = v),
         ])
         
@@ -1850,10 +1858,12 @@ export class DesignOptionTable implements IDesignOptionTable {
         const localTable = await this.entityTable.getLocal()
         
         let isPrimary: boolean[] | undefined
+        let designOptionSetIndex: number[] | undefined
         let elementIndex: number[] | undefined
         
         await Promise.all([
             (async () => { isPrimary = (await localTable.getBooleanArray("byte:IsPrimary")) })(),
+            (async () => { designOptionSetIndex = (await localTable.getNumberArray("index:Vim.DesignOptionSet:DesignOptionSet")) })(),
             (async () => { elementIndex = (await localTable.getNumberArray("index:Vim.Element:Element")) })(),
         ])
         
@@ -1864,6 +1874,7 @@ export class DesignOptionTable implements IDesignOptionTable {
             designOption.push({
                 index: i,
                 isPrimary: isPrimary ? isPrimary[i] : undefined,
+                designOptionSetIndex: designOptionSetIndex ? designOptionSetIndex[i] : undefined,
                 elementIndex: elementIndex ? elementIndex[i] : undefined
             })
         }
@@ -1877,6 +1888,24 @@ export class DesignOptionTable implements IDesignOptionTable {
     
     async getAllIsPrimary(): Promise<boolean[] | undefined> {
         return (await this.entityTable.getBooleanArray("byte:IsPrimary"))
+    }
+    
+    async getDesignOptionSetIndex(designOptionIndex: number): Promise<number | undefined> {
+        return await this.entityTable.getNumber(designOptionIndex, "index:Vim.DesignOptionSet:DesignOptionSet")
+    }
+    
+    async getAllDesignOptionSetIndex(): Promise<number[] | undefined> {
+        return await this.entityTable.getNumberArray("index:Vim.DesignOptionSet:DesignOptionSet")
+    }
+    
+    async getDesignOptionSet(designOptionIndex: number): Promise<IDesignOptionSet | undefined> {
+        const index = await this.getDesignOptionSetIndex(designOptionIndex)
+        
+        if (index === undefined) {
+            return undefined
+        }
+        
+        return await this.document.designOptionSet?.get(index)
     }
     
     async getElementIndex(designOptionIndex: number): Promise<number | undefined> {
@@ -1895,6 +1924,258 @@ export class DesignOptionTable implements IDesignOptionTable {
         }
         
         return await this.document.element?.get(index)
+    }
+    
+}
+
+export interface IDesignOptionSet {
+    index: number
+    
+    elementIndex?: number
+    element?: IElement
+}
+
+export interface IDesignOptionSetTable {
+    getCount(): Promise<number>
+    get(designOptionSetIndex: number): Promise<IDesignOptionSet>
+    getAll(): Promise<IDesignOptionSet[]>
+    
+    getElementIndex(designOptionSetIndex: number): Promise<number | undefined>
+    getAllElementIndex(): Promise<number[] | undefined>
+    getElement(designOptionSetIndex: number): Promise<IElement | undefined>
+}
+
+export class DesignOptionSet implements IDesignOptionSet {
+    index: number
+    
+    elementIndex?: number
+    element?: IElement
+    
+    static async createFromTable(table: IDesignOptionSetTable, index: number): Promise<IDesignOptionSet> {
+        let result = new DesignOptionSet()
+        result.index = index
+        
+        await Promise.all([
+            table.getElementIndex(index).then(v => result.elementIndex = v),
+        ])
+        
+        return result
+    }
+}
+
+export class DesignOptionSetTable implements IDesignOptionSetTable {
+    private document: VimDocument
+    private entityTable: EntityTable
+    
+    static async createFromDocument(document: VimDocument): Promise<IDesignOptionSetTable | undefined> {
+        const entity = await document.entities.getBfast("Vim.DesignOptionSet")
+        
+        if (!entity) {
+            return undefined
+        }
+        
+        let table = new DesignOptionSetTable()
+        table.document = document
+        table.entityTable = new EntityTable(entity, document.strings)
+        
+        return table
+    }
+    
+    getCount(): Promise<number> {
+        return this.entityTable.getCount()
+    }
+    
+    async get(designOptionSetIndex: number): Promise<IDesignOptionSet> {
+        return await DesignOptionSet.createFromTable(this, designOptionSetIndex)
+    }
+    
+    async getAll(): Promise<IDesignOptionSet[]> {
+        const localTable = await this.entityTable.getLocal()
+        
+        let elementIndex: number[] | undefined
+        
+        await Promise.all([
+            (async () => { elementIndex = (await localTable.getNumberArray("index:Vim.Element:Element")) })(),
+        ])
+        
+        let designOptionSet: IDesignOptionSet[] = []
+        
+        const rowCount = await this.getCount()
+        for (let i = 0; i < rowCount; i++) {
+            designOptionSet.push({
+                index: i,
+                elementIndex: elementIndex ? elementIndex[i] : undefined
+            })
+        }
+        
+        return designOptionSet
+    }
+    
+    async getElementIndex(designOptionSetIndex: number): Promise<number | undefined> {
+        return await this.entityTable.getNumber(designOptionSetIndex, "index:Vim.Element:Element")
+    }
+    
+    async getAllElementIndex(): Promise<number[] | undefined> {
+        return await this.entityTable.getNumberArray("index:Vim.Element:Element")
+    }
+    
+    async getElement(designOptionSetIndex: number): Promise<IElement | undefined> {
+        const index = await this.getElementIndex(designOptionSetIndex)
+        
+        if (index === undefined) {
+            return undefined
+        }
+        
+        return await this.document.element?.get(index)
+    }
+    
+}
+
+export interface IDesignOptionShape {
+    index: number
+    meshIndex?: number
+    
+    nodeIndex?: number
+    node?: INode
+    designOptionIndex?: number
+    designOption?: IDesignOption
+}
+
+export interface IDesignOptionShapeTable {
+    getCount(): Promise<number>
+    get(designOptionShapeIndex: number): Promise<IDesignOptionShape>
+    getAll(): Promise<IDesignOptionShape[]>
+    
+    getMeshIndex(designOptionShapeIndex: number): Promise<number | undefined>
+    getAllMeshIndex(): Promise<number[] | undefined>
+    
+    getNodeIndex(designOptionShapeIndex: number): Promise<number | undefined>
+    getAllNodeIndex(): Promise<number[] | undefined>
+    getNode(designOptionShapeIndex: number): Promise<INode | undefined>
+    getDesignOptionIndex(designOptionShapeIndex: number): Promise<number | undefined>
+    getAllDesignOptionIndex(): Promise<number[] | undefined>
+    getDesignOption(designOptionShapeIndex: number): Promise<IDesignOption | undefined>
+}
+
+export class DesignOptionShape implements IDesignOptionShape {
+    index: number
+    meshIndex?: number
+    
+    nodeIndex?: number
+    node?: INode
+    designOptionIndex?: number
+    designOption?: IDesignOption
+    
+    static async createFromTable(table: IDesignOptionShapeTable, index: number): Promise<IDesignOptionShape> {
+        let result = new DesignOptionShape()
+        result.index = index
+        
+        await Promise.all([
+            table.getMeshIndex(index).then(v => result.meshIndex = v),
+            table.getNodeIndex(index).then(v => result.nodeIndex = v),
+            table.getDesignOptionIndex(index).then(v => result.designOptionIndex = v),
+        ])
+        
+        return result
+    }
+}
+
+export class DesignOptionShapeTable implements IDesignOptionShapeTable {
+    private document: VimDocument
+    private entityTable: EntityTable
+    
+    static async createFromDocument(document: VimDocument): Promise<IDesignOptionShapeTable | undefined> {
+        const entity = await document.entities.getBfast("Vim.DesignOptionShape")
+        
+        if (!entity) {
+            return undefined
+        }
+        
+        let table = new DesignOptionShapeTable()
+        table.document = document
+        table.entityTable = new EntityTable(entity, document.strings)
+        
+        return table
+    }
+    
+    getCount(): Promise<number> {
+        return this.entityTable.getCount()
+    }
+    
+    async get(designOptionShapeIndex: number): Promise<IDesignOptionShape> {
+        return await DesignOptionShape.createFromTable(this, designOptionShapeIndex)
+    }
+    
+    async getAll(): Promise<IDesignOptionShape[]> {
+        const localTable = await this.entityTable.getLocal()
+        
+        let meshIndex: number[] | undefined
+        let nodeIndex: number[] | undefined
+        let designOptionIndex: number[] | undefined
+        
+        await Promise.all([
+            (async () => { meshIndex = (await localTable.getNumberArray("int:MeshIndex")) })(),
+            (async () => { nodeIndex = (await localTable.getNumberArray("index:Vim.Node:Node")) })(),
+            (async () => { designOptionIndex = (await localTable.getNumberArray("index:Vim.DesignOption:DesignOption")) })(),
+        ])
+        
+        let designOptionShape: IDesignOptionShape[] = []
+        
+        const rowCount = await this.getCount()
+        for (let i = 0; i < rowCount; i++) {
+            designOptionShape.push({
+                index: i,
+                meshIndex: meshIndex ? meshIndex[i] : undefined,
+                nodeIndex: nodeIndex ? nodeIndex[i] : undefined,
+                designOptionIndex: designOptionIndex ? designOptionIndex[i] : undefined
+            })
+        }
+        
+        return designOptionShape
+    }
+    
+    async getMeshIndex(designOptionShapeIndex: number): Promise<number | undefined> {
+        return (await this.entityTable.getNumber(designOptionShapeIndex, "int:MeshIndex"))
+    }
+    
+    async getAllMeshIndex(): Promise<number[] | undefined> {
+        return (await this.entityTable.getNumberArray("int:MeshIndex"))
+    }
+    
+    async getNodeIndex(designOptionShapeIndex: number): Promise<number | undefined> {
+        return await this.entityTable.getNumber(designOptionShapeIndex, "index:Vim.Node:Node")
+    }
+    
+    async getAllNodeIndex(): Promise<number[] | undefined> {
+        return await this.entityTable.getNumberArray("index:Vim.Node:Node")
+    }
+    
+    async getNode(designOptionShapeIndex: number): Promise<INode | undefined> {
+        const index = await this.getNodeIndex(designOptionShapeIndex)
+        
+        if (index === undefined) {
+            return undefined
+        }
+        
+        return await this.document.node?.get(index)
+    }
+    
+    async getDesignOptionIndex(designOptionShapeIndex: number): Promise<number | undefined> {
+        return await this.entityTable.getNumber(designOptionShapeIndex, "index:Vim.DesignOption:DesignOption")
+    }
+    
+    async getAllDesignOptionIndex(): Promise<number[] | undefined> {
+        return await this.entityTable.getNumberArray("index:Vim.DesignOption:DesignOption")
+    }
+    
+    async getDesignOption(designOptionShapeIndex: number): Promise<IDesignOption | undefined> {
+        const index = await this.getDesignOptionIndex(designOptionShapeIndex)
+        
+        if (index === undefined) {
+            return undefined
+        }
+        
+        return await this.document.designOption?.get(index)
     }
     
 }
@@ -25381,6 +25662,8 @@ export class VimDocument {
     assemblyInstance: IAssemblyInstanceTable | undefined
     group: IGroupTable | undefined
     designOption: IDesignOptionTable | undefined
+    designOptionSet: IDesignOptionSetTable | undefined
+    designOptionShape: IDesignOptionShapeTable | undefined
     level: ILevelTable | undefined
     phase: IPhaseTable | undefined
     room: IRoomTable | undefined
@@ -25495,6 +25778,8 @@ export class VimDocument {
         doc.assemblyInstance = await AssemblyInstanceTable.createFromDocument(doc)
         doc.group = await GroupTable.createFromDocument(doc)
         doc.designOption = await DesignOptionTable.createFromDocument(doc)
+        doc.designOptionSet = await DesignOptionSetTable.createFromDocument(doc)
+        doc.designOptionShape = await DesignOptionShapeTable.createFromDocument(doc)
         doc.level = await LevelTable.createFromDocument(doc)
         doc.phase = await PhaseTable.createFromDocument(doc)
         doc.room = await RoomTable.createFromDocument(doc)

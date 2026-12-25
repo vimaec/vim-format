@@ -30,6 +30,10 @@ namespace Vim
     class GroupTable;
     class DesignOption;
     class DesignOptionTable;
+    class DesignOptionSet;
+    class DesignOptionSetTable;
+    class DesignOptionShape;
+    class DesignOptionShapeTable;
     class Level;
     class LevelTable;
     class Phase;
@@ -219,6 +223,8 @@ namespace Vim
         AssemblyInstanceTable* mAssemblyInstance;
         GroupTable* mGroup;
         DesignOptionTable* mDesignOption;
+        DesignOptionSetTable* mDesignOptionSet;
+        DesignOptionShapeTable* mDesignOptionShape;
         LevelTable* mLevel;
         PhaseTable* mPhase;
         RoomTable* mRoom;
@@ -2711,6 +2717,8 @@ namespace Vim
         int mIndex;
         bool mIsPrimary;
         
+        int mDesignOptionSetIndex;
+        DesignOptionSet* mDesignOptionSet;
         int mElementIndex;
         Element* mElement;
         
@@ -2735,6 +2743,7 @@ namespace Vim
             DesignOption* designOption = new DesignOption();
             designOption->mIndex = designOptionIndex;
             designOption->mIsPrimary = GetIsPrimary(designOptionIndex);
+            designOption->mDesignOptionSetIndex = GetDesignOptionSetIndex(designOptionIndex);
             designOption->mElementIndex = GetElementIndex(designOptionIndex);
             return designOption;
         }
@@ -2742,6 +2751,7 @@ namespace Vim
         std::vector<DesignOption>* GetAll()
         {
             bool existsIsPrimary = mEntityTable.column_exists("byte:IsPrimary");
+            bool existsDesignOptionSet = mEntityTable.column_exists("index:Vim.DesignOptionSet:DesignOptionSet");
             bool existsElement = mEntityTable.column_exists("index:Vim.Element:Element");
             
             const auto count = GetCount();
@@ -2754,6 +2764,7 @@ namespace Vim
                 memcpy(isPrimaryData, mEntityTable.mDataColumns["byte:IsPrimary"].begin(), count * sizeof(bfast::byte));
             }
             
+            const std::vector<int>& designOptionSetData = mEntityTable.column_exists("index:Vim.DesignOptionSet:DesignOptionSet") ? mEntityTable.mIndexColumns["index:Vim.DesignOptionSet:DesignOptionSet"] : std::vector<int>();
             const std::vector<int>& elementData = mEntityTable.column_exists("index:Vim.Element:Element") ? mEntityTable.mIndexColumns["index:Vim.Element:Element"] : std::vector<int>();
             
             for (int i = 0; i < count; ++i)
@@ -2762,6 +2773,7 @@ namespace Vim
                 entity.mIndex = i;
                 if (existsIsPrimary)
                     entity.mIsPrimary = isPrimaryData[i];
+                entity.mDesignOptionSetIndex = existsDesignOptionSet ? designOptionSetData[i] : -1;
                 entity.mElementIndex = existsElement ? elementData[i] : -1;
                 designOption->push_back(entity);
             }
@@ -2799,6 +2811,18 @@ namespace Vim
             return result;
         }
         
+        int GetDesignOptionSetIndex(int designOptionIndex)
+        {
+            if (!mEntityTable.column_exists("index:Vim.DesignOptionSet:DesignOptionSet")) {
+                return -1;
+            }
+            
+            if (designOptionIndex < 0 || designOptionIndex >= GetCount())
+                return -1;
+            
+            return mEntityTable.mIndexColumns["index:Vim.DesignOptionSet:DesignOptionSet"][designOptionIndex];
+        }
+        
         int GetElementIndex(int designOptionIndex)
         {
             if (!mEntityTable.column_exists("index:Vim.Element:Element")) {
@@ -2819,6 +2843,216 @@ namespace Vim
             return {};
         
         return new DesignOptionTable(scene.mEntityTables["Vim.DesignOption"], scene.mStrings);
+    }
+    
+    class DesignOptionSet
+    {
+    public:
+        int mIndex;
+        
+        int mElementIndex;
+        Element* mElement;
+        
+        DesignOptionSet() {}
+    };
+    
+    class DesignOptionSetTable
+    {
+        EntityTable& mEntityTable;
+        std::vector<const bfast::byte*>& mStrings;
+    public:
+        DesignOptionSetTable(EntityTable& entityTable, std::vector<const bfast::byte*>& strings):
+            mEntityTable(entityTable), mStrings(strings) {}
+        
+        size_t GetCount()
+        {
+            return mEntityTable.get_count();
+        }
+        
+        DesignOptionSet* Get(int designOptionSetIndex)
+        {
+            DesignOptionSet* designOptionSet = new DesignOptionSet();
+            designOptionSet->mIndex = designOptionSetIndex;
+            designOptionSet->mElementIndex = GetElementIndex(designOptionSetIndex);
+            return designOptionSet;
+        }
+        
+        std::vector<DesignOptionSet>* GetAll()
+        {
+            bool existsElement = mEntityTable.column_exists("index:Vim.Element:Element");
+            
+            const auto count = GetCount();
+            
+            std::vector<DesignOptionSet>* designOptionSet = new std::vector<DesignOptionSet>();
+            designOptionSet->reserve(count);
+            
+            const std::vector<int>& elementData = mEntityTable.column_exists("index:Vim.Element:Element") ? mEntityTable.mIndexColumns["index:Vim.Element:Element"] : std::vector<int>();
+            
+            for (int i = 0; i < count; ++i)
+            {
+                DesignOptionSet entity;
+                entity.mIndex = i;
+                entity.mElementIndex = existsElement ? elementData[i] : -1;
+                designOptionSet->push_back(entity);
+            }
+            
+            return designOptionSet;
+        }
+        
+        int GetElementIndex(int designOptionSetIndex)
+        {
+            if (!mEntityTable.column_exists("index:Vim.Element:Element")) {
+                return -1;
+            }
+            
+            if (designOptionSetIndex < 0 || designOptionSetIndex >= GetCount())
+                return -1;
+            
+            return mEntityTable.mIndexColumns["index:Vim.Element:Element"][designOptionSetIndex];
+        }
+        
+    };
+    
+    static DesignOptionSetTable* GetDesignOptionSetTable(Scene& scene)
+    {
+        if (scene.mEntityTables.find("Vim.DesignOptionSet") == scene.mEntityTables.end())
+            return {};
+        
+        return new DesignOptionSetTable(scene.mEntityTables["Vim.DesignOptionSet"], scene.mStrings);
+    }
+    
+    class DesignOptionShape
+    {
+    public:
+        int mIndex;
+        int mMeshIndex;
+        
+        int mNodeIndex;
+        Node* mNode;
+        int mDesignOptionIndex;
+        DesignOption* mDesignOption;
+        
+        DesignOptionShape() {}
+    };
+    
+    class DesignOptionShapeTable
+    {
+        EntityTable& mEntityTable;
+        std::vector<const bfast::byte*>& mStrings;
+    public:
+        DesignOptionShapeTable(EntityTable& entityTable, std::vector<const bfast::byte*>& strings):
+            mEntityTable(entityTable), mStrings(strings) {}
+        
+        size_t GetCount()
+        {
+            return mEntityTable.get_count();
+        }
+        
+        DesignOptionShape* Get(int designOptionShapeIndex)
+        {
+            DesignOptionShape* designOptionShape = new DesignOptionShape();
+            designOptionShape->mIndex = designOptionShapeIndex;
+            designOptionShape->mMeshIndex = GetMeshIndex(designOptionShapeIndex);
+            designOptionShape->mNodeIndex = GetNodeIndex(designOptionShapeIndex);
+            designOptionShape->mDesignOptionIndex = GetDesignOptionIndex(designOptionShapeIndex);
+            return designOptionShape;
+        }
+        
+        std::vector<DesignOptionShape>* GetAll()
+        {
+            bool existsMeshIndex = mEntityTable.column_exists("int:MeshIndex");
+            bool existsNode = mEntityTable.column_exists("index:Vim.Node:Node");
+            bool existsDesignOption = mEntityTable.column_exists("index:Vim.DesignOption:DesignOption");
+            
+            const auto count = GetCount();
+            
+            std::vector<DesignOptionShape>* designOptionShape = new std::vector<DesignOptionShape>();
+            designOptionShape->reserve(count);
+            
+            int* meshIndexData = new int[count];
+            if (mEntityTable.column_exists("int:MeshIndex")) {
+                memcpy(meshIndexData, mEntityTable.mDataColumns["int:MeshIndex"].begin(), count * sizeof(int));
+            }
+            
+            const std::vector<int>& nodeData = mEntityTable.column_exists("index:Vim.Node:Node") ? mEntityTable.mIndexColumns["index:Vim.Node:Node"] : std::vector<int>();
+            const std::vector<int>& designOptionData = mEntityTable.column_exists("index:Vim.DesignOption:DesignOption") ? mEntityTable.mIndexColumns["index:Vim.DesignOption:DesignOption"] : std::vector<int>();
+            
+            for (int i = 0; i < count; ++i)
+            {
+                DesignOptionShape entity;
+                entity.mIndex = i;
+                if (existsMeshIndex)
+                    entity.mMeshIndex = meshIndexData[i];
+                entity.mNodeIndex = existsNode ? nodeData[i] : -1;
+                entity.mDesignOptionIndex = existsDesignOption ? designOptionData[i] : -1;
+                designOptionShape->push_back(entity);
+            }
+            
+            delete[] meshIndexData;
+            
+            return designOptionShape;
+        }
+        
+        int GetMeshIndex(int designOptionShapeIndex)
+        {
+            if (designOptionShapeIndex < 0 || designOptionShapeIndex >= GetCount())
+                return {};
+            
+            if (mEntityTable.column_exists("int:MeshIndex")) {
+                return *reinterpret_cast<int*>(const_cast<bfast::byte*>(mEntityTable.mDataColumns["int:MeshIndex"].begin() + designOptionShapeIndex * sizeof(int)));
+            }
+            
+            return {};
+        }
+        
+        std::vector<int>* GetAllMeshIndex()
+        {
+            const auto count = GetCount();
+            
+            int* meshIndexData = new int[count];
+            if (mEntityTable.column_exists("int:MeshIndex")) {
+                memcpy(meshIndexData, mEntityTable.mDataColumns["int:MeshIndex"].begin(), count * sizeof(int));
+            }
+            
+            std::vector<int>* result = new std::vector<int>(meshIndexData, meshIndexData + count);
+            
+            delete[] meshIndexData;
+            
+            return result;
+        }
+        
+        int GetNodeIndex(int designOptionShapeIndex)
+        {
+            if (!mEntityTable.column_exists("index:Vim.Node:Node")) {
+                return -1;
+            }
+            
+            if (designOptionShapeIndex < 0 || designOptionShapeIndex >= GetCount())
+                return -1;
+            
+            return mEntityTable.mIndexColumns["index:Vim.Node:Node"][designOptionShapeIndex];
+        }
+        
+        int GetDesignOptionIndex(int designOptionShapeIndex)
+        {
+            if (!mEntityTable.column_exists("index:Vim.DesignOption:DesignOption")) {
+                return -1;
+            }
+            
+            if (designOptionShapeIndex < 0 || designOptionShapeIndex >= GetCount())
+                return -1;
+            
+            return mEntityTable.mIndexColumns["index:Vim.DesignOption:DesignOption"][designOptionShapeIndex];
+        }
+        
+    };
+    
+    static DesignOptionShapeTable* GetDesignOptionShapeTable(Scene& scene)
+    {
+        if (scene.mEntityTables.find("Vim.DesignOptionShape") == scene.mEntityTables.end())
+            return {};
+        
+        return new DesignOptionShapeTable(scene.mEntityTables["Vim.DesignOptionShape"], scene.mStrings);
     }
     
     class Level
@@ -38581,6 +38815,8 @@ namespace Vim
         mAssemblyInstance = GetAssemblyInstanceTable(scene);
         mGroup = GetGroupTable(scene);
         mDesignOption = GetDesignOptionTable(scene);
+        mDesignOptionSet = GetDesignOptionSetTable(scene);
+        mDesignOptionShape = GetDesignOptionShapeTable(scene);
         mLevel = GetLevelTable(scene);
         mPhase = GetPhaseTable(scene);
         mRoom = GetRoomTable(scene);
@@ -38682,6 +38918,8 @@ namespace Vim
         delete mAssemblyInstance;
         delete mGroup;
         delete mDesignOption;
+        delete mDesignOptionSet;
+        delete mDesignOptionShape;
         delete mLevel;
         delete mPhase;
         delete mRoom;

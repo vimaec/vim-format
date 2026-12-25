@@ -196,6 +196,7 @@ namespace Vim.Format.Merge
         private static readonly HashSet<string> OwnerChainedTables = new HashSet<string>
         {
             TableNames.ScheduleColumn, TableNames.ScheduleCell, TableNames.ScheduleHeading, TableNames.CompoundStructureLayer,
+            TableNames.DesignOptionShape,
         };
 
         /// <summary>

@@ -331,7 +331,9 @@ namespace Vim.Format.Merge
             }
             stats.Materials = db.Materials.Count;
 
-            // Meshes used by the written instances, in source order (source 0 first, then the others).
+            // Meshes used by the written instances and design option shapes, in source order (source 0 first, then the others).
+            plans.TryGetValue(TableNames.DesignOptionShape, out var optionShapePlan);
+            var optionShapeMeshes = sources.Select(s => DesignOptionShapeMeshes.Read(s).Select(p => p.Mesh).ToArray()).ToArray();
             var meshMaps = new int[sources.Count][];
             var hashToMeshes = dedupe ? new Dictionary<ulong, List<int>>() : null;
             for (var s = 0; s < sources.Count; ++s)
@@ -345,6 +347,15 @@ namespace Vim.Format.Merge
                         if (nodePlan.Source[i] != s) continue;
                         var r = nodePlan.Row[i];
                         var mesh = r < g.InstanceMeshes.Length ? g.InstanceMeshes[r] : -1;
+                        if (mesh >= 0 && mesh < used.Length) used[mesh] = true;
+                    }
+                }
+                if (optionShapePlan != null)
+                {
+                    for (var i = 0; i < optionShapePlan.Count; ++i)
+                    {
+                        if (optionShapePlan.Source[i] != s) continue;
+                        var mesh = optionShapeMeshes[s][optionShapePlan.Row[i]];
                         if (mesh >= 0 && mesh < used.Length) used[mesh] = true;
                     }
                 }
@@ -378,6 +389,17 @@ namespace Vim.Format.Merge
                     if (s == 0) stats.MeshesFromSource0++; else stats.MeshesFromOtherSources++;
                 }
                 meshMaps[s] = map;
+            }
+
+            // Design option shapes: the column follows the meshes.
+            if (optionShapePlan != null)
+            {
+                DesignOptionShapeMeshes.Renumber(db, (i, _) =>
+                {
+                    var s = optionShapePlan.Source[i];
+                    var mesh = optionShapeMeshes[s][optionShapePlan.Row[i]];
+                    return mesh < 0 || mesh >= meshMaps[s].Length ? -1 : meshMaps[s][mesh];
+                });
             }
 
             // Instances: one per Node row, in Node order.

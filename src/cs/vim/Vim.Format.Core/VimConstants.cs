@@ -61,6 +61,8 @@ namespace Vim.Format
         public const string Camera = "Vim.Camera";
         public const string Workset = "Vim.Workset";
         public const string DesignOption = "Vim.DesignOption";
+        public const string DesignOptionSet = "Vim.DesignOptionSet";
+        public const string DesignOptionShape = "Vim.DesignOptionShape";
         public const string AssemblyInstance = "Vim.AssemblyInstance";
         public const string Group = "Vim.Group";
         public const string BimDocument = "Vim.BimDocument";

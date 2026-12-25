@@ -91,6 +91,10 @@ namespace Vim.Format.Merge
             var instanceMeshes = g?.InstanceMeshes?.ToArray() ?? Array.Empty<int>();
             var meshSubmeshOffsets = g?.MeshSubmeshOffset?.ToArray() ?? Array.Empty<int>();
             var submeshMaterials = g?.SubmeshMaterials?.ToArray() ?? Array.Empty<int>();
+            // The instance of a design option shape has no mesh: its row names it.
+            foreach (var (node, mesh) in DesignOptionShapeMeshes.Read(src))
+                if (node >= 0 && node < instanceMeshes.Length)
+                    instanceMeshes[node] = mesh;
 
             while (work.Count > 0)
             {
@@ -121,7 +125,7 @@ namespace Vim.Format.Merge
 
             // Associations (and rows owned through their first relation) whose ends are all written.
             var assoc = tables.Where(t => !src.IsElementOwned(t) && t != TableNames.Element
-                && (AssociationTableName.IsMatch(t) || t == TableNames.ScheduleColumn || t == TableNames.ScheduleCell || t == TableNames.ScheduleHeading || t == TableNames.CompoundStructureLayer)).ToArray();
+                && (AssociationTableName.IsMatch(t) || t == TableNames.ScheduleColumn || t == TableNames.ScheduleCell || t == TableNames.ScheduleHeading || t == TableNames.CompoundStructureLayer || t == TableNames.DesignOptionShape)).ToArray();
             bool changed;
             do
             {

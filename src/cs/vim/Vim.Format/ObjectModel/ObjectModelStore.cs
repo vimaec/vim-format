@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
+using Vim.G3d;
 using Vim.Math3d;
 
 namespace Vim.Format.ObjectModel
@@ -74,7 +75,31 @@ namespace Vim.Format.ObjectModel
             };
 
         /// <summary>
-        /// Mutates the Meshes and Instances to remove any meshes which are not referenced by at least one instance.
+        /// Adds a shape of a design option the exported view does not show: a node whose instance has no mesh, and the row which
+        /// names its mesh. Call after the ordinary nodes, so that theirs keep their indices.
+        /// </summary>
+        public DesignOptionShape AddDesignOptionShape(int elementIndex, int designOptionIndex, Matrix4x4 transform, int meshIndex)
+        {
+            var node = ObjectModelBuilder.NodeBuilder.AddUntracked(new Node { _Element = { Index = elementIndex } });
+            Instances.Add(new DocumentBuilder.Instance
+            {
+                Transform = transform,
+                MeshIndex = -1,
+                ParentIndex = -1,
+                InstanceFlags = InstanceFlags.None,
+            });
+            Debug.Assert(node.Index == Instances.Count - 1, "Nodes and instances must be aligned");
+            return ObjectModelBuilder.DesignOptionShapeBuilder.AddUntracked(new DesignOptionShape
+            {
+                MeshIndex = meshIndex,
+                _Node = { Index = node.Index },
+                _DesignOption = { Index = designOptionIndex },
+            });
+        }
+
+        /// <summary>
+        /// Mutates the Meshes, the Instances and the DesignOptionShapes to remove any meshes which are not referenced by at least
+        /// one instance or design option shape.
         /// </summary>
         public ObjectModelStore TrimOrphanMeshes()
         {
@@ -104,6 +129,14 @@ namespace Vim.Format.ObjectModel
                 meshIsReferenced[instance.MeshIndex] = true;
             }
 
+            // The instances of these have no mesh.
+            var designOptionShapes = ObjectModelBuilder.DesignOptionShapeBuilder.Entities;
+            foreach (var shape in designOptionShapes)
+            {
+                if (shape.MeshIndex > nullMeshIndex)
+                    meshIsReferenced[shape.MeshIndex] = true;
+            }
+
             // Early exit if all meshes are referenced.
             if (meshIsReferenced.All(isReferenced => isReferenced))
                 return this;
@@ -130,6 +163,12 @@ namespace Vim.Format.ObjectModel
 
                 instance.MeshIndex = nextMeshIndices[instance.MeshIndex];
                 Debug.Assert(instance.MeshIndex > nullMeshIndex, $"Invalid instance mesh index ({instance.MeshIndex})");
+            }
+
+            foreach (var shape in designOptionShapes)
+            {
+                if (shape.MeshIndex > nullMeshIndex)
+                    shape.MeshIndex = nextMeshIndices[shape.MeshIndex];
             }
 
             return this;

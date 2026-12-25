@@ -110,8 +110,22 @@ namespace Vim.Format
                 }
             }
 
+            // The instance of a design option shape has no mesh: its row names it.
+            var designOptionShapes = DesignOptionShapeMeshes.Read(vim.DocumentModel);
+
             // Filter the meshes we want to keep
             var meshesToKeep = new List<IMesh>();
+            var designOptionShapesToKeep = new List<int>();
+            var oldToNewDesignOptionShapeIndex = new Dictionary<int, int>();
+            for (var i = 0; i < designOptionShapes.Length; ++i)
+            {
+                var mesh = vim.Meshes.ElementAtOrDefault(designOptionShapes[i].Mesh);
+                if (!oldNodeIndexToNewNodeIndex.ContainsKey(designOptionShapes[i].Node) || mesh == null || !(meshFilter?.Invoke(mesh) ?? true))
+                    continue;
+
+                oldToNewDesignOptionShapeIndex.Add(i, designOptionShapesToKeep.Count);
+                designOptionShapesToKeep.Add(i);
+            }
             foreach (var node in nodesToKeep)
             {
                 var mesh = node.GetMesh();
@@ -121,6 +135,9 @@ namespace Vim.Format
                 if (meshFilter?.Invoke(mesh) ?? true)
                     meshesToKeep.Add(mesh);
             }
+
+            // After the ordinary ones, whose order stays as it is without design option shapes.
+            meshesToKeep.AddRange(designOptionShapesToKeep.Select(i => vim.Meshes[designOptionShapes[i].Mesh]));
 
             var meshLookup = new Dictionary<IMesh, IMesh>();
             var meshIndices = new IndexedSet<IMesh>();
@@ -167,7 +184,10 @@ namespace Vim.Format
                 oldNodeIndexToNewNodeIndex
             );
             var entityRemaps = EntityRemap.GetEntityRemaps(vim, nodeEntityRemap, nodeElementIndicesToKeep);
+            entityRemaps[TableNames.DesignOptionShape] = new EntityRemap(
+                TableNames.DesignOptionShape, designOptionShapesToKeep, oldToNewDesignOptionShapeIndex);
             StoreTransformedEntityTables(vim.Document, db, entityRemaps);
+            DesignOptionShapeMeshes.Renumber(db, (_, mesh) => meshIndices.GetOrDefaultAllowNulls(meshLookup.GetOrDefaultAllowNulls(vim.Meshes[mesh]), -1));
 
             // Add the nodes
             foreach (var node in nodesToKeep)

@@ -324,10 +324,13 @@ namespace Vim.Format.ObjectModel {
     // AUTO-GENERATED
     public partial class DesignOption
     {
+        public Vim.Format.ObjectModel.DesignOptionSet DesignOptionSet => _DesignOptionSet?.Value;
+        public int DesignOptionSetIndex => _DesignOptionSet?.Index ?? EntityRelation.None;
         public Vim.Format.ObjectModel.Element Element => _Element?.Value;
         public int ElementIndex => _Element?.Index ?? EntityRelation.None;
         public DesignOption()
         {
+            _DesignOptionSet = new Relation<Vim.Format.ObjectModel.DesignOptionSet>();
             _Element = new Relation<Vim.Format.ObjectModel.Element>();
         }
         
@@ -338,7 +341,71 @@ namespace Vim.Format.ObjectModel {
                 var fieldsAreEqual =
                     (Index == other.Index) &&
                     (IsPrimary == other.IsPrimary) &&
+                    (_DesignOptionSet?.Index == other._DesignOptionSet?.Index) &&
                     (_Element?.Index == other._Element?.Index);
+                if (!fieldsAreEqual)
+                {
+                    return false;
+                }
+                
+                return true;
+            }
+            return false;
+        }
+        
+    } // end of class
+    
+    // AUTO-GENERATED
+    public partial class DesignOptionSet
+    {
+        public Vim.Format.ObjectModel.Element Element => _Element?.Value;
+        public int ElementIndex => _Element?.Index ?? EntityRelation.None;
+        public DesignOptionSet()
+        {
+            _Element = new Relation<Vim.Format.ObjectModel.Element>();
+        }
+        
+        public override bool FieldsAreEqual(object obj)
+        {
+            if ((obj is DesignOptionSet other))
+            {
+                var fieldsAreEqual =
+                    (Index == other.Index) &&
+                    (_Element?.Index == other._Element?.Index);
+                if (!fieldsAreEqual)
+                {
+                    return false;
+                }
+                
+                return true;
+            }
+            return false;
+        }
+        
+    } // end of class
+    
+    // AUTO-GENERATED
+    public partial class DesignOptionShape
+    {
+        public Vim.Format.ObjectModel.Node Node => _Node?.Value;
+        public int NodeIndex => _Node?.Index ?? EntityRelation.None;
+        public Vim.Format.ObjectModel.DesignOption DesignOption => _DesignOption?.Value;
+        public int DesignOptionIndex => _DesignOption?.Index ?? EntityRelation.None;
+        public DesignOptionShape()
+        {
+            _Node = new Relation<Vim.Format.ObjectModel.Node>();
+            _DesignOption = new Relation<Vim.Format.ObjectModel.DesignOption>();
+        }
+        
+        public override bool FieldsAreEqual(object obj)
+        {
+            if ((obj is DesignOptionShape other))
+            {
+                var fieldsAreEqual =
+                    (Index == other.Index) &&
+                    (MeshIndex == other.MeshIndex) &&
+                    (_Node?.Index == other._Node?.Index) &&
+                    (_DesignOption?.Index == other._DesignOption?.Index);
                 if (!fieldsAreEqual)
                 {
                     return false;
@@ -4349,6 +4416,8 @@ namespace Vim.Format.ObjectModel {
         
         public IArray<Boolean> DesignOptionIsPrimary { get; }
         public Boolean GetDesignOptionIsPrimary(int index, Boolean defaultValue = default) => DesignOptionIsPrimary?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<int> DesignOptionDesignOptionSetIndex { get; }
+        public int GetDesignOptionDesignOptionSetIndex(int index) => DesignOptionDesignOptionSetIndex?.ElementAtOrDefault(index, EntityRelation.None) ?? EntityRelation.None;
         public IArray<int> DesignOptionElementIndex { get; }
         public int GetDesignOptionElementIndex(int index) => DesignOptionElementIndex?.ElementAtOrDefault(index, EntityRelation.None) ?? EntityRelation.None;
         public int NumDesignOption => DesignOptionEntityTable?.NumRows ?? 0;
@@ -4360,7 +4429,52 @@ namespace Vim.Format.ObjectModel {
             r.Document = Document;
             r.Index = n;
             r.IsPrimary = DesignOptionIsPrimary.ElementAtOrDefault(n);
+            r._DesignOptionSet = new Relation<Vim.Format.ObjectModel.DesignOptionSet>(GetDesignOptionDesignOptionSetIndex(n), GetDesignOptionSet);
             r._Element = new Relation<Vim.Format.ObjectModel.Element>(GetDesignOptionElementIndex(n), GetElement);
+            return r;
+        }
+        
+        
+        // DesignOptionSet
+        
+        public EntityTable DesignOptionSetEntityTable { get; }
+        
+        public IArray<int> DesignOptionSetElementIndex { get; }
+        public int GetDesignOptionSetElementIndex(int index) => DesignOptionSetElementIndex?.ElementAtOrDefault(index, EntityRelation.None) ?? EntityRelation.None;
+        public int NumDesignOptionSet => DesignOptionSetEntityTable?.NumRows ?? 0;
+        public IArray<DesignOptionSet> DesignOptionSetList { get; }
+        public DesignOptionSet GetDesignOptionSet(int n)
+        {
+            if (n < 0) return null;
+            var r = new DesignOptionSet();
+            r.Document = Document;
+            r.Index = n;
+            r._Element = new Relation<Vim.Format.ObjectModel.Element>(GetDesignOptionSetElementIndex(n), GetElement);
+            return r;
+        }
+        
+        
+        // DesignOptionShape
+        
+        public EntityTable DesignOptionShapeEntityTable { get; }
+        
+        public IArray<Int32> DesignOptionShapeMeshIndex { get; }
+        public Int32 GetDesignOptionShapeMeshIndex(int index, Int32 defaultValue = default) => DesignOptionShapeMeshIndex?.ElementAtOrDefault(index, defaultValue) ?? defaultValue;
+        public IArray<int> DesignOptionShapeNodeIndex { get; }
+        public int GetDesignOptionShapeNodeIndex(int index) => DesignOptionShapeNodeIndex?.ElementAtOrDefault(index, EntityRelation.None) ?? EntityRelation.None;
+        public IArray<int> DesignOptionShapeDesignOptionIndex { get; }
+        public int GetDesignOptionShapeDesignOptionIndex(int index) => DesignOptionShapeDesignOptionIndex?.ElementAtOrDefault(index, EntityRelation.None) ?? EntityRelation.None;
+        public int NumDesignOptionShape => DesignOptionShapeEntityTable?.NumRows ?? 0;
+        public IArray<DesignOptionShape> DesignOptionShapeList { get; }
+        public DesignOptionShape GetDesignOptionShape(int n)
+        {
+            if (n < 0) return null;
+            var r = new DesignOptionShape();
+            r.Document = Document;
+            r.Index = n;
+            r.MeshIndex = DesignOptionShapeMeshIndex.ElementAtOrDefault(n);
+            r._Node = new Relation<Vim.Format.ObjectModel.Node>(GetDesignOptionShapeNodeIndex(n), GetNode);
+            r._DesignOption = new Relation<Vim.Format.ObjectModel.DesignOption>(GetDesignOptionShapeDesignOptionIndex(n), GetDesignOption);
             return r;
         }
         
@@ -8480,6 +8594,8 @@ namespace Vim.Format.ObjectModel {
             {"Vim.AssemblyInstance", AssemblyInstanceList.ToEnumerable()},
             {"Vim.Group", GroupList.ToEnumerable()},
             {"Vim.DesignOption", DesignOptionList.ToEnumerable()},
+            {"Vim.DesignOptionSet", DesignOptionSetList.ToEnumerable()},
+            {"Vim.DesignOptionShape", DesignOptionShapeList.ToEnumerable()},
             {"Vim.Level", LevelList.ToEnumerable()},
             {"Vim.Phase", PhaseList.ToEnumerable()},
             {"Vim.Room", RoomList.ToEnumerable()},
@@ -8581,6 +8697,8 @@ namespace Vim.Format.ObjectModel {
             {"Vim.AssemblyInstance", typeof(AssemblyInstance)},
             {"Vim.Group", typeof(Group)},
             {"Vim.DesignOption", typeof(DesignOption)},
+            {"Vim.DesignOptionSet", typeof(DesignOptionSet)},
+            {"Vim.DesignOptionShape", typeof(DesignOptionShape)},
             {"Vim.Level", typeof(Level)},
             {"Vim.Phase", typeof(Phase)},
             {"Vim.Room", typeof(Room)},
@@ -8684,6 +8802,8 @@ namespace Vim.Format.ObjectModel {
             AssemblyInstanceEntityTable = Document.GetTable("Vim.AssemblyInstance");
             GroupEntityTable = Document.GetTable("Vim.Group");
             DesignOptionEntityTable = Document.GetTable("Vim.DesignOption");
+            DesignOptionSetEntityTable = Document.GetTable("Vim.DesignOptionSet");
+            DesignOptionShapeEntityTable = Document.GetTable("Vim.DesignOptionShape");
             LevelEntityTable = Document.GetTable("Vim.Level");
             PhaseEntityTable = Document.GetTable("Vim.Phase");
             RoomEntityTable = Document.GetTable("Vim.Room");
@@ -8818,6 +8938,7 @@ namespace Vim.Format.ObjectModel {
             GroupPosition_Y = GroupEntityTable?.GetDataColumnValues<Single>("float:Position.Y") ?? Array.Empty<Single>().ToIArray();
             GroupPosition_Z = GroupEntityTable?.GetDataColumnValues<Single>("float:Position.Z") ?? Array.Empty<Single>().ToIArray();
             DesignOptionIsPrimary = DesignOptionEntityTable?.GetDataColumnValues<Boolean>("byte:IsPrimary") ?? Array.Empty<Boolean>().ToIArray();
+            DesignOptionShapeMeshIndex = DesignOptionShapeEntityTable?.GetDataColumnValues<Int32>("int:MeshIndex") ?? Array.Empty<Int32>().ToIArray();
             LevelElevation = LevelEntityTable?.GetDataColumnValues<Double>("double:Elevation") ?? Array.Empty<Double>().ToIArray();
             LevelProjectElevation = LevelEntityTable?.GetDataColumnValues<Double>("double:ProjectElevation") ?? Array.Empty<Double>().ToIArray();
             RoomBaseOffset = RoomEntityTable?.GetDataColumnValues<Double>("double:BaseOffset") ?? Array.Empty<Double>().ToIArray();
@@ -9542,7 +9663,11 @@ namespace Vim.Format.ObjectModel {
             WorksetBimDocumentIndex = WorksetEntityTable?.GetIndexColumnValues("index:Vim.BimDocument:BimDocument") ?? Array.Empty<int>().ToIArray();
             AssemblyInstanceElementIndex = AssemblyInstanceEntityTable?.GetIndexColumnValues("index:Vim.Element:Element") ?? Array.Empty<int>().ToIArray();
             GroupElementIndex = GroupEntityTable?.GetIndexColumnValues("index:Vim.Element:Element") ?? Array.Empty<int>().ToIArray();
+            DesignOptionDesignOptionSetIndex = DesignOptionEntityTable?.GetIndexColumnValues("index:Vim.DesignOptionSet:DesignOptionSet") ?? Array.Empty<int>().ToIArray();
             DesignOptionElementIndex = DesignOptionEntityTable?.GetIndexColumnValues("index:Vim.Element:Element") ?? Array.Empty<int>().ToIArray();
+            DesignOptionSetElementIndex = DesignOptionSetEntityTable?.GetIndexColumnValues("index:Vim.Element:Element") ?? Array.Empty<int>().ToIArray();
+            DesignOptionShapeNodeIndex = DesignOptionShapeEntityTable?.GetIndexColumnValues("index:Vim.Node:Node") ?? Array.Empty<int>().ToIArray();
+            DesignOptionShapeDesignOptionIndex = DesignOptionShapeEntityTable?.GetIndexColumnValues("index:Vim.DesignOption:DesignOption") ?? Array.Empty<int>().ToIArray();
             LevelFamilyTypeIndex = LevelEntityTable?.GetIndexColumnValues("index:Vim.FamilyType:FamilyType") ?? Array.Empty<int>().ToIArray();
             LevelBuildingIndex = LevelEntityTable?.GetIndexColumnValues("index:Vim.Building:Building") ?? Array.Empty<int>().ToIArray();
             LevelElementIndex = LevelEntityTable?.GetIndexColumnValues("index:Vim.Element:Element") ?? Array.Empty<int>().ToIArray();
@@ -9748,6 +9873,8 @@ namespace Vim.Format.ObjectModel {
             AssemblyInstanceList = NumAssemblyInstance.Select(i => GetAssemblyInstance(i));
             GroupList = NumGroup.Select(i => GetGroup(i));
             DesignOptionList = NumDesignOption.Select(i => GetDesignOption(i));
+            DesignOptionSetList = NumDesignOptionSet.Select(i => GetDesignOptionSet(i));
+            DesignOptionShapeList = NumDesignOptionShape.Select(i => GetDesignOptionShape(i));
             LevelList = NumLevel.Select(i => GetLevel(i));
             PhaseList = NumPhase.Select(i => GetPhase(i));
             RoomList = NumRoom.Select(i => GetRoom(i));
@@ -9872,6 +9999,8 @@ namespace Vim.Format.ObjectModel {
             Tables[TableNames.AssemblyInstance] = AssemblyInstanceTable = new AssemblyInstanceTable(GetSerializableTableOrEmpty(TableNames.AssemblyInstance), stringTable, this);
             Tables[TableNames.Group] = GroupTable = new GroupTable(GetSerializableTableOrEmpty(TableNames.Group), stringTable, this);
             Tables[TableNames.DesignOption] = DesignOptionTable = new DesignOptionTable(GetSerializableTableOrEmpty(TableNames.DesignOption), stringTable, this);
+            Tables[TableNames.DesignOptionSet] = DesignOptionSetTable = new DesignOptionSetTable(GetSerializableTableOrEmpty(TableNames.DesignOptionSet), stringTable, this);
+            Tables[TableNames.DesignOptionShape] = DesignOptionShapeTable = new DesignOptionShapeTable(GetSerializableTableOrEmpty(TableNames.DesignOptionShape), stringTable, this);
             Tables[TableNames.Level] = LevelTable = new LevelTable(GetSerializableTableOrEmpty(TableNames.Level), stringTable, this);
             Tables[TableNames.Phase] = PhaseTable = new PhaseTable(GetSerializableTableOrEmpty(TableNames.Phase), stringTable, this);
             Tables[TableNames.Room] = RoomTable = new RoomTable(GetSerializableTableOrEmpty(TableNames.Room), stringTable, this);
@@ -9984,6 +10113,10 @@ namespace Vim.Format.ObjectModel {
         public Group GetGroup(int index) => GroupTable?.Get(index);
         public DesignOptionTable DesignOptionTable { get; } // can be null
         public DesignOption GetDesignOption(int index) => DesignOptionTable?.Get(index);
+        public DesignOptionSetTable DesignOptionSetTable { get; } // can be null
+        public DesignOptionSet GetDesignOptionSet(int index) => DesignOptionSetTable?.Get(index);
+        public DesignOptionShapeTable DesignOptionShapeTable { get; } // can be null
+        public DesignOptionShape GetDesignOptionShape(int index) => DesignOptionShapeTable?.Get(index);
         public LevelTable LevelTable { get; } // can be null
         public Level GetLevel(int index) => LevelTable?.Get(index);
         public PhaseTable PhaseTable { get; } // can be null
@@ -11043,11 +11176,16 @@ namespace Vim.Format.ObjectModel {
         {
             ParentTableSet = parentTableSet;
             Column_IsPrimary = GetDataColumnValues<Boolean>("byte:IsPrimary") ?? Array.Empty<Boolean>();
+            Column_DesignOptionSetIndex = GetIndexColumnValues("index:Vim.DesignOptionSet:DesignOptionSet") ?? Array.Empty<int>();
             Column_ElementIndex = GetIndexColumnValues("index:Vim.Element:Element") ?? Array.Empty<int>();
         }
         
         public Boolean[] Column_IsPrimary { get; }
         public Boolean GetIsPrimary(int index, Boolean @default = default) => Column_IsPrimary.ElementAtOrDefault(index, @default);
+        public int[] Column_DesignOptionSetIndex { get; }
+        public int GetDesignOptionSetIndex(int index) => Column_DesignOptionSetIndex.ElementAtOrDefault(index, EntityRelation.None);
+        public DesignOptionSet GetDesignOptionSet(int index) => _GetReferencedDesignOptionSet(GetDesignOptionSetIndex(index));
+        private DesignOptionSet _GetReferencedDesignOptionSet(int referencedIndex) => ParentTableSet.GetDesignOptionSet(referencedIndex);
         public int[] Column_ElementIndex { get; }
         public int GetElementIndex(int index) => Column_ElementIndex.ElementAtOrDefault(index, EntityRelation.None);
         public Element GetElement(int index) => _GetReferencedElement(GetElementIndex(index));
@@ -11059,6 +11197,7 @@ namespace Vim.Format.ObjectModel {
             var r = new DesignOption();
             r.Index = index;
             r.IsPrimary = GetIsPrimary(index);
+            r._DesignOptionSet = new Relation<Vim.Format.ObjectModel.DesignOptionSet>(GetDesignOptionSetIndex(index), _GetReferencedDesignOptionSet);
             r._Element = new Relation<Vim.Format.ObjectModel.Element>(GetElementIndex(index), _GetReferencedElement);
             return r;
         }
@@ -11070,6 +11209,86 @@ namespace Vim.Format.ObjectModel {
                 yield return Get(i);
         }
     } // class DesignOptionTable 
+    
+    public partial class DesignOptionSetTable : EntityTable_v2, IEnumerable<DesignOptionSet>
+    {
+        
+        public const string TableName = TableNames.DesignOptionSet;
+        
+        public EntityTableSet ParentTableSet { get; } // can be null
+        
+        public DesignOptionSetTable(SerializableEntityTable rawTable, string[] stringTable, EntityTableSet parentTableSet = null) : base(rawTable, stringTable)
+        {
+            ParentTableSet = parentTableSet;
+            Column_ElementIndex = GetIndexColumnValues("index:Vim.Element:Element") ?? Array.Empty<int>();
+        }
+        
+        public int[] Column_ElementIndex { get; }
+        public int GetElementIndex(int index) => Column_ElementIndex.ElementAtOrDefault(index, EntityRelation.None);
+        public Element GetElement(int index) => _GetReferencedElement(GetElementIndex(index));
+        private Element _GetReferencedElement(int referencedIndex) => ParentTableSet.GetElement(referencedIndex);
+        // Object Getter
+        public DesignOptionSet Get(int index)
+        {
+            if (index < 0) return null;
+            var r = new DesignOptionSet();
+            r.Index = index;
+            r._Element = new Relation<Vim.Format.ObjectModel.Element>(GetElementIndex(index), _GetReferencedElement);
+            return r;
+        }
+        // Enumerator
+        IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
+        public IEnumerator<DesignOptionSet> GetEnumerator()
+        {
+            for (var i = 0; i < RowCount; ++i)
+                yield return Get(i);
+        }
+    } // class DesignOptionSetTable 
+    
+    public partial class DesignOptionShapeTable : EntityTable_v2, IEnumerable<DesignOptionShape>
+    {
+        
+        public const string TableName = TableNames.DesignOptionShape;
+        
+        public EntityTableSet ParentTableSet { get; } // can be null
+        
+        public DesignOptionShapeTable(SerializableEntityTable rawTable, string[] stringTable, EntityTableSet parentTableSet = null) : base(rawTable, stringTable)
+        {
+            ParentTableSet = parentTableSet;
+            Column_MeshIndex = GetDataColumnValues<Int32>("int:MeshIndex") ?? Array.Empty<Int32>();
+            Column_NodeIndex = GetIndexColumnValues("index:Vim.Node:Node") ?? Array.Empty<int>();
+            Column_DesignOptionIndex = GetIndexColumnValues("index:Vim.DesignOption:DesignOption") ?? Array.Empty<int>();
+        }
+        
+        public Int32[] Column_MeshIndex { get; }
+        public Int32 GetMeshIndex(int index, Int32 @default = default) => Column_MeshIndex.ElementAtOrDefault(index, @default);
+        public int[] Column_NodeIndex { get; }
+        public int GetNodeIndex(int index) => Column_NodeIndex.ElementAtOrDefault(index, EntityRelation.None);
+        public Node GetNode(int index) => _GetReferencedNode(GetNodeIndex(index));
+        private Node _GetReferencedNode(int referencedIndex) => ParentTableSet.GetNode(referencedIndex);
+        public int[] Column_DesignOptionIndex { get; }
+        public int GetDesignOptionIndex(int index) => Column_DesignOptionIndex.ElementAtOrDefault(index, EntityRelation.None);
+        public DesignOption GetDesignOption(int index) => _GetReferencedDesignOption(GetDesignOptionIndex(index));
+        private DesignOption _GetReferencedDesignOption(int referencedIndex) => ParentTableSet.GetDesignOption(referencedIndex);
+        // Object Getter
+        public DesignOptionShape Get(int index)
+        {
+            if (index < 0) return null;
+            var r = new DesignOptionShape();
+            r.Index = index;
+            r.MeshIndex = GetMeshIndex(index);
+            r._Node = new Relation<Vim.Format.ObjectModel.Node>(GetNodeIndex(index), _GetReferencedNode);
+            r._DesignOption = new Relation<Vim.Format.ObjectModel.DesignOption>(GetDesignOptionIndex(index), _GetReferencedDesignOption);
+            return r;
+        }
+        // Enumerator
+        IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
+        public IEnumerator<DesignOptionShape> GetEnumerator()
+        {
+            for (var i = 0; i < RowCount; ++i)
+                yield return Get(i);
+        }
+    } // class DesignOptionShapeTable 
     
     public partial class LevelTable : EntityTable_v2, IEnumerable<Level> , IElementKindTable
     {
@@ -17977,8 +18196,47 @@ namespace Vim.Format.ObjectModel {
             }
             {
                 var columnData = new int[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i]._DesignOptionSet?.Index ?? EntityRelation.None; }
+                tb.AddIndexColumn("index:Vim.DesignOptionSet:DesignOptionSet", columnData);
+            }
+            {
+                var columnData = new int[entityCount];
                 for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i]._Element?.Index ?? EntityRelation.None; }
                 tb.AddIndexColumn("index:Vim.Element:Element", columnData);
+            }
+            return tb;
+        }
+        public static EntityTableBuilder ToDesignOptionSetTableBuilder(this EntitySetBuilder<DesignOptionSet> entitySet)
+        {
+            var tb = new EntityTableBuilder(TableNames.DesignOptionSet);
+            var entities = entitySet.Entities;
+            var entityCount = entities.Count;
+            {
+                var columnData = new int[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i]._Element?.Index ?? EntityRelation.None; }
+                tb.AddIndexColumn("index:Vim.Element:Element", columnData);
+            }
+            return tb;
+        }
+        public static EntityTableBuilder ToDesignOptionShapeTableBuilder(this EntitySetBuilder<DesignOptionShape> entitySet)
+        {
+            var tb = new EntityTableBuilder(TableNames.DesignOptionShape);
+            var entities = entitySet.Entities;
+            var entityCount = entities.Count;
+            {
+                var columnData = new Int32[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i].MeshIndex; }
+                tb.AddDataColumn("int:MeshIndex", columnData);
+            }
+            {
+                var columnData = new int[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i]._Node?.Index ?? EntityRelation.None; }
+                tb.AddIndexColumn("index:Vim.Node:Node", columnData);
+            }
+            {
+                var columnData = new int[entityCount];
+                for (var i = 0; i < columnData.Length; ++i) { columnData[i] = entities[i]._DesignOption?.Index ?? EntityRelation.None; }
+                tb.AddIndexColumn("index:Vim.DesignOption:DesignOption", columnData);
             }
             return tb;
         }
@@ -23106,6 +23364,8 @@ namespace Vim.Format.ObjectModel {
         public readonly EntitySetBuilder<AssemblyInstance> AssemblyInstanceBuilder = new EntitySetBuilder<AssemblyInstance>(TableNames.AssemblyInstance);
         public readonly EntitySetBuilder<Group> GroupBuilder = new EntitySetBuilder<Group>(TableNames.Group);
         public readonly EntitySetBuilder<DesignOption> DesignOptionBuilder = new EntitySetBuilder<DesignOption>(TableNames.DesignOption);
+        public readonly EntitySetBuilder<DesignOptionSet> DesignOptionSetBuilder = new EntitySetBuilder<DesignOptionSet>(TableNames.DesignOptionSet);
+        public readonly EntitySetBuilder<DesignOptionShape> DesignOptionShapeBuilder = new EntitySetBuilder<DesignOptionShape>(TableNames.DesignOptionShape);
         public readonly EntitySetBuilder<Level> LevelBuilder = new EntitySetBuilder<Level>(TableNames.Level);
         public readonly EntitySetBuilder<Phase> PhaseBuilder = new EntitySetBuilder<Phase>(TableNames.Phase);
         public readonly EntitySetBuilder<Room> RoomBuilder = new EntitySetBuilder<Room>(TableNames.Room);
@@ -23206,6 +23466,8 @@ namespace Vim.Format.ObjectModel {
             db.Tables.Add(AssemblyInstanceBuilder.EntityTableName, AssemblyInstanceBuilder.ToAssemblyInstanceTableBuilder());
             db.Tables.Add(GroupBuilder.EntityTableName, GroupBuilder.ToGroupTableBuilder());
             db.Tables.Add(DesignOptionBuilder.EntityTableName, DesignOptionBuilder.ToDesignOptionTableBuilder());
+            db.Tables.Add(DesignOptionSetBuilder.EntityTableName, DesignOptionSetBuilder.ToDesignOptionSetTableBuilder());
+            db.Tables.Add(DesignOptionShapeBuilder.EntityTableName, DesignOptionShapeBuilder.ToDesignOptionShapeTableBuilder());
             db.Tables.Add(LevelBuilder.EntityTableName, LevelBuilder.ToLevelTableBuilder());
             db.Tables.Add(PhaseBuilder.EntityTableName, PhaseBuilder.ToPhaseTableBuilder());
             db.Tables.Add(RoomBuilder.EntityTableName, RoomBuilder.ToRoomTableBuilder());
@@ -23309,6 +23571,8 @@ namespace Vim.Format.ObjectModel {
             AssemblyInstanceBuilder.Clear();
             GroupBuilder.Clear();
             DesignOptionBuilder.Clear();
+            DesignOptionSetBuilder.Clear();
+            DesignOptionShapeBuilder.Clear();
             LevelBuilder.Clear();
             PhaseBuilder.Clear();
             RoomBuilder.Clear();

@@ -14,6 +14,15 @@ namespace Vim.Format.ObjectModel
         // ReSharper disable MemberHidesStaticFromOuterClass
         public static class History
         {
+            // Schema 5.24.0 = 5.23.0 + the option set of each design option, and the shapes of the options the 3D view does not show.
+            // Schema additions
+            //   Vim.DesignOption__index:Vim.DesignOptionSet:DesignOptionSet
+            //   Vim.DesignOptionSet__index:Vim.Element:Element
+            //   Vim.DesignOptionShape__index:Vim.DesignOption:DesignOption
+            //   Vim.DesignOptionShape__index:Vim.Node:Node
+            //   Vim.DesignOptionShape__int:MeshIndex
+            public const string v5_24_0 = "5.24.0";
+
             // Schema 5.23.0 = 5.22.0 + Revit schedules as Revit shows them: title and headings, which elements a schedule lists.
             // Schema additions
             //   Vim.ElementInSchedule__index:Vim.Element:Element
@@ -535,7 +544,8 @@ namespace Vim.Format.ObjectModel
         // ReSharper enable MemberHidesStaticFromOuterClass
 
         // [MAINTAIN] Add more object model SerializableVersions below and update the current one.
-        public static SerializableVersion Current => v5_23_0;
+        public static SerializableVersion Current => v5_24_0;
+        public static SerializableVersion v5_24_0 => SerializableVersion.Parse(History.v5_24_0);
         public static SerializableVersion v5_23_0 => SerializableVersion.Parse(History.v5_23_0);
         public static SerializableVersion v5_22_0 => SerializableVersion.Parse(History.v5_22_0);
         public static SerializableVersion v5_21_0 => SerializableVersion.Parse(History.v5_21_0);
@@ -1271,6 +1281,40 @@ namespace Vim.Format.ObjectModel
     public partial class DesignOption : EntityWithElement
     {
         public bool IsPrimary;
+
+        /// <summary>
+        /// The set to which the option belongs (5.24.0). One option of each set is shown at a time.
+        /// </summary>
+        public Relation<DesignOptionSet> _DesignOptionSet;
+    }
+
+    /// <summary>
+    /// A set of design options which are alternatives to each other (5.24.0). Its Element carries the name.
+    /// </summary>
+    [TableName(TableNames.DesignOptionSet)]
+    public partial class DesignOptionSet : EntityWithElement
+    { }
+
+    /// <summary>
+    /// A shape of a design option which the exported 3D view does not show (5.24.0). Written only by the exporter's "all design
+    /// options" option (otherwise the table is empty).
+    /// <para>
+    /// The g3d instance of the Node has no mesh (<c>g3d:instance:mesh</c> is -1), so a reader which does not know this table
+    /// neither draws nor counts the shape. MeshIndex is not a relation: a step which drops, merges or renumbers meshes must
+    /// renumber it too (<see cref="DesignOptionShapeMeshes"/>).
+    /// </para>
+    /// </summary>
+    [TableName(TableNames.DesignOptionShape)]
+    public partial class DesignOptionShape : Entity
+    {
+        /// <summary>The index of the mesh in the g3d.</summary>
+        public int MeshIndex;
+
+        /// <summary>The placement: the transform of its g3d instance, and its Element.</summary>
+        public Relation<Node> _Node;
+
+        /// <summary>The design option which shows the shape.</summary>
+        public Relation<DesignOption> _DesignOption;
     }
 
     /// <summary>
